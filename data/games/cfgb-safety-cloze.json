@@ -1,0 +1,6 @@
+{
+  "engine": "cloze",
+  "instructions": "Complete the safety rules.",
+  "bank": true,
+  "text": "Always [switch off] the power before you start working.\nWear [gloves] and [goggles] to protect your hands and eyes.\nCheck the cables with a [multimeter].\nNever touch a cable with wet [hands].\nIf there is an accident, call for [first aid] immediately.\nRead the [warning signs] carefully."
+}

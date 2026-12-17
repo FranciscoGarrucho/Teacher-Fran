@@ -1,0 +1,56 @@
+{
+  "engine": "flashcards",
+  "instructions": "Learn the colours. Tap the card to see the answer.",
+  "cards": [
+    {
+      "front": "red",
+      "back": "rojo",
+      "emoji": "🔴"
+    },
+    {
+      "front": "blue",
+      "back": "azul",
+      "emoji": "🔵"
+    },
+    {
+      "front": "green",
+      "back": "verde",
+      "emoji": "🟢"
+    },
+    {
+      "front": "yellow",
+      "back": "amarillo",
+      "emoji": "🟡"
+    },
+    {
+      "front": "orange",
+      "back": "naranja",
+      "emoji": "🟠"
+    },
+    {
+      "front": "purple",
+      "back": "morado",
+      "emoji": "🟣"
+    },
+    {
+      "front": "black",
+      "back": "negro",
+      "emoji": "⚫"
+    },
+    {
+      "front": "white",
+      "back": "blanco",
+      "emoji": "⚪"
+    },
+    {
+      "front": "brown",
+      "back": "marrón",
+      "emoji": "🟤"
+    },
+    {
+      "front": "pink",
+      "back": "rosa",
+      "emoji": "🌸"
+    }
+  ]
+}

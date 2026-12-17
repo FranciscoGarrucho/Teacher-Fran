@@ -1,0 +1,16 @@
+{
+  "engine": "writing",
+  "intro": "Think about The Jungle Book. Write simple sentences in English.",
+  "prompts": [
+    {
+      "q": "Who is your favourite character? Why?",
+      "minWords": 15,
+      "hint": "My favourite character is ... because he is ..."
+    },
+    {
+      "q": "Describe Mowgli. What does he look like? What can he do?",
+      "minWords": 15,
+      "hint": "Mowgli is a boy. He has got ... He can ..."
+    }
+  ]
+}

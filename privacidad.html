@@ -13,7 +13,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/style.css?v=202612171318">
+  <link rel="stylesheet" href="css/style.css?v=202612171347">
 </head>
 <body data-root="">
   <header class="hero">
@@ -26,16 +26,19 @@
   <main class="container">
     <section class="card prose">
       <h2>🔒 Tus datos en esta web</h2>
-      <p><strong>Esta web no te pide tu nombre ni ningún dato personal.</strong> Entras con un <em>alias</em> (un apodo que te da el profe) y el código de tu curso.</p>
+      <p><strong>Esta web no te pide tu nombre ni ningún dato personal.</strong> Entras en tu aula con un <em>alias</em> (un apodo que te da el profe) y un <strong>PIN</strong> que eliges tú.</p>
       <h3>¿Qué se guarda?</h3>
       <ul>
         <li>Tu alias y tu curso.</li>
+        <li>Tu PIN, <strong>cifrado</strong>: ni siquiera el profe puede leerlo (si lo olvidas, lo resetea y creas otro).</li>
         <li>Los resultados de los juegos: aciertos, estrellas, tiempo y las preguntas que fallaste.</li>
+        <li>Los textos que escribes en los <em>writings</em> y los comentarios del profe.</li>
       </ul>
       <h3>¿Dónde y para qué?</h3>
       <ul>
         <li>En tu propio navegador, para que veas tus estrellas.</li>
         <li>En una hoja de cálculo privada a la que solo accede el profesor, para seguir tu progreso en la asignatura de Inglés.</li>
+        <li>Si el profe activa el ranking, tus compañeros de curso ven tu <em>alias</em> y tus estrellas (nunca tu nombre).</li>
       </ul>
       <h3>Lo que NO se hace</h3>
       <ul>
@@ -52,14 +55,14 @@
     <p>Teacher Fran · Web de inglés</p>
   </footer>
 
-  <script src="js/config.js?v=202612171318"></script>
-  <script src="js/catalog.js?v=202612171318"></script>
-  <script src="js/progress.js?v=202612171318"></script>
-  <script src="js/layout.js?v=202612171318"></script>
+  <script src="js/config.js?v=202612171347"></script>
+  <script src="js/catalog.js?v=202612171347"></script>
+  <script src="js/progress.js?v=202612171347"></script>
+  <script src="js/layout.js?v=202612171347"></script>
   <script>
     document.getElementById("clear-local").addEventListener("click", () => {
       if (!confirm("¿Borrar tu alias y tus estrellas de este navegador?")) return;
-      Object.keys(localStorage).filter((k) => k.startsWith("tf_")).forEach((k) => localStorage.removeItem(k));
+      Object.keys(localStorage).filter((k) => k.startsWith("tf_") && k !== "tf_outbox").forEach((k) => localStorage.removeItem(k));
       document.getElementById("clear-msg").textContent = "Hecho ✔";
     });
   </script>

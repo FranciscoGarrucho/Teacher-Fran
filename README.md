@@ -1,110 +1,117 @@
 # Teacher Fran · English
 
-Web de inglés de Teacher Fran para **1º, 2º, 3º y 4º ESO y 1º y 2º CFGB Electricidad**.
+Web de inglés de Teacher Fran con un **aula propia para cada curso**:
+1º, 2º, 3º y 4º ESO y 1º y 2º CFGB Electricidad.
 
-- Publicada con **GitHub Pages**: https://franciscogarrucho.github.io/Teacher-Fran/
-- El progreso se guarda en una **hoja de cálculo de Google** mediante **Apps Script**.
-- El alumnado entra con un **alias** (nunca su nombre) y el **código de su curso**.
-- Los códigos y la contraseña del profesor están **solo en la hoja**, no en esta web pública.
+- Web: https://franciscogarrucho.github.io/Teacher-Fran/
+- Aulas: `…/Teacher-Fran/1eso/`, `…/2eso/`, `…/3eso/`, `…/4eso/`, `…/1cfgb/`, `…/2cfgb/` (+ `…/todos/`)
+- Zona del profesor: `…/Teacher-Fran/profesor.html`
+- Datos: hoja de cálculo de Google + **Apps Script** (`apps-script/Code.gs`).
+
+---
+
+## 🏫 Cómo funciona un aula
+
+Cada alumno entra en **su aula** con su **alias** (de la lista que das de alta) y un **PIN** que crea él mismo
+la primera vez usando el **código del curso**. El PIN se guarda cifrado; si lo olvida, lo reseteas.
+
+| Sección | Qué tiene | De dónde sale |
+|---|---|---|
+| 🏠 Inicio | Bienvenida, avisos, tareas (se marcan solas al hacerlas), "continúa", novedades | Zona del profesor / hoja |
+| 📚 Unidades | Actividades por unidad o trimestre, con barra de progreso | `data/cursos/<curso>.json` + `js/catalog.js` |
+| 📖 Proyecto lector | Libro, capítulos con resumen, vocabulario y actividades, película | `data/cursos/<curso>.json` → `reading` |
+| 🔤 Vocabulario | Listas con audio y 4 juegos automáticos (tarjetas, emparejar, escribir, sopa) | `data/cursos/<curso>.json` → `vocab` |
+| ⭐ Mi progreso | Estrellas, insignias, resultados, writings con tu comentario | Sincronizado con la hoja |
+| 🏆 Ranking | Clasificación por alias (activable por curso) | Hoja |
 
 ---
 
 ## ➕ Añadir contenido
 
-### Una creación HTML propia (juego, actividad, presentación…) — lo más fácil
+### Opción fácil: el creador de la Zona del profesor
+**Zona del profesor → 🛠️ Herramientas → Creador de actividades.** Eliges tipo, escribes el contenido
+en formato sencillo y te da el archivo `.json` y la línea del catálogo para subir (o pásaselo a Claude).
 
-1. Crea una carpeta en `creaciones/` (por ejemplo `creaciones/food-bingo/`) con tu `index.html`.
-2. Antes de `</body>`, pega **una sola línea**:
-   ```html
-   <script src="../../js/tf.js" data-game="food-bingo"></script>
-   ```
-   - Añade `data-estilo="si"` si quieres que use el diseño de la web.
-   - Con eso tu página ya tiene menú, control de acceso por curso e icono.
-3. Para guardar el progreso, cuando el alumno termine:
-   ```js
-   saveResult("food-bingo", aciertos, total);
-   // opcional: saveResult("food-bingo", 7, 10, { seconds: 95, fails: ["apple → manzana"] });
-   ```
-4. Añade una línea en `js/catalog.js`:
-   ```js
-   { id: "food-bingo", course: "1eso", emoji: "🍎", title: "Food Bingo", desc: "…", url: "creaciones/food-bingo/", type: "juego", date: "2027-01-10" },
-   ```
-   `course` puede ser un curso, varios (`["1eso", "2eso"]`) o `"todos"`.
+### Tipos de actividad (`engine`)
 
-Ejemplos: `creaciones/plantilla/` (usa el diseño de la web) y `creaciones/memory-animals/` (estilo propio).
+| Tipo | Archivo | Formato |
+|---|---|---|
+| `quiz` | `data/quizzes/<id>.json` | `{ "q": "…", "options": ["CORRECTA","falsa"] }` o `{ "q": "…", "answer": "went" }` |
+| `match` | `data/games/<id>.json` | `{ "pairs": [["dog","perro"]], "mode": "columns" o "memory" }` |
+| `order` | `data/games/<id>.json` | `{ "sentences": ["I like apples."] }` |
+| `cloze` | `data/games/<id>.json` | `{ "text": "I [went] to the [beach|seaside].", "bank": true }` |
+| `dictation` | `data/games/<id>.json` | `{ "items": [{ "say": "went", "hint": "go" }] }` |
+| `wordsearch` | `data/games/<id>.json` | `{ "words": ["happy","sad"], "hints": {"happy":"feliz"} }` |
+| `flashcards` | `data/games/<id>.json` | `{ "cards": [{ "front": "red", "back": "rojo", "emoji": "🔴" }] }` |
+| `writing` | `data/games/<id>.json` | `{ "prompts": [{ "q": "…", "minWords": 40 }] }` → lo lees en la Zona del profesor |
 
-Para subir archivos sin programar: en GitHub, carpeta `creaciones` → **Add file → Upload files**.
+Y su línea en `js/catalog.js`:
+```js
+{ id: "1eso-colours", course: "1eso", unit: "t2", engine: "match", emoji: "🎨", title: "Colours", desc: "…", date: "2027-01-10" },
+```
+- `course`: un curso, varios (`["1eso","2eso"]`) o `"todos"`.
+- `unit`: id de la unidad del aula (`t1`, `t2`, `t3`…) o `"lector"` para el proyecto lector.
 
-### Un quiz
+### Tus propias páginas HTML
+1. Carpeta en `creaciones/` (p. ej. `creaciones/food-bingo/index.html`).
+2. Antes de `</body>`: `<script src="../../js/tf.js" data-game="food-bingo"></script>`
+   (añade `data-estilo="si"` para usar el diseño de la web).
+3. Al terminar: `saveResult("food-bingo", aciertos, total)`.
+4. Línea en `js/catalog.js` con `url: "creaciones/food-bingo/"`.
 
-1. Crea `data/quizzes/<id>.json` (copia uno existente).
-   - Opciones: `{ "q": "…", "options": ["CORRECTA", "falsa", "falsa"] }` — **la primera es la correcta**.
-   - Escribir: `{ "q": "Yesterday I ___ (go)", "answer": "went" }` o `"answer": ["don't", "do not"]`.
-   - Extras: `"clock": "3:15"`, `"image": "🍎"`, `"img": "foto.png"` (en `data/img/`), `"say": "apple"` (🔊), `"tip": "pista al fallar"`.
-   - Al principio del JSON: `"instructions"`, `"limit": 10` (preguntas por partida), `"shuffle": false`.
-2. Añade la línea en `js/catalog.js` (sin `url`).
+### Unidades, libro y vocabulario de un curso
+Edita `data/cursos/<curso>.json`: `welcome`, `units`, `reading` (con `chapters` y `film`) y `vocab`.
 
 ---
 
-## 🔑 Hoja de cálculo y Apps Script
-
-La hoja tiene tres pestañas que el script crea solo:
+## 🔑 Hoja de cálculo y Apps Script (versión 3)
 
 | Pestaña | Para qué |
 |---|---|
-| **Progreso** | Una fila por partida: fecha, alias, curso, juego, aciertos, total, estrellas, segundos, fallos |
-| **Cursos** | El código de acceso de cada curso. Puedes cambiarlos (se aplica en ~2 min) |
-| **Configuración** | La contraseña de la Zona del profesor. **Cámbiala** por una tuya |
+| Cursos | Código de acceso, bienvenida y ranking de cada curso |
+| Alumnos | Alias por curso, PIN cifrado, activo, último acceso |
+| Progreso | Una fila por partida |
+| Respuestas | Writings + tu comentario |
+| Avisos | Avisos y tareas por curso |
+| Actividades | Mostrar / ocultar / programar actividades |
+| Configuración | Contraseña de la Zona del profesor |
 
-### Actualizar el código de Apps Script
+Se crean solas y todo se puede gestionar desde la **Zona del profesor**, sin abrir la hoja.
 
-1. En la hoja: **Extensiones → Apps Script**, borra todo y pega `apps-script/Code.gs`. Guarda.
-2. **Implementar → Gestionar implementaciones → ✏️ editar → Versión: Nueva versión → Implementar.**
-   (Así la URL `/exec` no cambia.)
+### Actualizar el código
+1. Hoja → **Extensiones → Apps Script** → borra todo → pega `apps-script/Code.gs` → Guardar.
+2. **Implementar → Gestionar implementaciones → ✏️ → Versión: Nueva versión → Implementar.**
+   Si pide permisos otra vez, acéptalos (el cierre de curso crea una hoja de archivo en tu Drive).
 
 ### Si añades un curso nuevo
-Añádelo en `js/catalog.js` **y** en `apps-script/Code.gs` (lista `COURSES`), y vuelve a implementar.
-
----
-
-## 👩‍🏫 Zona del profesor
-
-`profesor.html` (enlace en el pie de todas las páginas). Con la contraseña de la pestaña Configuración:
-- Resumen: alumnos activos, partidas, media, tiempo.
-- Alumnos (detalle por alumno y lo que más falla), Juegos (preguntas más falladas), Actividad reciente.
-- Códigos de acceso para dárselos a cada grupo.
-- Filtros por curso, periodo y búsqueda. Exportar CSV e imprimir.
-- Con la sesión de profesor abierta se pueden ver y probar todos los cursos.
+Añádelo en `js/catalog.js`, en `apps-script/Code.gs` (`COURSES`), crea `data/cursos/<id>.json`
+y una carpeta `<id>/` copiando `1eso/index.html` (cambia `data-course`).
 
 ---
 
 ## 📁 Estructura
 
 ```
-index.html            Portada: acceso, índice de cursos, novedades y buscador
-curso.html            Página de cada curso (curso.html?c=1eso…)
-profesor.html         Zona del profesor
-privacidad.html       Información de datos para el alumnado
-404.html              Página no encontrada
-games/quiz.html       Motor de quiz
-creaciones/           ← tus páginas HTML
-data/quizzes/         ← preguntas de los quizzes
-data/img/             ← imágenes para los quizzes
-js/config.js          URL de Apps Script
-js/catalog.js         ← cursos y juegos
-js/tf.js              Línea mágica para creaciones
-js/progress.js        Acceso, guardado y cola de envíos
-js/layout.js          Menú, pie y control de acceso
-js/teacher.js         Zona del profesor
-css/style.css         Diseño completo · css/nav.css: menú y fuentes
-fonts/                Fuentes (Nunito, Fredoka · licencia OFL), sin servicios externos
-apps-script/Code.gs   Código para pegar en Apps Script (no forma parte de la web)
+index.html                Portada: elegir aula
+1eso/ … 2cfgb/ todos/     Aulas (misma página, cambia data-course)
+profesor.html             Zona del profesor
+games/quiz.html           Motor de quizzes
+games/play.html           Resto de motores
+creaciones/               Tus páginas HTML
+data/cursos/              Unidades, libro y vocabulario de cada aula
+data/quizzes/ data/games/ Contenido de las actividades
+js/catalog.js             Cursos y actividades
+js/progress.js            Sesión, servidor, progreso y cola de envíos
+js/aula.js                Aula
+js/engines.js             Motores de juego
+js/teacher.js             Zona del profesor
+js/tf.js                  Línea mágica para creaciones
+sw.js                     Funcionamiento sin conexión
+apps-script/Code.gs       Servidor (se pega en Apps Script)
 ```
 
 ## 🔒 Protección de datos
-
-- Alias, nunca nombres reales. La lista alias ↔ alumno, fuera de esta hoja y sin compartir.
-- Sin analíticas, anuncios ni fuentes externas.
-- Al terminar el curso, borra la pestaña Progreso.
-- Nota: los códigos impiden entrar en otros cursos y enviar datos falsos, pero el contenido
-  de los juegos es público en Internet (no pongas en ellos nada privado).
+- Alias, nunca nombres reales. PIN cifrado. Sin analíticas, anuncios ni servicios externos.
+- La lista alias ↔ alumno, fuera de la hoja y sin compartir.
+- Al terminar el curso: Zona del profesor → Herramientas → **Cierre de curso**.
+- El contenido de las actividades es público en Internet: no pongas nada privado en él.

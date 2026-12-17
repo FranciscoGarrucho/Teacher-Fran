@@ -1,0 +1,37 @@
+{
+  "welcome": "Welcome to 4º ESO! 🎓 On Track y nuestro proyecto lector: The Picture of Dorian Gray.",
+  "units": [
+    { "id": "t1", "title": "1º trimestre · On Track", "desc": "Units 1–3." },
+    { "id": "t2", "title": "2º trimestre · On Track", "desc": "Units 4–6." },
+    { "id": "t3", "title": "3º trimestre · On Track", "desc": "Units 7–9 and review." }
+  ],
+  "reading": {
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "emoji": "🖼️",
+    "color": "#8b5cf6",
+    "desc": "A young man wishes to stay young and beautiful forever while his portrait grows old instead. A story about beauty, influence and conscience.",
+    "how": "Leemos el libro por partes y comentamos cada parte en clase. Después vemos la película en inglés.",
+    "chapters": [
+      { "title": "The portrait and the wish", "summary": "Basil Hallward paints Dorian's portrait. Lord Henry talks to Dorian about youth and beauty, and Dorian makes a wish.", "words": ["portrait", "youth", "beauty", "wish"], "activities": ["4eso-dorian-match"] },
+      { "title": "Sibyl Vane", "summary": "Dorian falls in love with a young actress, Sibyl Vane. His cruelty changes the portrait for the first time.", "words": ["actress", "cruel", "theatre", "shame"] },
+      { "title": "The secret", "summary": "Dorian hides the portrait and lives a double life. His friends notice that he never gets older.", "words": ["secret", "hide", "rumour", "corrupt"], "activities": ["4eso-dorian-gray"] },
+      { "title": "The end", "summary": "Dorian tries to escape his past, but the portrait shows the truth about him.", "words": ["conscience", "guilt", "destroy", "truth"], "activities": ["4eso-dorian-writing"] }
+    ],
+    "film": { "title": "Dorian Gray (2009)", "note": "Película en inglés con subtítulos. Compara la película con el libro: ¿qué cambia?" }
+  },
+  "vocab": [
+    { "id": "dorian", "title": "Dorian Gray vocabulary", "emoji": "🖼️", "words": [
+      { "en": "portrait", "es": "retrato" }, { "en": "youth", "es": "juventud" }, { "en": "beauty", "es": "belleza" },
+      { "en": "vain", "es": "vanidoso" }, { "en": "conscience", "es": "conciencia" }, { "en": "guilt", "es": "culpa" },
+      { "en": "soul", "es": "alma" }, { "en": "influence", "es": "influencia" }, { "en": "wish", "es": "deseo" },
+      { "en": "secret", "es": "secreto" }
+    ]},
+    { "id": "environment", "title": "Environment", "emoji": "🌍", "words": [
+      { "en": "pollution", "es": "contaminación", "emoji": "🏭" }, { "en": "recycle", "es": "reciclar", "emoji": "♻️" },
+      { "en": "waste", "es": "residuos", "emoji": "🗑️" }, { "en": "climate change", "es": "cambio climático", "emoji": "🌡️" },
+      { "en": "renewable energy", "es": "energía renovable", "emoji": "☀️" }, { "en": "endangered", "es": "en peligro de extinción", "emoji": "🐼" },
+      { "en": "drought", "es": "sequía", "emoji": "🏜️" }, { "en": "flood", "es": "inundación", "emoji": "🌊" }
+    ]}
+  ]
+}

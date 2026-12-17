@@ -13,7 +13,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="css/style.css?v=202612171318">
+  <link rel="stylesheet" href="css/style.css?v=202612171347">
 </head>
 <body data-root="">
   <header class="hero">
@@ -24,51 +24,30 @@
   </header>
 
   <main class="container">
-    <!-- Panel de jugador -->
-    <section id="player-panel" class="card player">
-      <div id="player-login">
-        <h2>¿Quién juega? · Who's playing?</h2>
-        <p class="hint">Escribe el <strong>alias</strong> que te dio el profe. No uses tu nombre real.</p>
-        <form id="login-form" class="login-form" autocomplete="off">
-          <input id="alias-input" type="text" maxlength="20" placeholder="Tu alias (ej. Tiger23)" required>
-          <select id="course-input" required>
-            <option value="">Tu curso…</option>
-          </select>
-          <input id="code-input" type="text" maxlength="20" placeholder="Código del curso" required autocapitalize="characters">
-          <button type="submit" class="btn" id="login-btn">Entrar · Let's go!</button>
-        </form>
-        <p class="form-msg" id="login-msg"></p>
-      </div>
-      <div id="player-info" hidden>
-        <p>Hola, <strong id="player-alias"></strong> 👋 <span class="badge" id="player-course"></span></p>
-        <p class="stars">⭐ <span id="player-stars">0</span> estrellas</p>
-        <a id="my-course-btn" class="btn" href="#">Ir a mi curso →</a>
-        <button id="logout-btn" class="btn btn-ghost">Cambiar de jugador</button>
-      </div>
-    </section>
+    <section class="card portal-me" id="portal-me" hidden></section>
 
-    <!-- Índice de cursos -->
-    <h2 class="section-title">📚 Índice · Cursos</h2>
+    <h2 class="section-title">🏫 Elige tu aula · Choose your class</h2>
     <div id="course-index" class="course-grid"></div>
 
-    <!-- Novedades -->
-    <h2 class="section-title">🆕 Novedades</h2>
-    <div id="latest" class="games"></div>
-
-    <!-- Buscador -->
-    <h2 class="section-title">🔎 Buscar</h2>
-    <input id="search" class="search" type="search" placeholder="Busca un juego o actividad…">
-    <div id="search-results" class="games"></div>
+    <section class="card how-card">
+      <h2>¿Cómo entro? · How do I log in?</h2>
+      <ol class="how-steps">
+        <li><strong>Pulsa tu curso</strong> arriba.</li>
+        <li>Escribe el <strong>alias</strong> que te ha dado el profe.</li>
+        <li>La <strong>primera vez</strong> crea tu PIN con el código del curso. Después solo necesitas alias + PIN.</li>
+      </ol>
+      <p class="hint">¿Has olvidado el PIN? Díselo al profe y lo resetea.</p>
+    </section>
   </main>
 
   <footer class="footer">
     <p>Teacher Fran · Web de inglés</p>
   </footer>
 
-  <script src="js/config.js?v=202612171318"></script>
-  <script src="js/catalog.js?v=202612171318"></script>
-  <script src="js/progress.js?v=202612171318"></script>
-  <script src="js/layout.js?v=202612171318"></script>
-  <script src="js/home.js?v=202612171318"></script>
+  <script src="js/config.js?v=202612171347"></script>
+  <script src="js/catalog.js?v=202612171347"></script>
+  <script src="js/progress.js?v=202612171347"></script>
+  <script src="js/layout.js?v=202612171347"></script>
+  <script src="js/home.js?v=202612171347"></script>
 </body>
 </html>

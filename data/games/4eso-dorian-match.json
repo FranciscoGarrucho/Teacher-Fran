@@ -1,0 +1,26 @@
+{
+  "engine": "match",
+  "instructions": "Match each character with the description.",
+  "pairs": [
+    [
+      "Dorian Gray",
+      "A young man who wants to stay beautiful forever"
+    ],
+    [
+      "Basil Hallward",
+      "The artist who paints the portrait"
+    ],
+    [
+      "Lord Henry Wotton",
+      "He influences Dorian with his ideas about pleasure"
+    ],
+    [
+      "Sibyl Vane",
+      "A young actress who loves Dorian"
+    ],
+    [
+      "James Vane",
+      "Sibyl's brother, who wants revenge"
+    ]
+  ]
+}

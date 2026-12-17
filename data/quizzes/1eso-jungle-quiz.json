@@ -1,0 +1,79 @@
+{
+  "instructions": "How much do you remember about The Jungle Book?",
+  "questions": [
+    {
+      "q": "Who finds Mowgli when he is a baby?",
+      "options": [
+        "A family of wolves",
+        "A bear",
+        "A tiger",
+        "Some monkeys"
+      ]
+    },
+    {
+      "q": "Who is Shere Khan?",
+      "options": [
+        "A tiger",
+        "A bear",
+        "A panther",
+        "A snake"
+      ]
+    },
+    {
+      "q": "Baloo is a…",
+      "options": [
+        "bear",
+        "wolf",
+        "monkey",
+        "elephant"
+      ],
+      "say": "bear"
+    },
+    {
+      "q": "Bagheera is a black…",
+      "options": [
+        "panther",
+        "tiger",
+        "dog",
+        "horse"
+      ],
+      "say": "panther"
+    },
+    {
+      "q": "Kaa is a…",
+      "options": [
+        "python",
+        "lion",
+        "bird",
+        "monkey"
+      ]
+    },
+    {
+      "q": "Who takes Mowgli away to their city?",
+      "options": [
+        "The monkeys",
+        "The wolves",
+        "The elephants",
+        "The tigers"
+      ]
+    },
+    {
+      "q": "Where does the story take place?",
+      "options": [
+        "In the jungle of India",
+        "In Africa",
+        "In London",
+        "In Spain"
+      ]
+    },
+    {
+      "q": "'jungle' en español es…",
+      "options": [
+        "selva",
+        "jardín",
+        "montaña",
+        "río"
+      ]
+    }
+  ]
+}

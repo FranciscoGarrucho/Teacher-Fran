@@ -1,25 +1,27 @@
 // ==============================================
-//  MENÚ, PIE Y CONTROL DE ACCESO (comunes a todas las páginas)
+//  MENÚ, PIE, ACCESO Y PIEZAS COMUNES
 // ==============================================
-// Cada página indica en <body data-root="..."> cómo llegar a la raíz:
-//   portada → ""     · games/ → "../"     · creaciones/x/ → "../../"
+// Cada página indica en <body data-root="..."> cómo llegar a la raíz.
 const ROOT = document.body.dataset.root || "";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 (function () {
   const nav = document.createElement("nav");
   nav.className = "site-nav";
-
-  const current = new URLSearchParams(location.search).get("c");
-  const page = location.pathname.split("/").pop();
-  const isHome = ROOT === "" && (page === "" || page === "index.html");
-  const isTeacherPage = page === "profesor.html";
+  const here = location.pathname;
+  const pageCourse = document.body.dataset.course || "";
+  const isHome = ROOT === "" && /(\/|index\.html)$/.test(here) && !pageCourse;
+  const isTeacherPage = /profesor\.html$/.test(here);
   const teacher = Teacher.get();
+  const player = Player.get();
 
   let html = `<a href="${ROOT}index.html" class="brand">🍎 Teacher Fran</a><div class="nav-links">`;
   html += `<a href="${ROOT}index.html"${isHome ? ' class="active"' : ""}>Inicio</a>`;
   Object.entries(COURSES).forEach(([id, c]) => {
-    if (!canSee(id)) return; // solo los cursos a los que tiene acceso
-    html += `<a href="${ROOT}curso.html?c=${id}"${current === id ? ' class="active"' : ""}>${c.name}</a>`;
+    const mine = player && player.course === id;
+    if (!(teacher || mine || (id === "todos" && player))) return;
+    html += `<a href="${ROOT}${id}/"${pageCourse === id ? ' class="active"' : ""}>${mine && !teacher ? "🏠 Mi aula · " : ""}${c.short}</a>`;
   });
   if (teacher) html += `<a href="${ROOT}profesor.html"${isTeacherPage ? ' class="active"' : ""}>👩‍🏫 Profesor</a>`;
   html += `</div><button class="nav-toggle" aria-label="Menú">☰</button>`;
@@ -27,7 +29,6 @@ const ROOT = document.body.dataset.root || "";
   nav.querySelector(".nav-toggle").addEventListener("click", () => nav.classList.toggle("open"));
   document.body.prepend(nav);
 
-  // Enlace discreto a la zona del profesor en el pie
   const addFooterLinks = () => {
     const footer = document.querySelector(".footer");
     if (footer && !footer.querySelector(".footer-links")) {
@@ -40,15 +41,18 @@ const ROOT = document.body.dataset.root || "";
   };
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", addFooterLinks);
   else addFooterLinks();
+
+  // Funcionar sin conexión (service worker)
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register(ROOT + "sw.js").catch(() => {});
+  }
 })();
 
-// Muestra un aviso de "sin acceso" y oculta el contenido de la página.
-// Devuelve true si el visitante puede seguir.
-function guardPage(allowed) {
+// Aviso de "sin acceso". Devuelve true si se puede seguir.
+function guardPage(allowed, courseId) {
   if (allowed) return true;
   let main = document.querySelector("main");
   if (!main) {
-    // Creaciones sin <main>: se oculta todo menos el menú y el pie
     [...document.body.children].forEach((el) => {
       if (!el.matches("nav.site-nav, .footer, script")) el.style.display = "none";
     });
@@ -56,38 +60,49 @@ function guardPage(allowed) {
     main.className = "container";
     document.body.insertBefore(main, document.querySelector(".footer"));
   }
-  {
-    main.innerHTML = `
-      <section class="card locked-card">
-        <div class="lock-emoji">🔒</div>
-        <h2>Esta zona es de otro curso</h2>
-        <p class="hint">Entra en la portada con el alias y el código de tu curso.</p>
-        <a class="btn" href="${ROOT}index.html">Ir a la portada</a>
-      </section>`;
-  }
+  const p = Player.get();
+  const target = courseId && COURSES[courseId] ? `${ROOT}${courseId}/` : p ? `${ROOT}${p.course}/` : `${ROOT}index.html`;
+  main.innerHTML = `
+    <section class="card locked-card">
+      <div class="lock-emoji">🔒</div>
+      <h2>${p ? "Esta actividad no está en tu aula" : "Entra en tu aula primero"}</h2>
+      <p class="hint">${p ? "Vuelve a tu aula para ver tus actividades." : "Necesitas tu alias y tu PIN para jugar."}</p>
+      <a class="btn" href="${target}">${p ? "Ir a mi aula" : "Entrar"}</a>
+    </section>`;
   return false;
 }
 
-// Crea la tarjeta de un juego/creación
-function gameCard(g, root) {
-  const player = Player.get();
+// Tarjeta de actividad
+function gameCard(g, opts = {}) {
   const playable = canPlay(g);
   const a = document.createElement("a");
-  a.className = "game-card" + (playable ? "" : " locked");
-  a.href = playable ? root + (g.url ? g.url : `games/quiz.html?id=${encodeURIComponent(g.id)}`) : "#";
-
-  const best = player ? Progress.best(player.alias, g.id) : null;
-  const starsTxt = best ? "⭐".repeat(best.stars) + ` ${best.score}/${best.total}` : "";
-  const typeTxt = TYPES[g.type || (g.url ? "actividad" : "quiz")] || "";
-
+  a.className = "game-card" + (playable ? "" : " locked") + (opts.compact ? " compact" : "");
+  a.href = playable ? ROOT + gameHref(g) : "#";
+  const best = Player.get() ? Progress.best(g.id) : null;
+  const done = best && best.tries > 0;
   a.innerHTML = `
+    ${done ? '<span class="done-tick" title="Hecho">✔</span>' : ""}
     <span class="emoji">${playable ? g.emoji : "🔒"}</span>
-    <span class="type-tag"></span>
-    <h3></h3>
-    <p></p>
-    <span class="best">${starsTxt}</span>`;
-  a.querySelector(".type-tag").textContent = typeTxt;
-  a.querySelector("h3").textContent = g.title;
-  a.querySelector("p").textContent = g.desc;
+    <span class="type-tag">${esc(TYPES[gameEngine(g)] || "")}</span>
+    <h3>${esc(g.title)}</h3>
+    <p>${esc(g.desc)}</p>
+    <span class="best">${best ? "⭐".repeat(best.stars) + "☆".repeat(3 - best.stars) + ` <small>${best.pct}%</small>` : ""}</span>`;
   return a;
+}
+
+// Mensajito flotante
+function toast(text, type = "") {
+  const t = document.createElement("div");
+  t.className = "toast " + type;
+  t.textContent = text;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add("show"));
+  setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 300); }, 2800);
+}
+
+// Fecha corta en español
+function fmtDay(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleDateString("es-ES", { day: "numeric", month: "short" });
 }

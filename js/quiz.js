@@ -30,6 +30,8 @@
   if (!guardPage(canPlay(meta))) { $("quiz-title").textContent = `${meta.emoji} ${meta.title}`; return; }
 
   const player = Player.get();
+  const backCourse = player && inCourse(meta, player.course) ? player.course : [].concat(meta.course)[0];
+  document.querySelectorAll('a[href="../index.html"]').forEach((a) => (a.href = `../${backCourse}/`));
   let quiz, questions, index, score, locked, startedAt, fails, review;
 
   // ---------- utilidades ----------
@@ -241,9 +243,9 @@
       });
     }
 
-    if (!player) { $("save-status").textContent = "Modo profesor: no se guarda progreso"; return; }
-    const status = await Progress.save(player, gameId, score, total, { seconds, fails });
-    $("save-status").textContent = status === "saved" ? "✔ Progreso guardado" : "✔ Progreso guardado en este navegador";
+    if (!player) { $("save-status").textContent = Teacher.get() ? "Modo profesor: no se guarda progreso" : ""; return; }
+    await Progress.save(gameId, score, total, { seconds, fails });
+    $("save-status").textContent = "✔ Progreso guardado";
   }
 
   // Atajos de teclado: 1-4 para elegir, Enter para seguir

@@ -1,0 +1,14 @@
+{
+  "engine": "order",
+  "instructions": "Put the words in order to make a sentence.",
+  "sentences": [
+    "My name is Tom.",
+    "I am twelve years old.",
+    "She has got a cat.",
+    "We like pizza.",
+    "He is my brother.",
+    "I have got two sisters.",
+    "They play football.",
+    "My favourite colour is blue."
+  ]
+}

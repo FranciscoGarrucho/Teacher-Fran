@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego · Teacher Fran</title>
+  <meta name="theme-color" content="#23286b">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../css/style.css?v=202612171347">
+</head>
+<body data-root="../">
+  <header class="hero">
+    <div class="hero-inner"><span class="dot"></span>
+      <h1 id="g-title">Loading…</h1>
+      <p class="subtitle" id="g-instructions"></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="g-box">
+      <div class="game-header">
+        <a href="#" class="btn btn-ghost" id="back-btn">← Volver</a>
+        <span class="badge" id="g-counter"></span>
+      </div>
+      <div class="progress-bar"><div id="g-bar"></div></div>
+      <div id="g-stage"></div>
+    </section>
+
+    <section class="card result" id="r-box" hidden>
+      <h2 id="r-title">Well done!</h2>
+      <p class="big-stars" id="r-stars"></p>
+      <p id="r-score"></p>
+      <p class="save-status" id="r-save"></p>
+      <div id="r-review" class="review"></div>
+      <p>
+        <button class="btn" id="r-retry">Jugar otra vez</button>
+        <a href="#" class="btn btn-ghost" id="r-back">Volver</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Teacher Fran · Web de inglés</p>
+  </footer>
+
+  <script src="../js/config.js?v=202612171347"></script>
+  <script src="../js/catalog.js?v=202612171347"></script>
+  <script src="../js/progress.js?v=202612171347"></script>
+  <script src="../js/layout.js?v=202612171347"></script>
+  <script src="../js/engines.js?v=202612171347"></script>
+</body>
+</html>
