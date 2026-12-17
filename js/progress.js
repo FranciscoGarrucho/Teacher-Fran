@@ -1,12 +1,32 @@
 // ==============================================
-//  JUGADOR Y PROGRESO
+//  JUGADOR, ACCESO Y PROGRESO
 // ==============================================
-// El progreso se guarda en dos sitios:
-//  1) En el navegador (localStorage), para que el alumno
-//     vea sus estrellas al volver.
-//  2) En tu hoja de cálculo del Drive del cole, a través
-//     de Apps Script (si CONFIG.APPS_SCRIPT_URL está puesta).
+// · El alumno entra con alias + curso + código de su curso.
+//   El código lo comprueba tu Apps Script (no está escrito en la web).
+// · Cada partida se guarda al instante en el navegador y se envía
+//   en segundo plano a tu hoja (con reintentos si falla).
 
+// ---------- Llamadas a Apps Script que necesitan respuesta ----------
+const Api = {
+  async call(payload, timeoutMs = 20000) {
+    if (!CONFIG.APPS_SCRIPT_URL) throw new Error("no-url");
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const r = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, // evita la comprobación CORS previa
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      });
+      return await r.json();
+    } finally {
+      clearTimeout(t);
+    }
+  }
+};
+
+// ---------- Alumno ----------
 const Player = {
   KEY: "tf_player",
 
@@ -14,11 +34,25 @@ const Player = {
     try { return JSON.parse(localStorage.getItem(this.KEY)); } catch (e) { return null; }
   },
 
-  set(alias, course) {
-    const clean = String(alias).trim().replace(/[^\p{L}\p{N}_\- ]/gu, "").slice(0, 20);
-    const player = { alias: clean, course };
+  cleanAlias(alias) {
+    return String(alias).trim().replace(/[^\p{L}\p{N}_\- ]/gu, "").slice(0, 20);
+  },
+
+  // Comprueba el código con el servidor. Devuelve { ok, error }
+  async login(alias, course, code) {
+    const clean = this.cleanAlias(alias);
+    if (!clean) return { ok: false, error: "alias" };
+    code = String(code || "").trim().toUpperCase();
+    let res;
+    try {
+      res = await Api.call({ action: "login", alias: clean, course, code });
+    } catch (e) {
+      return { ok: false, error: "network" };
+    }
+    if (!res || !res.ok) return { ok: false, error: (res && res.error) || "server" };
+    const player = { alias: clean, course, code };
     try { localStorage.setItem(this.KEY, JSON.stringify(player)); } catch (e) {}
-    return player;
+    return { ok: true, player };
   },
 
   clear() {
@@ -26,6 +60,29 @@ const Player = {
   }
 };
 
+// ---------- Profesor ----------
+// La contraseña se guarda solo mientras la pestaña está abierta.
+const Teacher = {
+  KEY: "tf_teacher",
+  get() { try { return sessionStorage.getItem(this.KEY); } catch (e) { return null; } },
+  set(pw) { try { sessionStorage.setItem(this.KEY, pw); } catch (e) {} },
+  clear() { try { sessionStorage.removeItem(this.KEY); } catch (e) {} }
+};
+
+// ¿Puede el visitante ver este curso?
+function canSee(courseId) {
+  if (courseId === "todos" || Teacher.get()) return true;
+  const p = Player.get();
+  return !!p && p.course === courseId;
+}
+
+// ¿Puede el visitante jugar este juego?
+function canPlay(game) {
+  const c = Array.isArray(game.course) ? game.course : [game.course];
+  return c.some(canSee);
+}
+
+// ---------- Progreso ----------
 const Progress = {
   key(alias) { return "tf_progress_" + alias.toLowerCase(); },
 
@@ -41,11 +98,10 @@ const Progress = {
     return Object.values(this.all(alias)).reduce((sum, r) => sum + (r.stars || 0), 0);
   },
 
-  // Guarda el resultado de una partida. Responde AL INSTANTE:
-  //   "saved"      → guardado y en cola para enviarse a la hoja del profe
-  //   "local-only" → solo en el navegador (no hay URL de Apps Script)
-  // El envío a la hoja se hace en segundo plano y se reintenta si falla.
-  async save(player, gameId, score, total) {
+  // Guarda el resultado de una partida. Responde AL INSTANTE.
+  //   extra (opcional): { seconds: 95, fails: ["pregunta → respuesta dada", ...] }
+  //   Devuelve "saved" (irá a la hoja del profe) o "local-only".
+  async save(player, gameId, score, total, extra = {}) {
     const stars = Progress.starsFor(score, total);
 
     // 1) Navegador: guardamos solo la mejor puntuación
@@ -57,18 +113,28 @@ const Progress = {
     }
 
     // 2) Hoja de cálculo: a la cola de envíos, sin esperar
-    if (!CONFIG.APPS_SCRIPT_URL) return "local-only";
-    Outbox.add({ alias: player.alias, course: player.course, game: gameId, score, total, stars });
+    if (!CONFIG.APPS_SCRIPT_URL || !player.code) return "local-only";
+    Outbox.add({
+      action: "save",
+      alias: player.alias,
+      course: player.course,
+      code: player.code,
+      game: gameId,
+      score,
+      total,
+      stars,
+      seconds: Math.round(extra.seconds || 0),
+      fails: (extra.fails || []).slice(0, 50)
+    });
     Outbox.flush();
     return "saved";
   },
 
   // Atajo para tus creaciones HTML:  saveResult("mi-juego", 7, 10)
-  // Devuelve un texto listo para mostrar al alumno.
-  async quickSave(gameId, score, total) {
+  async quickSave(gameId, score, total, extra) {
     const player = Player.get();
     if (!player) return "Entra con tu alias en la portada para guardar tu progreso.";
-    const status = await this.save(player, gameId, score, total);
+    const status = await this.save(player, gameId, score, total, extra);
     return status === "saved" ? "✔ Progreso guardado" : "✔ Progreso guardado en este navegador";
   },
 
@@ -84,9 +150,6 @@ const Progress = {
 // ==============================================
 //  COLA DE ENVÍOS A LA HOJA (segundo plano + reintentos)
 // ==============================================
-// Cada resultado se apunta en la cola del navegador y se borra cuando
-// llega a Apps Script. Si falla (sin internet, Google lento…), se
-// reintenta solo la próxima vez que el alumno abra cualquier página.
 const Outbox = {
   KEY: "tf_outbox",
   sending: false,
@@ -110,7 +173,7 @@ const Outbox = {
         try {
           await fetch(CONFIG.APPS_SCRIPT_URL, {
             method: "POST",
-            mode: "no-cors",      // Apps Script no devuelve cabeceras CORS; el envío funciona igual
+            mode: "no-cors",      // no necesitamos leer la respuesta: más rápido
             keepalive: true,      // sigue enviándose aunque el alumno cambie de página
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(item)
@@ -126,12 +189,13 @@ const Outbox = {
   }
 };
 
-// Al abrir cualquier página, se envía lo que hubiera quedado pendiente
 if (typeof window !== "undefined") {
   window.addEventListener("load", () => Outbox.flush());
 }
 
 // Función global sencilla para usar en cualquier creación HTML
-function saveResult(gameId, score, total) {
-  return Progress.quickSave(gameId, score, total);
+//   saveResult("id", aciertos, total)
+//   saveResult("id", aciertos, total, { seconds: 80, fails: ["dog → cat"] })
+function saveResult(gameId, score, total, extra) {
+  return Progress.quickSave(gameId, score, total, extra);
 }

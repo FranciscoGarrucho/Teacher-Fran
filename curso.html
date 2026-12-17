@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Curso · Teacher Fran</title>
-  <link rel="stylesheet" href="css/style.css?v=202612171306">
+  <meta name="description" content="Juegos y actividades de inglés de Teacher Fran para 1º, 2º, 3º y 4º ESO y CFGB Electricidad.">
+  <meta name="theme-color" content="#23286b">
+  <meta property="og:title" content="Teacher Fran · English">
+  <meta property="og:description" content="Juegos y actividades de inglés">
+  <meta property="og:image" content="https://franciscogarrucho.github.io/Teacher-Fran/icon-512.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css?v=202612171318">
 </head>
 <body data-root="">
   <header class="hero">
@@ -22,10 +31,10 @@
     <p>Teacher Fran · Web de inglés</p>
   </footer>
 
-  <script src="js/config.js?v=202612171306"></script>
-  <script src="js/catalog.js?v=202612171306"></script>
-  <script src="js/progress.js?v=202612171306"></script>
-  <script src="js/layout.js?v=202612171306"></script>
+  <script src="js/config.js?v=202612171318"></script>
+  <script src="js/catalog.js?v=202612171318"></script>
+  <script src="js/progress.js?v=202612171318"></script>
+  <script src="js/layout.js?v=202612171318"></script>
   <script>
     (function () {
       const id = new URLSearchParams(location.search).get("c");
@@ -35,10 +44,11 @@
         return;
       }
       document.title = `${course.name} · Teacher Fran`;
+      if (!guardPage(canSee(id))) return;
       document.getElementById("course-title").textContent = `${course.emoji} ${course.name}`;
       document.getElementById("course-desc").textContent = course.desc;
 
-      const items = GAMES.filter((g) => g.course === id);
+      const items = GAMES.filter((g) => inCourse(g, id));
       const box = document.getElementById("sections");
 
       if (!items.length) {

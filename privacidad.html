@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacidad · Teacher Fran</title>
+  <meta name="description" content="Juegos y actividades de inglés de Teacher Fran para 1º, 2º, 3º y 4º ESO y CFGB Electricidad.">
+  <meta name="theme-color" content="#23286b">
+  <meta property="og:title" content="Teacher Fran · English">
+  <meta property="og:description" content="Juegos y actividades de inglés">
+  <meta property="og:image" content="https://franciscogarrucho.github.io/Teacher-Fran/icon-512.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css?v=202612171318">
+</head>
+<body data-root="">
+  <header class="hero">
+    <div class="hero-inner"><span class="dot"></span>
+      <h1>🔒 Privacidad</h1>
+      <p class="subtitle">Qué datos guarda esta web y para qué</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card prose">
+      <h2>🔒 Tus datos en esta web</h2>
+      <p><strong>Esta web no te pide tu nombre ni ningún dato personal.</strong> Entras con un <em>alias</em> (un apodo que te da el profe) y el código de tu curso.</p>
+      <h3>¿Qué se guarda?</h3>
+      <ul>
+        <li>Tu alias y tu curso.</li>
+        <li>Los resultados de los juegos: aciertos, estrellas, tiempo y las preguntas que fallaste.</li>
+      </ul>
+      <h3>¿Dónde y para qué?</h3>
+      <ul>
+        <li>En tu propio navegador, para que veas tus estrellas.</li>
+        <li>En una hoja de cálculo privada a la que solo accede el profesor, para seguir tu progreso en la asignatura de Inglés.</li>
+      </ul>
+      <h3>Lo que NO se hace</h3>
+      <ul>
+        <li>No se usan cookies de publicidad ni estadísticas de terceros.</li>
+        <li>Las fuentes y los iconos están alojados en esta misma web: no se envían datos a otras empresas al navegar.</li>
+        <li>No se comparten los datos con nadie. Al acabar el curso se borran.</li>
+      </ul>
+      <p class="hint">Consejo: no uses como alias tu nombre real ni nada que permita saber quién eres.</p>
+      <p><button class="btn btn-ghost" id="clear-local" type="button">Borrar mis datos de este navegador</button> <span id="clear-msg" class="muted"></span></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Teacher Fran · Web de inglés</p>
+  </footer>
+
+  <script src="js/config.js?v=202612171318"></script>
+  <script src="js/catalog.js?v=202612171318"></script>
+  <script src="js/progress.js?v=202612171318"></script>
+  <script src="js/layout.js?v=202612171318"></script>
+  <script>
+    document.getElementById("clear-local").addEventListener("click", () => {
+      if (!confirm("¿Borrar tu alias y tus estrellas de este navegador?")) return;
+      Object.keys(localStorage).filter((k) => k.startsWith("tf_")).forEach((k) => localStorage.removeItem(k));
+      document.getElementById("clear-msg").textContent = "Hecho ✔";
+    });
+  </script>
+</body>
+</html>

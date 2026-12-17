@@ -1,0 +1,17 @@
+{
+  "instructions": "Present perfect or past simple? Choose or write the correct form.",
+  "questions": [
+    { "q": "I ___ (never / be) to London.", "answer": ["have never been", "'ve never been", "I've never been"], "tip": "Experiencia sin tiempo concreto → present perfect." },
+    { "q": "She ___ (visit) Paris last summer.", "answer": "visited", "tip": "'last summer' es un tiempo terminado → past simple." },
+    { "q": "___ you ever ___ sushi?", "options": ["Have / eaten", "Did / eat", "Have / ate", "Do / eat"] },
+    { "q": "We ___ the film yesterday.", "options": ["saw", "have seen", "have saw", "seen"] },
+    { "q": "They ___ (just / finish) their homework.", "answer": ["have just finished", "'ve just finished", "they've just finished"], "tip": "'just' va entre have y el participio." },
+    { "q": "How long ___ you ___ here?", "options": ["have / lived", "did / live", "have / live", "do / lived"] },
+    { "q": "I ___ my keys. I can't find them!", "options": ["have lost", "lost", "have lose", "losed"] },
+    { "q": "He ___ (not / call) me yet.", "answer": ["hasn't called", "has not called"], "tip": "'yet' en negativa → present perfect." },
+    { "q": "When ___ you ___ your new phone?", "options": ["did / buy", "have / bought", "did / bought", "have / buy"] },
+    { "q": "I've known her ___ 2019.", "options": ["since", "for", "ago", "from"] },
+    { "q": "She has worked here ___ five years.", "options": ["for", "since", "ago", "during"] },
+    { "q": "Past participle of 'write':", "answer": "written", "say": "written" }
+  ]
+}

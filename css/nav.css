@@ -1,0 +1,106 @@
+/* =============================================
+   Teacher Fran · Menú, fuentes y elementos comunes
+   Lo usan todas las páginas, también las creaciones
+   que no quieren el diseño completo.
+   Fuentes alojadas en la propia web (sin Google Fonts).
+   ============================================= */
+@font-face { font-family: "Nunito"; font-weight: 400; font-display: swap; src: url("../fonts/nunito-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-display: swap; src: url("../fonts/nunito-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 800; font-display: swap; src: url("../fonts/nunito-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; font-display: swap; src: url("../fonts/fredoka-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-display: swap; src: url("../fonts/fredoka-latin-700-normal.woff2") format("woff2"); }
+
+
+.site-nav, .site-nav *, .locked-card, .locked-card *, .footer, .footer * { box-sizing: border-box; }
+body { margin: 0; }
+
+/* ---------- Menú ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: rgba(35, 40, 107, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.site-nav .brand {
+  font-family: "Fredoka", "Nunito", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.nav-links a {
+  color: #dfe2ff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-links a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.nav-links a.active { background: #ffc23d; color: #23286b; }
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #23286b;
+    padding: 0.5rem 1rem 1rem;
+  }
+  .site-nav.open .nav-links { display: flex; }
+}
+
+
+.site-nav { font-family: "Nunito", system-ui, sans-serif; }
+
+/* ---------- Aviso de acceso bloqueado ---------- */
+.locked-card {
+  max-width: 520px;
+  margin: 3rem auto;
+  padding: 2rem;
+  text-align: center;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #ece4d6;
+  box-shadow: 0 10px 30px rgba(30, 35, 70, 0.08);
+  font-family: "Nunito", system-ui, sans-serif;
+  color: #1e2346;
+}
+.locked-card .lock-emoji { font-size: 3.5rem; }
+.locked-card h2 { font-family: "Fredoka", "Nunito", system-ui, sans-serif; margin: 0.5rem 0; }
+
+/* ---------- Pie ---------- */
+.footer {
+  text-align: center;
+  color: #62688a;
+  padding: 2.5rem 1rem;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 0.95rem;
+  border-top: 1px solid #ece4d6;
+  margin-top: 3rem;
+}
+.footer p { margin: 0.3rem 0; }
+.footer-link { color: #62688a; font-weight: 700; }
+.footer-link:hover { color: #ff6b4a; }

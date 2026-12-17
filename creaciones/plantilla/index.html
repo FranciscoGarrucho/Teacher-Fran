@@ -4,29 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ejemplo de creación · Teacher Fran</title>
-  <link rel="stylesheet" href="../../css/style.css?v=202612171306">
 </head>
-<body data-root="../../">
+<body>
   <!--
-    PLANTILLA PARA TUS CREACIONES HTML
-    -----------------------------------
-    1. Copia esta carpeta y renómbrala (ej. creaciones/animals-memory/).
-    2. Pon dentro tu propio HTML (puedes borrar todo lo de <main>).
-    3. Para guardar el progreso, deja los 3 <script> de abajo y llama a:
-          saveResult("id-del-juego", aciertos, total)
-    4. Añade la entrada en js/catalog.js con url: "creaciones/<carpeta>/".
+    ═══════════════════════════════════════════════════════════
+     PLANTILLA PARA TUS CREACIONES HTML
+    ═══════════════════════════════════════════════════════════
+     Cualquier HTML tuyo funciona. Solo necesita UNA línea al final
+     (la de tf.js, abajo del todo). Con ella tu página tiene:
+       · el menú de la web
+       · el control de acceso por curso
+       · saveResult("id", aciertos, total) para guardar el progreso
+
+     Pasos:
+       1. Copia esta carpeta y renómbrala: creaciones/mi-juego/
+       2. Pon tu HTML en index.html (puedes borrar todo lo de <main>).
+       3. Cambia data-game="plantilla" por el id de tu juego.
+       4. Añade tu juego en js/catalog.js con url: "creaciones/mi-juego/"
   -->
 
   <header class="hero">
     <div class="hero-inner">
-    <h1>🧩 Ejemplo de creación</h1>
-    <p class="subtitle">Una actividad HTML propia que guarda el progreso</p>
+      <h1>🧩 Ejemplo de creación</h1>
+      <p class="subtitle">Una actividad HTML propia que guarda el progreso</p>
     </div>
   </header>
 
   <main class="container">
     <section class="card">
-      <a href="../../index.html" class="btn btn-ghost">← Volver</a>
       <p class="question">How do you say "perro" in English?</p>
       <div class="options">
         <button class="option" onclick="check(this, true)">Dog</button>
@@ -37,12 +42,6 @@
     </section>
   </main>
 
-  <!-- Necesarios para guardar el progreso -->
-  <script src="../../js/config.js?v=202612171306"></script>
-  <script src="../../js/catalog.js?v=202612171306"></script>
-  <script src="../../js/progress.js?v=202612171306"></script>
-  <script src="../../js/layout.js?v=202612171306"></script>
-
   <script>
     async function check(btn, ok) {
       document.querySelectorAll(".option").forEach(b => b.disabled = true);
@@ -52,9 +51,14 @@
       fb.className = "feedback " + (ok ? "ok" : "bad");
 
       // ← Así se guarda el resultado: (id, aciertos, total)
-      const msg = await saveResult("plantilla", ok ? 1 : 0, 1);
+      //   Opcional: saveResult("plantilla", 1, 1, { seconds: 30, fails: ["perro → Cat"] })
+      const msg = await saveResult("plantilla", ok ? 1 : 0, 1, { fails: ok ? [] : ['"perro" → ' + btn.textContent] });
       fb.textContent += "  " + msg;
     }
   </script>
+
+  <!-- ★ LA LÍNEA MÁGICA: menú, acceso por curso y guardado de progreso ★
+       data-estilo="si" → usa el diseño de la web (quítalo si tu página tiene su propio estilo) -->
+  <script src="../../js/tf.js?v=202612171318" data-game="plantilla" data-estilo="si"></script>
 </body>
 </html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zona del profesor · Teacher Fran</title>
+  <meta name="description" content="Juegos y actividades de inglés de Teacher Fran para 1º, 2º, 3º y 4º ESO y CFGB Electricidad.">
+  <meta name="theme-color" content="#23286b">
+  <meta property="og:title" content="Teacher Fran · English">
+  <meta property="og:description" content="Juegos y actividades de inglés">
+  <meta property="og:image" content="https://franciscogarrucho.github.io/Teacher-Fran/icon-512.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css?v=202612171318">
+</head>
+<body data-root="">
+  <header class="hero">
+    <div class="hero-inner"><span class="dot"></span>
+      <h1>👩‍🏫 Zona del profesor</h1>
+      <p class="subtitle">Progreso del alumnado, códigos de acceso y estadísticas</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Acceso -->
+    <section class="card" id="login-box">
+      <h2>Acceso</h2>
+      <p class="hint">Contraseña de la pestaña <strong>Configuración</strong> de tu hoja de cálculo.</p>
+      <form id="login-form" class="login-form">
+        <input id="pw" type="password" placeholder="Contraseña del profesor" required autocomplete="current-password">
+        <button class="btn" id="login-btn" type="submit">Entrar</button>
+      </form>
+      <p class="form-msg" id="login-msg"></p>
+    </section>
+
+    <!-- Panel -->
+    <div id="panel" hidden>
+      <div class="card toolbar no-print">
+        <select id="f-course"><option value="">Todos los cursos</option></select>
+        <select id="f-period">
+          <option value="0">Todo el tiempo</option>
+          <option value="7">Últimos 7 días</option>
+          <option value="30">Últimos 30 días</option>
+          <option value="90">Últimos 90 días</option>
+        </select>
+        <input id="f-search" type="search" placeholder="Buscar alias o juego…">
+        <button class="btn btn-ghost" id="refresh-btn" type="button">↻ Actualizar</button>
+        <button class="btn btn-ghost" id="csv-btn" type="button">⬇ CSV</button>
+        <button class="btn btn-ghost" id="print-btn" type="button">🖨 Imprimir</button>
+        <button class="btn btn-ghost" id="logout-btn" type="button">Salir</button>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="tabs no-print" id="tabs">
+        <button class="tab active" data-tab="students">👥 Alumnos</button>
+        <button class="tab" data-tab="games">🎮 Juegos</button>
+        <button class="tab" data-tab="recent">🕒 Actividad reciente</button>
+        <button class="tab" data-tab="codes">🔑 Códigos de acceso</button>
+      </div>
+
+      <section class="card" id="view"></section>
+      <section class="card" id="detail" hidden></section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Teacher Fran · Zona del profesor</p>
+  </footer>
+
+  <script src="js/config.js?v=202612171318"></script>
+  <script src="js/catalog.js?v=202612171318"></script>
+  <script src="js/progress.js?v=202612171318"></script>
+  <script src="js/layout.js?v=202612171318"></script>
+  <script src="js/teacher.js?v=202612171318"></script>
+</body>
+</html>

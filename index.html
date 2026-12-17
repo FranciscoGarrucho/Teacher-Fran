@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Teacher Fran · English</title>
-  <link rel="stylesheet" href="css/style.css?v=202612171306">
+  <meta name="description" content="Juegos y actividades de inglés de Teacher Fran para 1º, 2º, 3º y 4º ESO y CFGB Electricidad.">
+  <meta name="theme-color" content="#23286b">
+  <meta property="og:title" content="Teacher Fran · English">
+  <meta property="og:description" content="Juegos y actividades de inglés">
+  <meta property="og:image" content="https://franciscogarrucho.github.io/Teacher-Fran/icon-512.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css?v=202612171318">
 </head>
 <body data-root="">
   <header class="hero">
@@ -25,8 +34,10 @@
           <select id="course-input" required>
             <option value="">Tu curso…</option>
           </select>
-          <button type="submit" class="btn">Entrar · Let's go!</button>
+          <input id="code-input" type="text" maxlength="20" placeholder="Código del curso" required autocapitalize="characters">
+          <button type="submit" class="btn" id="login-btn">Entrar · Let's go!</button>
         </form>
+        <p class="form-msg" id="login-msg"></p>
       </div>
       <div id="player-info" hidden>
         <p>Hola, <strong id="player-alias"></strong> 👋 <span class="badge" id="player-course"></span></p>
@@ -54,10 +65,10 @@
     <p>Teacher Fran · Web de inglés</p>
   </footer>
 
-  <script src="js/config.js?v=202612171306"></script>
-  <script src="js/catalog.js?v=202612171306"></script>
-  <script src="js/progress.js?v=202612171306"></script>
-  <script src="js/layout.js?v=202612171306"></script>
-  <script src="js/home.js?v=202612171306"></script>
+  <script src="js/config.js?v=202612171318"></script>
+  <script src="js/catalog.js?v=202612171318"></script>
+  <script src="js/progress.js?v=202612171318"></script>
+  <script src="js/layout.js?v=202612171318"></script>
+  <script src="js/home.js?v=202612171318"></script>
 </body>
 </html>

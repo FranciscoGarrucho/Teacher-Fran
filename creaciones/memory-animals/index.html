@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Memory · Teacher Fran</title>
+  <style>
+    /* Esta creación tiene su propio estilo (no usa data-estilo="si") */
+    .memory-page {
+      font-family: "Nunito", system-ui, sans-serif;
+      background: linear-gradient(180deg, #e9fbf7, #fff8ef 60%);
+      min-height: 100vh;
+      color: #1e2346;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+    }
+    .memory-page h1 { font-family: "Fredoka", "Nunito", sans-serif; font-size: 2.4rem; margin: 0.4rem 0 0; }
+    .memory-page .sub { color: #62688a; margin: 0.3rem 0 1rem; }
+    .hud { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .hud span { background: #fff; border-radius: 999px; padding: 0.35rem 1rem; font-weight: 800; box-shadow: 0 3px 0 #d9efe9; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .mcard { aspect-ratio: 1; perspective: 600px; cursor: pointer; border: none; background: none; padding: 0; font: inherit; }
+    .mcard .inner { position: relative; width: 100%; height: 100%; transition: transform 0.35s; transform-style: preserve-3d; }
+    .mcard.flip .inner, .mcard.done .inner { transform: rotateY(180deg); }
+    .face {
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      border-radius: 16px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 4px 0 rgba(30, 35, 70, 0.12);
+    }
+    .back { background: #14b8a6; color: #fff; font-size: 2rem; font-family: "Fredoka", sans-serif; }
+    .front { background: #fff; transform: rotateY(180deg); font-size: clamp(1rem, 3.5vw, 1.35rem); font-weight: 800; padding: 0.3rem; word-break: break-word; }
+    .front.emoji { font-size: clamp(2rem, 8vw, 3rem); }
+    .mcard.done .front { background: #e7f8ee; box-shadow: 0 4px 0 #a7e3bf; }
+    .win { margin: 1.3rem auto 0; max-width: 520px; background: #fff; border-radius: 20px; padding: 1.2rem; box-shadow: 0 10px 30px rgba(30,35,70,.08); }
+    .win h2 { font-family: "Fredoka", sans-serif; margin: 0.2rem 0; }
+    .again { background: #ff6b4a; color: #fff; border: none; border-radius: 14px; padding: 0.75rem 1.3rem; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #e8502e; }
+  </style>
+</head>
+<body>
+  <div class="memory-page">
+    <h1>🐾 Animal Memory</h1>
+    <p class="sub">Find the pairs: picture + English word. · Encuentra las parejas.</p>
+    <div class="hud"><span>🔁 Moves: <b id="moves">0</b></span><span>✅ Pairs: <b id="pairs">0</b>/<b id="total">0</b></span><span>⏱ <b id="time">0:00</b></span></div>
+    <div class="board" id="board"></div>
+    <div class="win" id="win" hidden>
+      <h2 id="win-title">Well done!</h2>
+      <p id="win-text"></p>
+      <p id="win-save" style="color:#62688a"></p>
+      <button class="again" id="again">Play again · Otra vez</button>
+    </div>
+  </div>
+
+  <script>
+    // ✏️ Cambia aquí las parejas (emoji + palabra) para reutilizar el juego con otro vocabulario
+    const PAIRS = [
+      ["🐶", "dog"], ["🐱", "cat"], ["🐴", "horse"], ["🐮", "cow"],
+      ["🐷", "pig"], ["🐔", "chicken"], ["🐰", "rabbit"], ["🐭", "mouse"]
+    ];
+    const GAME_ID = "memory-animals";
+
+    const board = document.getElementById("board");
+    let first = null, busy = false, moves = 0, found = 0, t0 = 0, timer = null, misses = {};
+
+    const speak = (w) => {
+      if (!("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(w); u.lang = "en-GB"; u.rate = 0.9;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    };
+
+    function start() {
+      const cards = PAIRS.flatMap(([e, w], i) => [{ id: i, text: e, emoji: true }, { id: i, text: w }])
+        .sort(() => Math.random() - 0.5);
+      board.innerHTML = "";
+      first = null; busy = false; moves = 0; found = 0; misses = {};
+      document.getElementById("moves").textContent = 0;
+      document.getElementById("pairs").textContent = 0;
+      document.getElementById("total").textContent = PAIRS.length;
+      document.getElementById("win").hidden = true;
+      clearInterval(timer); t0 = 0;
+      document.getElementById("time").textContent = "0:00";
+
+      cards.forEach((c) => {
+        const b = document.createElement("button");
+        b.className = "mcard";
+        b.dataset.id = c.id;
+        b.innerHTML = `<div class="inner"><div class="face back">?</div><div class="face front ${c.emoji ? "emoji" : ""}"></div></div>`;
+        b.querySelector(".front").textContent = c.text;
+        b.addEventListener("click", () => flip(b));
+        board.appendChild(b);
+      });
+    }
+
+    function tick() {
+      const s = Math.floor((Date.now() - t0) / 1000);
+      document.getElementById("time").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function flip(card) {
+      if (busy || card === first || card.classList.contains("done")) return;
+      if (!t0) { t0 = Date.now(); timer = setInterval(tick, 500); }
+      card.classList.add("flip");
+      if (!first) { first = card; return; }
+
+      moves++;
+      document.getElementById("moves").textContent = moves;
+      if (first.dataset.id === card.dataset.id) {
+        first.classList.add("done"); card.classList.add("done");
+        speak(PAIRS[card.dataset.id][1]);
+        found++;
+        document.getElementById("pairs").textContent = found;
+        first = null;
+        if (found === PAIRS.length) setTimeout(finish, 600);
+      } else {
+        [first, card].forEach((c) => { const w = PAIRS[c.dataset.id][1]; misses[w] = (misses[w] || 0) + 1; });
+        busy = true;
+        const a = first; first = null;
+        setTimeout(() => { a.classList.remove("flip"); card.classList.remove("flip"); busy = false; }, 900);
+      }
+    }
+
+    async function finish() {
+      clearInterval(timer);
+      const seconds = (Date.now() - t0) / 1000;
+      const extra = moves - PAIRS.length;
+      const score = Math.max(1, 10 - Math.floor(extra / 2)); // 10 = perfecto
+      document.getElementById("win-title").textContent = score >= 9 ? "Amazing memory! 🧠" : score >= 6 ? "Well done! 👏" : "Good job! 💪";
+      document.getElementById("win-text").textContent = `${moves} moves · ${document.getElementById("time").textContent} min · ${score}/10`;
+      document.getElementById("win").hidden = false;
+      const fails = Object.entries(misses).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([w, n]) => `${w} (${n}×)`);
+      document.getElementById("win-save").textContent = await saveResult(GAME_ID, score, 10, { seconds, fails });
+    }
+
+    document.getElementById("again").addEventListener("click", start);
+    start();
+  </script>
+
+  <!-- ★ Menú, acceso por curso y guardado de progreso ★ -->
+  <script src="../../js/tf.js?v=202612171318" data-game="memory-animals"></script>
+</body>
+</html>
