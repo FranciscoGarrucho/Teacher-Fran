@@ -41,8 +41,10 @@ const Progress = {
     return Object.values(this.all(alias)).reduce((sum, r) => sum + (r.stars || 0), 0);
   },
 
-  // Guarda el resultado de una partida. Devuelve una promesa con
-  // "saved" | "local-only" | "error".
+  // Guarda el resultado de una partida. Responde AL INSTANTE:
+  //   "saved"      → guardado y en cola para enviarse a la hoja del profe
+  //   "local-only" → solo en el navegador (no hay URL de Apps Script)
+  // El envío a la hoja se hace en segundo plano y se reintenta si falla.
   async save(player, gameId, score, total) {
     const stars = Progress.starsFor(score, total);
 
@@ -54,26 +56,11 @@ const Progress = {
       try { localStorage.setItem(this.key(player.alias), JSON.stringify(data)); } catch (e) {}
     }
 
-    // 2) Hoja de cálculo vía Apps Script
+    // 2) Hoja de cálculo: a la cola de envíos, sin esperar
     if (!CONFIG.APPS_SCRIPT_URL) return "local-only";
-    try {
-      await fetch(CONFIG.APPS_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors", // Apps Script no devuelve cabeceras CORS; así el envío funciona igual
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          alias: player.alias,
-          course: player.course,
-          game: gameId,
-          score,
-          total,
-          stars
-        })
-      });
-      return "saved";
-    } catch (e) {
-      return "error";
-    }
+    Outbox.add({ alias: player.alias, course: player.course, game: gameId, score, total, stars });
+    Outbox.flush();
+    return "saved";
   },
 
   // Atajo para tus creaciones HTML:  saveResult("mi-juego", 7, 10)
@@ -82,9 +69,7 @@ const Progress = {
     const player = Player.get();
     if (!player) return "Entra con tu alias en la portada para guardar tu progreso.";
     const status = await this.save(player, gameId, score, total);
-    return status === "saved" ? "✔ Progreso enviado al profe" :
-           status === "local-only" ? "✔ Progreso guardado en este navegador" :
-           "⚠ No se pudo enviar el progreso. Avisa al profe.";
+    return status === "saved" ? "✔ Progreso guardado" : "✔ Progreso guardado en este navegador";
   },
 
   starsFor(score, total) {
@@ -95,6 +80,56 @@ const Progress = {
     return 0;
   }
 };
+
+// ==============================================
+//  COLA DE ENVÍOS A LA HOJA (segundo plano + reintentos)
+// ==============================================
+// Cada resultado se apunta en la cola del navegador y se borra cuando
+// llega a Apps Script. Si falla (sin internet, Google lento…), se
+// reintenta solo la próxima vez que el alumno abra cualquier página.
+const Outbox = {
+  KEY: "tf_outbox",
+  sending: false,
+
+  list() {
+    try { return JSON.parse(localStorage.getItem(this.KEY)) || []; } catch (e) { return []; }
+  },
+  write(items) {
+    try { localStorage.setItem(this.KEY, JSON.stringify(items.slice(-200))); } catch (e) {}
+  },
+  add(item) {
+    item.uid = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    this.write(this.list().concat(item));
+  },
+
+  async flush() {
+    if (this.sending || !CONFIG.APPS_SCRIPT_URL) return;
+    this.sending = true;
+    try {
+      for (const item of this.list()) {
+        try {
+          await fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",      // Apps Script no devuelve cabeceras CORS; el envío funciona igual
+            keepalive: true,      // sigue enviándose aunque el alumno cambie de página
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(item)
+          });
+          this.write(this.list().filter((x) => x.uid !== item.uid));
+        } catch (e) {
+          break; // sin conexión: se reintentará más tarde
+        }
+      }
+    } finally {
+      this.sending = false;
+    }
+  }
+};
+
+// Al abrir cualquier página, se envía lo que hubiera quedado pendiente
+if (typeof window !== "undefined") {
+  window.addEventListener("load", () => Outbox.flush());
+}
 
 // Función global sencilla para usar en cualquier creación HTML
 function saveResult(gameId, score, total) {

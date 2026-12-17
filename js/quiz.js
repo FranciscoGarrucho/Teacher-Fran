@@ -115,13 +115,9 @@
     const stars = Progress.starsFor(score, total);
     $("result-stars").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
     $("result-score").textContent = `${score} / ${total} correctas`;
-    $("save-status").textContent = "Guardando…";
-
     const status = await Progress.save(player, gameId, score, total);
     $("save-status").textContent =
-      status === "saved" ? "✔ Progreso enviado al profe" :
-      status === "local-only" ? "✔ Progreso guardado en este navegador" :
-      "⚠ No se pudo enviar el progreso. Avisa al profe.";
+      status === "saved" ? "✔ Progreso guardado" : "✔ Progreso guardado en este navegador";
   }
 
   $("retry-btn").addEventListener("click", start);
