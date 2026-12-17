@@ -1,0 +1,15 @@
+{
+  "instructions": "Look at the clock. What's the time?",
+  "questions": [
+    { "q": "What's the time?", "clock": "3:00",  "options": ["It's three o'clock", "It's nine o'clock", "It's twelve o'clock", "It's half past three"] },
+    { "q": "What's the time?", "clock": "7:30",  "options": ["It's half past seven", "It's half past six", "It's seven o'clock", "It's quarter past seven"] },
+    { "q": "What's the time?", "clock": "10:15", "options": ["It's quarter past ten", "It's quarter to ten", "It's half past ten", "It's quarter past three"] },
+    { "q": "What's the time?", "clock": "4:45",  "options": ["It's quarter to five", "It's quarter past four", "It's quarter to four", "It's half past four"] },
+    { "q": "What's the time?", "clock": "12:00", "options": ["It's twelve o'clock", "It's six o'clock", "It's half past twelve", "It's one o'clock"] },
+    { "q": "What's the time?", "clock": "8:30",  "options": ["It's half past eight", "It's half past six", "It's eight o'clock", "It's quarter to nine"] },
+    { "q": "What's the time?", "clock": "2:15",  "options": ["It's quarter past two", "It's quarter to two", "It's quarter past three", "It's two o'clock"] },
+    { "q": "What's the time?", "clock": "5:45",  "options": ["It's quarter to six", "It's quarter past five", "It's quarter to five", "It's half past five"] },
+    { "q": "What's the time?", "clock": "9:00",  "options": ["It's nine o'clock", "It's three o'clock", "It's half past nine", "It's ten o'clock"] },
+    { "q": "What's the time?", "clock": "11:30", "options": ["It's half past eleven", "It's half past twelve", "It's eleven o'clock", "It's quarter past eleven"] }
+  ]
+}

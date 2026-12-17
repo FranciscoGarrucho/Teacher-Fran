@@ -1,0 +1,15 @@
+{
+  "instructions": "Choose the correct English word.",
+  "questions": [
+    { "q": "Destornillador",           "image": "🪛", "options": ["Screwdriver", "Hammer", "Pliers", "Drill"] },
+    { "q": "Alicates",                 "options": ["Pliers", "Screwdriver", "Wrench", "Saw"] },
+    { "q": "Pelacables",               "options": ["Wire stripper", "Cable cutter", "Wire nut", "Tape measure"] },
+    { "q": "Polímetro / multímetro",   "options": ["Multimeter", "Thermometer", "Speedometer", "Barometer"] },
+    { "q": "Enchufe (en la pared)",    "image": "🔌", "options": ["Socket", "Switch", "Bulb", "Fuse"] },
+    { "q": "Interruptor",              "options": ["Switch", "Socket", "Plug", "Wire"] },
+    { "q": "Bombilla",                 "image": "💡", "options": ["Light bulb", "Lamp post", "Battery", "Fuse"] },
+    { "q": "Cinta aislante",           "options": ["Insulating tape", "Measuring tape", "Wire stripper", "Glue gun"] },
+    { "q": "Taladro",                  "options": ["Drill", "Saw", "Hammer", "Ladder"] },
+    { "q": "Cable",                    "options": ["Wire", "Wheel", "Wall", "Watt"] }
+  ]
+}

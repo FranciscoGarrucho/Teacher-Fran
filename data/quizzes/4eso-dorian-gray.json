@@ -1,0 +1,15 @@
+{
+  "instructions": "The Picture of Dorian Gray — how much do you remember?",
+  "questions": [
+    { "q": "Who wrote The Picture of Dorian Gray?",                       "options": ["Oscar Wilde", "Charles Dickens", "Mary Shelley", "Arthur Conan Doyle"] },
+    { "q": "Who paints Dorian's portrait?",                               "options": ["Basil Hallward", "Lord Henry Wotton", "Alan Campbell", "James Vane"] },
+    { "q": "Which character influences Dorian with his ideas about youth and pleasure?", "options": ["Lord Henry Wotton", "Basil Hallward", "Sibyl Vane", "James Vane"] },
+    { "q": "What changes in the portrait as Dorian commits bad actions?", "options": ["It becomes old and ugly", "It disappears", "It changes colour", "It starts to talk"] },
+    { "q": "Who is Sibyl Vane?",                                          "options": ["A young actress", "Dorian's sister", "A famous painter", "Lord Henry's wife"] },
+    { "q": "Where does the story take place?",                            "options": ["London", "Paris", "New York", "Dublin"] },
+    { "q": "What does 'vain' mean?",                                      "options": ["Too proud of your appearance", "Very tired", "Very generous", "Extremely shy"] },
+    { "q": "What does Dorian wish for at the start of the novel?",        "options": ["To stay young while the picture grows old", "To become a famous painter", "To marry Sibyl Vane", "To be very rich"] },
+    { "q": "What does 'conscience' mean?",                                "options": ["The inner voice that tells you right from wrong", "A type of painting", "A big party", "A secret room"] },
+    { "q": "How does the novel end?",                                     "options": ["Dorian stabs the portrait and is found dead", "Dorian marries Sibyl", "Basil buys back the portrait", "Dorian moves to Paris"] }
+  ]
+}

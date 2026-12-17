@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Fran · English Games</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Teacher Fran</h1>
+      <p class="subtitle">English games · Juegos de inglés</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panel de jugador -->
+    <section id="player-panel" class="card player">
+      <div id="player-login">
+        <h2>¿Quién juega? · Who's playing?</h2>
+        <p class="hint">Escribe el <strong>alias</strong> que te dio el profe. No uses tu nombre real.</p>
+        <form id="login-form" class="login-form" autocomplete="off">
+          <input id="alias-input" type="text" maxlength="20" placeholder="Tu alias (ej. Tiger23)" required>
+          <select id="course-input" required>
+            <option value="">Tu curso…</option>
+            <option value="1eso">1º ESO</option>
+            <option value="2eso">2º ESO</option>
+            <option value="4eso">4º ESO</option>
+            <option value="cfgb">CFGB Electricidad</option>
+          </select>
+          <button type="submit" class="btn">Entrar · Let's go!</button>
+        </form>
+      </div>
+      <div id="player-info" hidden>
+        <p>Hola, <strong id="player-alias"></strong> 👋 <span class="badge" id="player-course"></span></p>
+        <p class="stars">⭐ <span id="player-stars">0</span> estrellas</p>
+        <button id="logout-btn" class="btn btn-ghost">Cambiar de jugador</button>
+      </div>
+    </section>
+
+    <!-- Juegos por curso -->
+    <section id="courses"></section>
+  </main>
+
+  <footer class="footer">
+    <p>Teacher Fran · Web de juegos de inglés</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

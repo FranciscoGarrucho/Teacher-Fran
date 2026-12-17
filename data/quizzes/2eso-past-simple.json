@@ -1,0 +1,15 @@
+{
+  "instructions": "Choose the correct past simple form.",
+  "questions": [
+    { "q": "Yesterday I ___ to the park.",          "options": ["went", "go", "goed", "gone"] },
+    { "q": "She ___ a pizza last night.",           "options": ["ate", "eat", "eated", "eaten"] },
+    { "q": "We ___ a film on Saturday.",            "options": ["saw", "see", "seed", "seen"] },
+    { "q": "He ___ a new phone last week.",         "options": ["bought", "buyed", "buy", "brought"] },
+    { "q": "They ___ football after school.",       "options": ["played", "plaied", "play", "playd"] },
+    { "q": "I ___ my homework yesterday.",          "options": ["did", "do", "done", "doed"] },
+    { "q": "My mum ___ a cake for my birthday.",    "options": ["made", "maked", "make", "maded"] },
+    { "q": "We ___ to music in the car.",           "options": ["listened", "listen", "listenned", "listed"] },
+    { "q": "He ___ his keys at home.",              "options": ["left", "leaved", "leave", "lefted"] },
+    { "q": "I ___ a letter to my grandma.",         "options": ["wrote", "writed", "write", "written"] }
+  ]
+}

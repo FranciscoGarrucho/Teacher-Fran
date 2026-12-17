@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz · Teacher Fran</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1 id="quiz-title">Loading…</h1>
+      <p class="subtitle" id="quiz-instructions"></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="quiz-box">
+      <div class="game-header">
+        <a href="../index.html" class="btn btn-ghost">← Volver</a>
+        <span class="badge" id="counter"></span>
+      </div>
+      <div class="progress-bar"><div id="bar"></div></div>
+      <div class="question-visual" id="visual"></div>
+      <p class="question" id="question"></p>
+      <div class="options" id="options"></div>
+      <p class="feedback" id="feedback"></p>
+    </section>
+
+    <section class="card result" id="result-box" hidden>
+      <h2>Well done! · ¡Bien hecho!</h2>
+      <p class="big-stars" id="result-stars"></p>
+      <p id="result-score"></p>
+      <p class="save-status" id="save-status"></p>
+      <p>
+        <button class="btn" id="retry-btn">Jugar otra vez</button>
+        <a href="../index.html" class="btn btn-ghost">Volver al inicio</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/progress.js"></script>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
