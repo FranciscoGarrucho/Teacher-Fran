@@ -1,74 +1,79 @@
 // Lógica de la portada
 (function () {
-  const loginBox = document.getElementById("player-login");
-  const infoBox = document.getElementById("player-info");
-  const coursesBox = document.getElementById("courses");
+  const $ = (id) => document.getElementById(id);
 
-  function render() {
+  // Rellenar el desplegable de cursos (sin "Para todos")
+  Object.entries(COURSES).forEach(([id, c]) => {
+    if (id === "todos") return;
+    const o = document.createElement("option");
+    o.value = id;
+    o.textContent = c.name;
+    $("course-input").appendChild(o);
+  });
+
+  function renderPlayer() {
     const player = Player.get();
-    loginBox.hidden = !!player;
-    infoBox.hidden = !player;
-
+    $("player-login").hidden = !!player;
+    $("player-info").hidden = !player;
     if (player) {
-      document.getElementById("player-alias").textContent = player.alias;
-      document.getElementById("player-course").textContent = COURSES[player.course]?.name || "";
-      document.getElementById("player-stars").textContent = Progress.totalStars(player.alias);
+      $("player-alias").textContent = player.alias;
+      $("player-course").textContent = COURSES[player.course]?.name || "";
+      $("player-stars").textContent = Progress.totalStars(player.alias);
+      $("my-course-btn").href = `curso.html?c=${player.course}`;
     }
+  }
 
-    coursesBox.innerHTML = "";
-    // Si hay jugador, su curso aparece primero
-    const order = Object.keys(COURSES).sort((a, b) =>
-      (player && a === player.course ? -1 : 0) - (player && b === player.course ? -1 : 0)
-    );
-
-    order.forEach((courseId) => {
-      const course = COURSES[courseId];
-      const games = GAMES.filter((g) => g.course === courseId);
-      if (!games.length) return;
-
-      const title = document.createElement("h2");
-      title.className = "course-title";
-      title.textContent = `${course.emoji} ${course.name}`;
-      coursesBox.appendChild(title);
-
-      const grid = document.createElement("div");
-      grid.className = "games";
-
-      games.forEach((g) => {
-        const a = document.createElement("a");
-        a.className = "game-card" + (player ? "" : " locked");
-        a.href = g.url ? g.url : `games/quiz.html?id=${encodeURIComponent(g.id)}`;
-
-        const best = player ? Progress.best(player.alias, g.id) : null;
-        const starsTxt = best ? "⭐".repeat(best.stars) + ` ${best.score}/${best.total}` : "";
-
-        a.innerHTML = `
-          <span class="emoji">${g.emoji}</span>
-          <h3></h3>
-          <p></p>
-          <span class="best">${starsTxt}</span>`;
-        a.querySelector("h3").textContent = g.title;
-        a.querySelector("p").textContent = g.desc;
-        grid.appendChild(a);
-      });
-
-      coursesBox.appendChild(grid);
+  function renderIndex() {
+    const box = $("course-index");
+    box.innerHTML = "";
+    Object.entries(COURSES).forEach(([id, c]) => {
+      const n = GAMES.filter((g) => g.course === id).length;
+      const a = document.createElement("a");
+      a.className = "course-card";
+      a.href = `curso.html?c=${id}`;
+      a.innerHTML = `<span class="emoji"></span><h3></h3><p></p><span class="count"></span>`;
+      a.querySelector(".emoji").textContent = c.emoji;
+      a.querySelector("h3").textContent = c.name;
+      a.querySelector("p").textContent = c.desc;
+      a.querySelector(".count").textContent = `${n} ${n === 1 ? "actividad" : "actividades"}`;
+      box.appendChild(a);
     });
   }
 
-  document.getElementById("login-form").addEventListener("submit", (e) => {
+  function renderLatest() {
+    const box = $("latest");
+    box.innerHTML = "";
+    GAMES.slice()
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+      .slice(0, 4)
+      .forEach((g) => box.appendChild(gameCard(g, "")));
+  }
+
+  function renderSearch() {
+    const q = $("search").value.trim().toLowerCase();
+    const box = $("search-results");
+    box.innerHTML = "";
+    if (q.length < 2) return;
+    const hits = GAMES.filter((g) =>
+      (g.title + " " + g.desc + " " + (COURSES[g.course]?.name || "")).toLowerCase().includes(q)
+    );
+    if (!hits.length) box.innerHTML = '<p class="hint">No hay resultados.</p>';
+    hits.forEach((g) => box.appendChild(gameCard(g, "")));
+  }
+
+  $("login-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    const alias = document.getElementById("alias-input").value;
-    const course = document.getElementById("course-input").value;
+    const alias = $("alias-input").value;
+    const course = $("course-input").value;
     if (!alias.trim() || !course) return;
     Player.set(alias, course);
-    render();
+    renderPlayer();
   });
 
-  document.getElementById("logout-btn").addEventListener("click", () => {
-    Player.clear();
-    render();
-  });
+  $("logout-btn").addEventListener("click", () => { Player.clear(); renderPlayer(); });
+  $("search").addEventListener("input", renderSearch);
 
-  render();
+  renderPlayer();
+  renderIndex();
+  renderLatest();
 })();

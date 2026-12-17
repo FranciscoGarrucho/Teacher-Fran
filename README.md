@@ -9,7 +9,11 @@ Web de juegos de inglés para mi alumnado (1º ESO, 2º ESO, 4º ESO y CFGB Elec
 ## Estructura
 
 ```
-index.html                 Portada: alias + juegos por curso
+index.html                 Portada: alias, índice de cursos, novedades y buscador
+curso.html                 Página de cada curso (curso.html?c=1eso…)
+js/layout.js               Menú común de todas las páginas
+css/style.css              Estilos (fuentes en fonts/, sin servicios externos)
+creaciones/                ← tus páginas HTML propias
 games/quiz.html            Motor de quiz (sirve para todos los juegos tipo test)
 js/config.js               ← aquí va la URL de Apps Script
 js/catalog.js              ← lista de cursos y juegos

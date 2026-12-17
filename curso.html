@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curso · Teacher Fran</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="">
+  <header class="hero">
+    <div class="hero-inner"><span class="dot"></span>
+      <h1 id="course-title">Curso</h1>
+      <p class="subtitle" id="course-desc"></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="sections"></div>
+  </main>
+
+  <footer class="footer">
+    <p>Teacher Fran · Web de inglés</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    (function () {
+      const id = new URLSearchParams(location.search).get("c");
+      const course = COURSES[id];
+      if (!course) {
+        document.getElementById("course-title").textContent = "Curso no encontrado";
+        return;
+      }
+      document.title = `${course.name} · Teacher Fran`;
+      document.getElementById("course-title").textContent = `${course.emoji} ${course.name}`;
+      document.getElementById("course-desc").textContent = course.desc;
+
+      const items = GAMES.filter((g) => g.course === id);
+      const box = document.getElementById("sections");
+
+      if (!items.length) {
+        box.innerHTML = '<div class="card"><p class="hint">Todavía no hay actividades en este curso. ¡Pronto!</p></div>';
+        return;
+      }
+
+      // Agrupar por tipo (Quiz, Juego, Actividad…)
+      Object.entries(TYPES).forEach(([typeId, typeName]) => {
+        const group = items.filter((g) => (g.type || (g.url ? "actividad" : "quiz")) === typeId);
+        if (!group.length) return;
+        const h = document.createElement("h2");
+        h.className = "section-title";
+        h.textContent = typeName;
+        box.appendChild(h);
+        const grid = document.createElement("div");
+        grid.className = "games";
+        group.forEach((g) => grid.appendChild(gameCard(g, "")));
+        box.appendChild(grid);
+      });
+    })();
+  </script>
+</body>
+</html>

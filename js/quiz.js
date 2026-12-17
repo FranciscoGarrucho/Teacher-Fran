@@ -43,7 +43,7 @@
         ${ticks}
         <line x1="100" y1="100" x2="100" y2="52" stroke="#1d2433" stroke-width="7" stroke-linecap="round"
               transform="rotate(${hourAngle} 100 100)"/>
-        <line x1="100" y1="100" x2="100" y2="30" stroke="#d64545" stroke-width="4" stroke-linecap="round"
+        <line x1="100" y1="100" x2="100" y2="38" stroke="#d64545" stroke-width="4" stroke-linecap="round"
               transform="rotate(${minAngle} 100 100)"/>
         <circle cx="100" cy="100" r="6" fill="#1d2433"/>
       </svg>`;

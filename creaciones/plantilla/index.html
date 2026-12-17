@@ -6,7 +6,7 @@
   <title>Ejemplo de creación · Teacher Fran</title>
   <link rel="stylesheet" href="../../css/style.css">
 </head>
-<body>
+<body data-root="../../">
   <!--
     PLANTILLA PARA TUS CREACIONES HTML
     -----------------------------------
@@ -18,8 +18,10 @@
   -->
 
   <header class="hero">
+    <div class="hero-inner">
     <h1>🧩 Ejemplo de creación</h1>
     <p class="subtitle">Una actividad HTML propia que guarda el progreso</p>
+    </div>
   </header>
 
   <main class="container">
@@ -37,7 +39,9 @@
 
   <!-- Necesarios para guardar el progreso -->
   <script src="../../js/config.js"></script>
+  <script src="../../js/catalog.js"></script>
   <script src="../../js/progress.js"></script>
+  <script src="../../js/layout.js"></script>
 
   <script>
     async function check(btn, ok) {

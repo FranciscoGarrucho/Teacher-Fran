@@ -4,28 +4,38 @@
 // Dos tipos de entrada:
 //
 //  A) QUIZ (tipo test): crea data/quizzes/<id>.json y añade
-//     { id, course, emoji, title, desc }
+//     { id, course, emoji, title, desc, date }
 //
 //  B) CREACIÓN HTML PROPIA: mete tu página en creaciones/<carpeta>/index.html
-//     y añade { id, course, emoji, title, desc, url: "creaciones/<carpeta>/" }
+//     y añade { id, course, emoji, title, desc, date, type, url: "creaciones/<carpeta>/" }
 //
-// course puede ser "1eso", "2eso", "4eso", "cfgb" o "todos".
+// course: "1eso", "2eso", "4eso", "cfgb" o "todos"
+// type (opcional): "quiz", "juego", "actividad", "presentacion", "lectura"
+// date: fecha en que lo añades (AAAA-MM-DD). Lo más reciente sale en "Novedades".
 
 const COURSES = {
-  "1eso":  { name: "1º ESO", emoji: "🌱" },
-  "2eso":  { name: "2º ESO", emoji: "🚀" },
-  "4eso":  { name: "4º ESO", emoji: "🎓" },
-  "cfgb":  { name: "CFGB Electricidad", emoji: "⚡" },
-  "todos": { name: "Para todos", emoji: "🌍" }
+  "1eso":  { name: "1º ESO", emoji: "🌱", desc: "Vocabulario básico, la hora, proyecto lector." },
+  "2eso":  { name: "2º ESO", emoji: "🚀", desc: "Pasado simple, verbos irregulares y más." },
+  "4eso":  { name: "4º ESO", emoji: "🎓", desc: "On Track y proyecto lector: Dorian Gray." },
+  "cfgb":  { name: "CFGB Electricidad", emoji: "⚡", desc: "Inglés técnico para electricistas." },
+  "todos": { name: "Para todos", emoji: "🌍", desc: "Actividades para cualquier curso." }
+};
+
+const TYPES = {
+  quiz: "Quiz",
+  juego: "Juego",
+  actividad: "Actividad",
+  presentacion: "Presentación",
+  lectura: "Lectura"
 };
 
 const GAMES = [
   // --- Creaciones HTML propias ---
-  { id: "plantilla", course: "todos", emoji: "🧩", title: "Ejemplo de creación", desc: "Plantilla para tus propias páginas.", url: "creaciones/plantilla/" },
+  { id: "plantilla", course: "todos", emoji: "🧩", title: "Ejemplo de creación", desc: "Plantilla para tus propias páginas.", url: "creaciones/plantilla/", type: "actividad", date: "2026-12-17" },
 
   // --- Quizzes ---
-  { id: "1eso-time",           course: "1eso", emoji: "🕒", title: "What's the time?",       desc: "Mira el reloj y elige la hora correcta." },
-  { id: "2eso-past-simple",    course: "2eso", emoji: "⏪", title: "Past Simple Challenge",  desc: "Verbos irregulares en pasado." },
-  { id: "4eso-dorian-gray",    course: "4eso", emoji: "🖼️", title: "Dorian Gray Quiz",        desc: "Vocabulario y comprensión del libro." },
-  { id: "cfgb-electric-tools", course: "cfgb", emoji: "🔧", title: "Electrician's Toolbox", desc: "Herramientas y materiales en inglés." }
+  { id: "1eso-time",           course: "1eso", emoji: "🕒", title: "What's the time?",       desc: "Mira el reloj y elige la hora correcta.", date: "2026-12-17" },
+  { id: "2eso-past-simple",    course: "2eso", emoji: "⏪", title: "Past Simple Challenge",  desc: "Verbos irregulares en pasado.",           date: "2026-12-17" },
+  { id: "4eso-dorian-gray",    course: "4eso", emoji: "🖼️", title: "Dorian Gray Quiz",        desc: "Vocabulario y comprensión del libro.",    date: "2026-12-17" },
+  { id: "cfgb-electric-tools", course: "cfgb", emoji: "🔧", title: "Electrician's Toolbox", desc: "Herramientas y materiales en inglés.",     date: "2026-12-17" }
 ];
