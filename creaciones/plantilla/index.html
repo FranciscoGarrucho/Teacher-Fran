@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo de creación · Teacher Fran</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <!--
+    PLANTILLA PARA TUS CREACIONES HTML
+    -----------------------------------
+    1. Copia esta carpeta y renómbrala (ej. creaciones/animals-memory/).
+    2. Pon dentro tu propio HTML (puedes borrar todo lo de <main>).
+    3. Para guardar el progreso, deja los 3 <script> de abajo y llama a:
+          saveResult("id-del-juego", aciertos, total)
+    4. Añade la entrada en js/catalog.js con url: "creaciones/<carpeta>/".
+  -->
+
+  <header class="hero">
+    <h1>🧩 Ejemplo de creación</h1>
+    <p class="subtitle">Una actividad HTML propia que guarda el progreso</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <a href="../../index.html" class="btn btn-ghost">← Volver</a>
+      <p class="question">How do you say "perro" in English?</p>
+      <div class="options">
+        <button class="option" onclick="check(this, true)">Dog</button>
+        <button class="option" onclick="check(this, false)">Cat</button>
+        <button class="option" onclick="check(this, false)">Bird</button>
+      </div>
+      <p class="feedback" id="feedback"></p>
+    </section>
+  </main>
+
+  <!-- Necesarios para guardar el progreso -->
+  <script src="../../js/config.js"></script>
+  <script src="../../js/progress.js"></script>
+
+  <script>
+    async function check(btn, ok) {
+      document.querySelectorAll(".option").forEach(b => b.disabled = true);
+      btn.classList.add(ok ? "correct" : "wrong");
+      const fb = document.getElementById("feedback");
+      fb.textContent = ok ? "✅ Correct!" : "❌ Oops! It's 'Dog'.";
+      fb.className = "feedback " + (ok ? "ok" : "bad");
+
+      // ← Así se guarda el resultado: (id, aciertos, total)
+      const msg = await saveResult("plantilla", ok ? 1 : 0, 1);
+      fb.textContent += "  " + msg;
+    }
+  </script>
+</body>
+</html>

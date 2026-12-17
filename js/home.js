@@ -37,7 +37,7 @@
       games.forEach((g) => {
         const a = document.createElement("a");
         a.className = "game-card" + (player ? "" : " locked");
-        a.href = `games/quiz.html?id=${encodeURIComponent(g.id)}`;
+        a.href = g.url ? g.url : `games/quiz.html?id=${encodeURIComponent(g.id)}`;
 
         const best = player ? Progress.best(player.alias, g.id) : null;
         const starsTxt = best ? "⭐".repeat(best.stars) + ` ${best.score}/${best.total}` : "";

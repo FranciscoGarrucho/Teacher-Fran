@@ -19,7 +19,18 @@ data/quizzes/*.json        ← preguntas de cada juego
 apps-script/Code.gs        Código para pegar en Apps Script (no forma parte de la web)
 ```
 
-## Añadir un juego nuevo
+## Añadir contenido
+
+### Una creación HTML propia (juego, actividad, presentación…)
+
+1. Crea una carpeta en `creaciones/` (copia `creaciones/plantilla/`) y pon dentro tu `index.html`.
+2. Añade una línea en `js/catalog.js` con `url: "creaciones/<carpeta>/"` y el curso (o `"todos"`).
+3. ¿Quieres guardar el progreso? Incluye `config.js` y `progress.js` (ver la plantilla) y llama a
+   `saveResult("id", aciertos, total)` cuando el alumno termine.
+
+Para subirla sin programar: en GitHub, entra en la carpeta `creaciones` → **Add file → Upload files**.
+
+### Un quiz tipo test
 
 1. Crea `data/quizzes/<id>.json` (copia uno existente). **La primera opción de cada pregunta es la correcta**; el juego las baraja solo.
 2. Añade una línea en `js/catalog.js` con ese mismo `id` y el curso.

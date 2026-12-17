@@ -76,6 +76,17 @@ const Progress = {
     }
   },
 
+  // Atajo para tus creaciones HTML:  saveResult("mi-juego", 7, 10)
+  // Devuelve un texto listo para mostrar al alumno.
+  async quickSave(gameId, score, total) {
+    const player = Player.get();
+    if (!player) return "Entra con tu alias en la portada para guardar tu progreso.";
+    const status = await this.save(player, gameId, score, total);
+    return status === "saved" ? "✔ Progreso enviado al profe" :
+           status === "local-only" ? "✔ Progreso guardado en este navegador" :
+           "⚠ No se pudo enviar el progreso. Avisa al profe.";
+  },
+
   starsFor(score, total) {
     const pct = total ? score / total : 0;
     if (pct >= 0.9) return 3;
@@ -84,3 +95,8 @@ const Progress = {
     return 0;
   }
 };
+
+// Función global sencilla para usar en cualquier creación HTML
+function saveResult(gameId, score, total) {
+  return Progress.quickSave(gameId, score, total);
+}
