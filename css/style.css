@@ -69,6 +69,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: 0.2p
   bottom: -60px; right: -40px;
 }
 .hero-inner { position: relative; z-index: 1; }
+.hero-logo { display: block; margin: 0 auto 0.8rem; width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 .hero h1 {
   margin: 0;
   font-size: clamp(2.2rem, 6vw, 3.6rem);
@@ -330,6 +331,7 @@ h2 { margin-top: 0; }
   .hero::before { width: 140px; height: 140px; top: -70px; left: -60px; }
   .hero::after  { width: 110px; height: 110px; bottom: -55px; right: -45px; }
   .hero .dot { display: none; }
+  .hero-logo { width: 84px; height: 84px; border-radius: 20px; }
   .question { font-size: 1.35rem; }
 }
 

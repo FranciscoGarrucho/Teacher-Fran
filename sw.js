@@ -5,7 +5,7 @@
 //   y si no hay conexión, la copia guardada.
 // · Fuentes e iconos: primero la copia guardada (no cambian).
 // · Nunca guarda nada de Google (progreso, logins…).
-const CACHE = "teacher-fran-202612181100";
+const CACHE = "teacher-fran-202612181110";
 const STATIC = /\.(woff2|png|ico|svg)$/;
 
 self.addEventListener("install", () => self.skipWaiting());
