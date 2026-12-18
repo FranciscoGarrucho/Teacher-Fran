@@ -1,44 +1,20 @@
 {
-  "welcome": "Welcome to 1º ESO! 👋 Aquí tienes juegos y actividades para practicar inglés en clase y en casa.",
+  "welcome": "Welcome to 1º ESO! 👋 Aquí tienes los juegos y actividades de inglés de tu curso.",
   "units": [
-    { "id": "t1", "title": "1º trimestre", "desc": "The time, animals and basic vocabulary." },
-    { "id": "t2", "title": "2º trimestre", "desc": "Food and simple sentences." },
-    { "id": "t3", "title": "3º trimestre", "desc": "Review and more." }
-  ],
-  "reading": {
-    "title": "The Jungle Book",
-    "author": "Rudyard Kipling",
-    "emoji": "🐯",
-    "color": "#16a34a",
-    "desc": "Mowgli, a boy raised by wolves in the jungle of India, learns the Law of the Jungle with Baloo the bear and Bagheera the panther.",
-    "how": "Leemos el libro en español en clase y después vemos la película en inglés.",
-    "chapters": [
-      { "title": "Mowgli's Brothers", "summary": "A family of wolves finds a baby boy in the jungle and protects him from Shere Khan, the tiger.", "words": ["wolf", "tiger", "jungle", "pack"] },
-      { "title": "Kaa's Hunting", "summary": "Baloo teaches Mowgli the Law of the Jungle. The monkeys take Mowgli away and Kaa the python helps to rescue him.", "words": ["bear", "panther", "monkey", "snake"], "activities": ["1eso-jungle-quiz"] },
-      { "title": "Tiger! Tiger!", "summary": "Mowgli goes to live in a village, but he has to face Shere Khan one last time.", "words": ["village", "buffalo", "fire", "brave"], "activities": ["1eso-jungle-writing"] }
-    ],
-    "film": { "title": "The Jungle Book (Disney)", "note": "La veremos en inglés con subtítulos. Fíjate en cómo hablan Baloo y Bagheera." }
-  },
-  "vocab": [
-    { "id": "animals", "title": "Animals", "emoji": "🐾", "words": [
-      { "en": "dog", "es": "perro", "emoji": "🐶" }, { "en": "cat", "es": "gato", "emoji": "🐱" },
-      { "en": "horse", "es": "caballo", "emoji": "🐴" }, { "en": "cow", "es": "vaca", "emoji": "🐮" },
-      { "en": "pig", "es": "cerdo", "emoji": "🐷" }, { "en": "bird", "es": "pájaro", "emoji": "🐦" },
-      { "en": "fish", "es": "pez", "emoji": "🐟" }, { "en": "rabbit", "es": "conejo", "emoji": "🐰" },
-      { "en": "tiger", "es": "tigre", "emoji": "🐯" }, { "en": "monkey", "es": "mono", "emoji": "🐒" }
-    ]},
-    { "id": "food", "title": "Food", "emoji": "🍎", "words": [
-      { "en": "apple", "es": "manzana", "emoji": "🍎" }, { "en": "bread", "es": "pan", "emoji": "🍞" },
-      { "en": "cheese", "es": "queso", "emoji": "🧀" }, { "en": "egg", "es": "huevo", "emoji": "🥚" },
-      { "en": "milk", "es": "leche", "emoji": "🥛" }, { "en": "water", "es": "agua", "emoji": "💧" },
-      { "en": "chicken", "es": "pollo", "emoji": "🍗" }, { "en": "banana", "es": "plátano", "emoji": "🍌" },
-      { "en": "orange", "es": "naranja", "emoji": "🍊" }, { "en": "rice", "es": "arroz", "emoji": "🍚" }
-    ]},
-    { "id": "school", "title": "School objects", "emoji": "🎒", "words": [
-      { "en": "book", "es": "libro", "emoji": "📕" }, { "en": "pencil", "es": "lápiz", "emoji": "✏️" },
-      { "en": "pen", "es": "bolígrafo", "emoji": "🖊️" }, { "en": "ruler", "es": "regla", "emoji": "📏" },
-      { "en": "scissors", "es": "tijeras", "emoji": "✂️" }, { "en": "bag", "es": "mochila", "emoji": "🎒" },
-      { "en": "desk", "es": "pupitre", "emoji": "🪑" }, { "en": "notebook", "es": "cuaderno", "emoji": "📓" }
-    ]}
+    {
+      "id": "t1",
+      "title": "1º trimestre",
+      "desc": ""
+    },
+    {
+      "id": "t2",
+      "title": "2º trimestre",
+      "desc": ""
+    },
+    {
+      "id": "t3",
+      "title": "3º trimestre",
+      "desc": ""
+    }
   ]
 }
