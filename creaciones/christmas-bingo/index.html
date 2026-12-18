@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Bingo · Teacher Fran</title>
+<style>
+:root{color-scheme:dark;--bg:#0f3b2a;--bg2:#0b2e20;--panel:#14492f;--red:#c8203e;--red2:#8f1329;--gold:#f4c13b;--ink:#fdf6ec;--mute:#b9d3c4;--snow:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 30% 0%,#1a5a3c 0,var(--bg) 45%,var(--bg2) 100%) fixed;color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,.big{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+.bingo button{font:800 17px Nunito,sans-serif;border:0;border-radius:14px;min-height:46px;padding:0 18px;cursor:pointer;color:var(--ink);background:#ffffff1f}
+.bingo button:hover{background:#ffffff33}.bingo button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bingo button:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body class="bingo">
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px clamp(16px,3vw,36px);}
+header h1{font-size:clamp(30px,4vw,48px);font-weight:700;flex:1 1 auto}
+header h1 span{color:var(--gold)}
+.count{font:600 22px Fredoka,sans-serif;background:#00000033;border-radius:999px;padding:6px 16px;white-space:nowrap}
+.count b{color:var(--gold);font-size:28px}
+#next{background:var(--red);font:700 24px Fredoka,sans-serif;min-height:58px;padding:0 28px;box-shadow:0 5px 0 var(--red2)}
+#next:hover{background:#dc2a49}#next:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red2)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<header>
+ <h1>Christmas <span>Bingo</span></h1>
+ <div class="count">Ball <b id="n">0</b> / <span id="tot">30</span></div>
+ <button id="next" title="Space bar">Next ball!</button>
+ <div class="tools">
+  <button id="say">Say it again</button>
+  <button id="voice" aria-pressed="true">Voice: on</button>
+  <button id="check">Check a card</button>
+  <button id="reset">New game</button>
+ </div>
+</header>
+
+<style>
+.bingo-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);padding:0 clamp(16px,3vw,36px) 24px;max-width:1500px;margin:auto}
+@media(max-width:900px){.bingo-main{grid-template-columns:minmax(0,1fr)}}
+.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:560px){.machine{grid-template-columns:minmax(0,1fr)}}
+.drumwrap{position:relative;display:flex;flex-direction:column;align-items:center}
+#drum{width:100%;height:auto;display:block;aspect-ratio:1/1}
+.tube{width:15.4%;height:clamp(54px,8vw,96px);margin-top:-2px;position:relative;z-index:10;border-left:4px solid #d7b46a;border-right:4px solid #d7b46a;background:linear-gradient(90deg,#ffffff38,#ffffff0d 35%,#ffffff0d 65%,#ffffff40)}
+.tray{width:46%;height:clamp(48px,6.5vw,68px);position:relative;z-index:10;background:linear-gradient(var(--red),var(--red2));border-radius:8px 8px 45% 45%/8px 8px 70% 70%;border-top:6px solid #d7b46a;display:grid;place-items:center;font:700 clamp(16px,2vw,24px) Fredoka,sans-serif;letter-spacing:.04em;color:var(--gold);box-shadow:0 8px 18px #0005}
+.reveal{position:relative;aspect-ratio:3/4;display:grid;place-items:center}
+.bcard{width:100%;height:100%;border-radius:24px;background:var(--snow);color:#2b1a12;display:grid;grid-template-rows:1fr auto auto;justify-items:center;padding:18px 14px 20px;box-shadow:0 14px 40px #0006;transform:scale(.2) rotate(-8deg);opacity:0;transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+.bcard.show{transform:none;opacity:1}
+.bcard img{width:82%;height:auto;align-self:center;max-height:100%;object-fit:contain}
+.bcard .art{font:700 clamp(18px,2vw,26px) Fredoka;color:#8a7a72;margin-top:6px}
+.bcard .word{font:700 clamp(30px,3.6vw,52px) Fredoka;color:var(--red);text-align:center;line-height:1.05}
+.bcard .num{position:absolute;top:12px;left:14px;width:46px;height:46px;border-radius:50%;background:var(--gold);color:#2b1a12;display:grid;place-items:center;font:700 22px Fredoka}
+.empty{position:absolute;inset:0;border:4px dashed #ffffff40;border-radius:24px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font:600 22px Fredoka}
+.flyball{position:fixed;left:0;top:0;width:120px;height:120px;border-radius:50%;background:var(--bc,#c8203e);transform-origin:0 0;box-shadow:0 10px 24px #0008;display:grid;place-items:center;z-index:9;pointer-events:none;will-change:transform}
+.flyball div{width:74%;height:74%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0,#fff 55%,#e9e1d6 100%);display:grid;place-items:center}
+.flyball img{width:78%}
+</style>
+<div class="bingo-main">
+ <section>
+  <div class="machine">
+   <div class="drumwrap"><canvas id="drum" width="600" height="600" aria-label="Bingo drum with picture balls"></canvas><div class="tube" id="tube"></div><div class="tray" id="tray">BINGO</div></div>
+   <div class="reveal" aria-live="polite">
+    <div class="empty" id="empty">Press <br>“Next ball!”<br>to start</div>
+    <div class="bcard" id="card"><div class="num" id="cnum"></div><img id="cimg" alt=""><div class="art" id="cart"></div><div class="word" id="cword"></div></div>
+   </div>
+  </div>
+ </section>
+
+<style>
+.boardhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.boardhead h2{font-size:28px}.boardhead p{margin:0;color:var(--mute);font-size:15px}
+#board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+@media(max-width:560px){#board{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cell{position:relative;background:#ffffff14;border-radius:14px;padding:6px 4px 6px;text-align:center;transition:background .4s,transform .4s}
+.cell img{width:68%;aspect-ratio:1;display:block;margin:2px auto 0;filter:grayscale(1) opacity(.28);transition:filter .5s}
+.cell span{display:block;font-size:clamp(11px,1vw,14px);font-weight:800;color:#ffffff59;line-height:1.15;min-height:2.3em;display:grid;place-items:center}
+.cell.on{background:var(--snow)}.cell.on img{filter:none}.cell.on span{color:#2b1a12}
+.cell.last{outline:4px solid var(--gold);transform:scale(1.06)}
+.cell i{position:absolute;top:4px;left:5px;font:700 13px Fredoka;font-style:normal;background:var(--red);color:#fff;border-radius:999px;min-width:22px;height:22px;display:none;place-items:center;padding:0 5px}
+.cell.on i{display:grid}
+</style>
+ <section>
+  <div class="boardhead"><h2>Called words</h2><p>Space bar = next ball</p></div>
+  <div id="board"></div>
+ </section>
+</div>
+
+<style>
+dialog{border:0;border-radius:22px;background:var(--snow);color:#2b1a12;max-width:min(560px,94vw);width:100%;padding:24px}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:30px;color:var(--red);margin-bottom:12px}
+.bingo dialog button{background:#eee6df;color:#2b1a12}.bingo dialog button.go{background:var(--red);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+input{font:700 20px Nunito;background:#fff;color:#2b1a12;width:110px;min-height:46px;border-radius:12px;border:2px solid #d9ccc4;padding:0 12px}
+#mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;border:3px solid #2b1a12;border-radius:14px;padding:8px}
+#mini div{display:flex;align-items:center;gap:8px;border-radius:10px;padding:4px 8px;background:#f4eee9;font-weight:800;opacity:.45}
+#mini div.ok{opacity:1;background:#d9f2e2}
+#mini img{width:36px;height:36px}
+#verdict{font:700 26px Fredoka;margin:14px 0 6px;min-height:1.2em}
+.btns{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+</style>
+<dialog id="dlgCheck">
+ <h2>Check a card</h2>
+ <form class="row" id="fCheck"><label for="cardno">Card number (1–<span id="maxc"></span>)</label><input id="cardno" type="number" min="1" inputmode="numeric"><button class="go">Check</button></form>
+ <div id="mini"></div>
+ <div id="verdict"></div>
+ <div class="btns"><button id="closeCheck">Close</button></div>
+</dialog>
+<dialog id="dlgReset">
+ <h2>New game?</h2>
+ <p>All the balls go back into the drum and the board is cleared.</p>
+ <div class="btns"><button id="noReset">Cancel</button><button class="go" id="yesReset">New game</button></div>
+</dialog>
+
+<script>
+{
+const DATA={"words":[{"w":"Santa Claus","a":"","src":"img/santa-claus.webp"},{"w":"Mrs Claus","a":"","src":"img/mrs-claus.webp"},{"w":"Christmas tree","a":"a","src":"img/christmas-tree.webp"},{"w":"present","a":"a","src":"img/present.webp"},{"w":"snowman","a":"a","src":"img/snowman.webp"},{"w":"snowflake","a":"a","src":"img/snowflake.webp"},{"w":"star","a":"a","src":"img/star.webp"},{"w":"bell","a":"a","src":"img/bell.webp"},{"w":"candle","a":"a","src":"img/candle.webp"},{"w":"reindeer","a":"a","src":"img/reindeer.webp"},{"w":"elf","a":"an","src":"img/elf.webp"},{"w":"angel","a":"an","src":"img/angel.webp"},{"w":"sleigh","a":"a","src":"img/sleigh.webp"},{"w":"stocking","a":"a","src":"img/stocking.webp"},{"w":"cookie","a":"a","src":"img/cookie.webp"},{"w":"scarf","a":"a","src":"img/scarf.webp"},{"w":"bow","a":"a","src":"img/bow.webp"},{"w":"turkey","a":"a","src":"img/turkey.webp"},{"w":"teddy bear","a":"a","src":"img/teddy-bear.webp"},{"w":"drum","a":"a","src":"img/drum.webp"},{"w":"gingerbread man","a":"a","src":"img/gingerbread-man.webp"},{"w":"candy cane","a":"a","src":"img/candy-cane.webp"},{"w":"ornament","a":"an","src":"img/ornament.webp"},{"w":"wreath","a":"a","src":"img/wreath.webp"},{"w":"penguin","a":"a","src":"img/penguin.webp"},{"w":"polar bear","a":"a","src":"img/polar-bear.webp"},{"w":"hot chocolate","a":"a","src":"img/hot-chocolate.webp"},{"w":"Christmas card","a":"a","src":"img/christmas-card.webp"},{"w":"Santa hat","a":"a","src":"img/santa-hat.webp"},{"w":"chimney","a":"a","src":"img/chimney.webp"}],"cards":[["star","hot chocolate","drum","turkey","bell","teddy bear","Christmas tree","scarf","angel","polar bear"],["snowflake","gingerbread man","reindeer","candy cane","ornament","chimney","cookie","Santa hat","elf","Santa Claus"],["candle","sleigh","wreath","snowman","Christmas card","bow","penguin","present","Mrs Claus","stocking"],["candle","Christmas tree","Christmas card","bell","elf","candy cane","sleigh","snowman","drum","ornament"],["polar bear","angel","Santa hat","Santa Claus","turkey","present","Mrs Claus","gingerbread man","bow","reindeer"],["star","wreath","chimney","teddy bear","snowflake","cookie","stocking","penguin","hot chocolate","scarf"],["angel","scarf","sleigh","drum","ornament","Santa hat","candy cane","Mrs Claus","penguin","cookie"],["Santa Claus","present","snowman","hot chocolate","teddy bear","chimney","reindeer","candle","stocking","bell"],["wreath","snowflake","bow","polar bear","Christmas card","gingerbread man","elf","Christmas tree","star","turkey"],["bow","angel","candy cane","Santa Claus","sleigh","candle","hot chocolate","chimney","star","snowflake"],["ornament","polar bear","wreath","Christmas card","cookie","reindeer","Christmas tree","Mrs Claus","teddy bear","present"],["snowman","turkey","gingerbread man","drum","penguin","elf","bell","scarf","stocking","Santa hat"]]};
+const W=DATA.words, CARDS=DATA.cards, byW=Object.fromEntries(W.map((v,i)=>[v.w,i]));
+const $=id=>document.getElementById(id);
+const imgs=W.map(v=>{const im=new Image();im.src=v.src;return im});
+let called=[], voiceOn=true, busy=false;
+try{const s=JSON.parse(localStorage.getItem('xmasBingo')||'null'); if(s&&Array.isArray(s.called)) called=s.called.filter(i=>W[i]); if(s&&s.voice===false) voiceOn=false;}catch(e){}
+const save=()=>{try{localStorage.setItem('xmasBingo',JSON.stringify({called,voice:voiceOn}))}catch(e){}};
+$('tot').textContent=W.length; $('maxc').textContent=CARDS.length; $('cardno').max=CARDS.length;
+
+/* board */
+$('board').innerHTML=W.map((v,i)=>`<div class="cell" id="c${i}"><i></i><img src="${v.src}" alt=""><span>${v.w}</span></div>`).join('');
+function paintBoard(){
+ W.forEach((v,i)=>{const el=$('c'+i),k=called.indexOf(i);el.classList.toggle('on',k>=0);el.classList.toggle('last',k>=0&&k===called.length-1);el.querySelector('i').textContent=k>=0?k+1:''});
+ $('n').textContent=called.length; $('next').disabled=called.length>=W.length; $('say').disabled=!called.length;
+ $('voice').textContent='Voice: '+(voiceOn?'on':'off'); $('voice').setAttribute('aria-pressed',voiceOn);
+}
+function showCard(i,anim=true){
+ const v=W[i]; $('cimg').src=v.src; $('cword').textContent=v.w; $('cart').textContent=v.a?v.a:' '; $('cnum').textContent=called.indexOf(i)+1;
+ $('empty').style.display='none'; const c=$('card');
+ if(anim){c.classList.remove('show'); void c.offsetWidth;} c.classList.add('show');
+}
+
+/* speech */
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices(); voice=vs.find(x=>/en-GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang))||null;}
+if('speechSynthesis' in window){pickVoice(); speechSynthesis.onvoiceschanged=pickVoice;}
+function say(i){
+ if(!voiceOn||!('speechSynthesis' in window))return; const v=W[i];
+ try{speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance((v.a?v.a+' ':'')+v.w+'!'); u.lang='en-GB'; if(voice)u.voice=voice; u.rate=.85; speechSynthesis.speak(u);}catch(e){}
+}
+
+/* drum physics */
+const cv=$('drum'), ctx=cv.getContext('2d'), R=300, CX=300, CY=300, BR=34;
+let balls=[], spin=0, angle=0, ex=null;
+const COLS=['#c8203e','#1f7a4a','#e2a21b','#2f6fb3'], NECK=46;
+function makeBalls(){
+ balls=W.map((v,i)=>({i,x:CX+(Math.random()-.5)*300,y:CY+60+Math.random()*120,vx:(Math.random()-.5)*4,vy:0,rot:Math.random()*6}))
+   .filter(b=>!called.includes(b.i));
+}
+function step(){
+ const g=.35, inner=R-28-BR;
+ for(const b of balls){
+  b.vy+=g;
+  if(spin>0){ // swirl: tangential push
+   const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy)||1; b.vx+=(-dy/d)*spin*.9+(Math.random()-.5)*spin; b.vy+=(dx/d)*spin*.9-(Math.random())*spin*.6;
+  }
+  b.vx*=.992; b.vy*=.992; b.x+=b.vx; b.y+=b.vy; b.rot+=b.vx*.03;
+  const dx=b.x-CX,dy=b.y-CY,d=Math.hypot(dx,dy);
+  if(d>inner){const nx=dx/d,ny=dy/d; b.x=CX+nx*inner; b.y=CY+ny*inner; const dot=b.vx*nx+b.vy*ny; if(dot>0){b.vx-=1.7*dot*nx; b.vy-=1.7*dot*ny;} b.vx*=.96;}
+ }
+ for(let a=0;a<balls.length;a++)for(let c=a+1;c<balls.length;c++){
+  const p=balls[a],q=balls[c],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy),m=BR*2;
+  if(d<m&&d>0){const o=(m-d)/2,nx=dx/d,ny=dy/d;p.x-=nx*o;p.y-=ny*o;q.x+=nx*o;q.y+=ny*o;
+   const rv=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny; if(rv<0){const j=-rv*.9;p.vx-=j*nx/2*1.8;p.vy-=j*ny/2*1.8;q.vx+=j*nx/2*1.8;q.vy+=j*ny/2*1.8;}}
+ }
+ angle+=.004+spin*.02;
+}
+function ball(x,y,i,rot){
+ ctx.save(); ctx.translate(x,y);
+ const col=COLS[i%4]; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(0,0,BR,0,7); ctx.fill();
+ ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,BR*.74,0,7); ctx.fill();
+ ctx.rotate(Math.sin(rot)*.4); const s=BR*1.15; if(imgs[i].complete) ctx.drawImage(imgs[i],-s/2,-s/2,s,s);
+ ctx.restore();
+}
+function draw(){
+ ctx.clearRect(0,0,600,600);
+ // glass
+ ctx.save(); ctx.beginPath(); ctx.arc(CX,CY,R-24,0,7); ctx.fillStyle='rgba(255,255,255,.10)'; ctx.fill(); ctx.clip();
+ for(const b of balls) ball(b.x,b.y,b.i,b.rot);
+ ctx.restore();
+ // rim + spokes
+ const gap=Math.asin((NECK+4)/(R-14));
+ ctx.lineWidth=18; ctx.strokeStyle='#d7b46a'; ctx.beginPath(); ctx.arc(CX,CY,R-14,Math.PI/2+gap,Math.PI/2-gap+2*Math.PI); ctx.stroke();
+ // neck under the hole
+ const ny=CY+Math.cos(gap)*(R-14); ctx.fillStyle='rgba(255,255,255,.12)'; ctx.fillRect(CX-NECK,ny-6,NECK*2,600-ny+6);
+ ctx.fillStyle='#d7b46a'; ctx.fillRect(CX-NECK-4,ny-8,4,600-ny+8); ctx.fillRect(CX+NECK,ny-8,4,600-ny+8);
+ ctx.lineWidth=5; ctx.strokeStyle='rgba(215,180,106,.7)';
+ for(let k=0;k<6;k++){const a=angle+k*Math.PI/3; ctx.beginPath(); ctx.moveTo(CX+Math.cos(a)*(R-24),CY+Math.sin(a)*(R-24)); ctx.lineTo(CX-Math.cos(a)*(R-24),CY-Math.sin(a)*(R-24)); ctx.stroke();}
+ ctx.fillStyle='#c8203e'; ctx.beginPath(); ctx.arc(CX,CY,26,0,7); ctx.fill(); ctx.fillStyle='#f4c13b'; ctx.beginPath(); ctx.arc(CX,CY,10,0,7); ctx.fill();
+ if(ex) ball(ex.x,ex.y,ex.i,ex.rot);
+ // shine
+ ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=10; ctx.beginPath(); ctx.arc(CX,CY,R-48,3.6,4.4); ctx.stroke();
+}
+const reduce=false;
+function loop(){ step(); if(spin>0) spin=Math.max(0,spin-.004); draw(); requestAnimationFrame(loop); }
+
+/* draw a ball */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function next(){
+ if(busy||called.length>=W.length) return; busy=true; $('next').disabled=true;
+ const left=W.map((_,i)=>i).filter(i=>!called.includes(i)); const pick=left[Math.floor(Math.random()*left.length)];
+ $('card').classList.remove('show');
+ spin=.6; await wait(1500);
+ // the chosen ball rolls to the hole at the bottom of the drum and drops out
+ const bi=balls.findIndex(b=>b.i===pick); const b=balls[bi]; balls.splice(bi,1);
+ called.push(pick); save();
+ ex={i:pick,x:b.x,y:b.y,rot:b.rot};
+ const tween=(x1,y1,ms,ease)=>new Promise(res=>{const x0=ex.x,y0=ex.y,t0=performance.now();
+  const f=now=>{let t=Math.min(1,(now-t0)/ms),k=ease(t); ex.x=x0+(x1-x0)*k; ex.y=y0+(y1-y0)*k; ex.rot+=.08; if(t<1)requestAnimationFrame(f); else res();}; requestAnimationFrame(f);});
+ await tween(CX,CY+R-30-BR,600,t=>1-(1-t)*(1-t));   // to the hole
+ await wait(200);
+ await tween(CX,600,260,t=>t*t);                     // through the hole
+ {
+  const cr=cv.getBoundingClientRect(), sc=cr.width/600, tr=$('tray').getBoundingClientRect(), rr=document.querySelector('.reveal').getBoundingClientRect();
+  const d=2*BR*sc, s0=d/120, r=d/2;                   // ball size on screen
+  const fb=document.createElement('div'); fb.className='flyball'; fb.style.setProperty('--bc',COLS[pick%4]); fb.innerHTML=`<div><img src="${W[pick].src}" alt=""></div>`;
+  const cx=cr.left+CX*sc, y0=cr.top+600*sc, land=tr.top-r*.35;
+  const T=(x,y,s,rot=0)=>`translate(${x-60*s}px,${y-60*s}px) scale(${s}) rotate(${rot}deg)`; // x,y = centre
+  document.body.appendChild(fb); ex=null;
+  // fall down the tube into the tray, with two little bounces
+  await fb.animate([
+   {transform:T(cx,y0,s0),easing:'cubic-bezier(.5,0,1,1)'},
+   {transform:T(cx,land,s0,40),offset:.55,easing:'ease-out'},
+   {transform:T(cx,land-r*.9,s0,60),offset:.72,easing:'ease-in'},
+   {transform:T(cx,land,s0,80),offset:.86,easing:'ease-out'},
+   {transform:T(cx,land-r*.3,s0,85),offset:.93,easing:'ease-in'},
+   {transform:T(cx,land,s0,90)}
+  ],{duration:1100,fill:'forwards'}).finished.catch(()=>{});
+  await wait(500);
+  // jump out of the tray and fly to the card
+  const ex2=rr.left+rr.width/2, ey2=rr.top+rr.height/2;
+  await fb.animate([
+   {transform:T(cx,land,s0,90)},
+   {transform:T(cx,tr.top-r*2.2,s0*1.6,180),offset:.35,easing:'ease-out'},
+   {transform:T(ex2,ey2,1.6,450)}
+  ],{duration:1100,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{});
+  fb.remove();
+ }
+ showCard(pick); paintBoard(); say(pick);
+ busy=false; paintBoard();
+}
+
+/* check a card */
+function check(n){
+ const c=CARDS[n-1]; if(!c){$('mini').innerHTML='';$('verdict').textContent='That card number does not exist.';return;}
+ const ok=c.map(w=>called.includes(byW[w]));
+ $('mini').innerHTML=c.map((w,k)=>`<div class="${ok[k]?'ok':''}"><img src="${W[byW[w]].src}" alt="">${w}</div>`).join('');
+ const lines=[0,1,2,3,4].filter(r=>ok[2*r]&&ok[2*r+1]).length, all=ok.every(Boolean), got=ok.filter(Boolean).length;
+ $('verdict').textContent= all?'BINGO! Full card ✔' : lines? `LINE! (${lines} line${lines>1?'s':''}) – ${got}/10 pictures` : `Not yet – ${got}/10 pictures`;
+ $('verdict').style.color= all||lines? '#1f5e3b':'#8a7a72';
+}
+
+/* events */
+$('next').onclick=next;
+$('say').onclick=()=>{ if(called.length) say(called[called.length-1]); };
+$('voice').onclick=()=>{voiceOn=!voiceOn; if(!voiceOn&&'speechSynthesis' in window) speechSynthesis.cancel(); save(); paintBoard();};
+$('check').onclick=()=>{ $('mini').innerHTML=''; $('verdict').textContent=''; $('cardno').value=''; $('dlgCheck').showModal(); $('cardno').focus(); };
+$('fCheck').onsubmit=e=>{e.preventDefault(); check(+$('cardno').value);};
+$('closeCheck').onclick=()=>$('dlgCheck').close();
+$('reset').onclick=()=>$('dlgReset').showModal();
+$('noReset').onclick=()=>$('dlgReset').close();
+$('yesReset').onclick=()=>{ called=[]; save(); makeBalls(); $('card').classList.remove('show'); $('empty').style.display=''; paintBoard(); $('dlgReset').close(); };
+document.addEventListener('keydown',e=>{ if(document.querySelector('dialog[open]'))return; if(e.code==='Space'||e.key==='Enter'){ if(e.target.tagName==='BUTTON'&&e.key==='Enter')return; e.preventDefault(); next(); }});
+
+makeBalls(); paintBoard(); if(called.length) showCard(called[called.length-1],false);
+for(let k=0;k<120;k++) step();
+loop();
+}
+</script>
+<!-- ★ Menú de la web y acceso por curso (sin guardar progreso: es para proyectar en clase) ★ -->
+<script src="../../js/tf.js?v=202612181100" data-game="christmas-bingo"></script>
+</body>
+</html>

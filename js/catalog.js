@@ -68,6 +68,7 @@ const GAMES = [
 
   // ---------- Para todos ----------
   { id: "plantilla",           course: "todos", emoji: "🧩", title: "Ejemplo de creación", desc: "Plantilla para tus propias páginas.", url: "creaciones/plantilla/", type: "actividad", date: "2026-12-17" },
+  { id: "christmas-bingo",     course: "todos", emoji: "🎄", title: "Christmas Bingo", desc: "Bingo navideño con bombo y voz. Para proyectar en clase.", url: "creaciones/christmas-bingo/", type: "juego", date: "2026-12-18" },
   { id: "todos-colours",       course: "todos", engine: "flashcards", emoji: "🎨", title: "Colours Flashcards", desc: "Repasa los colores con tarjetas.",          date: "2026-12-17" }
 ];
 
