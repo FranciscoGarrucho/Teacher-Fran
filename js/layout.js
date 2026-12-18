@@ -16,7 +16,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
   const teacher = Teacher.get();
   const player = Player.get();
 
-  let html = `<a href="${ROOT}index.html" class="brand">🍎 Teacher Fran</a><div class="nav-links">`;
+  let html = `<a href="${ROOT}index.html" class="brand"><img src="${ROOT}favicon.svg" alt="" width="30" height="30">Teacher Fran</a><div class="nav-links">`;
   html += `<a href="${ROOT}index.html"${isHome ? ' class="active"' : ""}>Inicio</a>`;
   Object.entries(COURSES).forEach(([id, c]) => {
     const mine = player && player.course === id;
