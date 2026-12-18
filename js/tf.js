@@ -69,7 +69,7 @@
     .then(() => {
       if (gameId) {
         const meta = GAMES.find((g) => g.id === gameId);
-        if (meta && !canPlay(meta)) guardPage(false);
+        if (meta && !canPlay(meta)) guardPage(false, null, true);
         if (meta && !document.title) document.title = meta.title + " · Teacher Fran";
       }
       ready();

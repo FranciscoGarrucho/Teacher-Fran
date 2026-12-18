@@ -41,10 +41,12 @@ const GAMES = [
   // ---------- 1º ESO ----------
 
   // ---------- 2º ESO ----------
+  { id: "verbos-irregulares-2eso", course: "2eso", emoji: "🎒", title: "Irregular Verbs 2º ESO", desc: "Repasa los verbos irregulares para tu próximo examen.", url: "creaciones/verbos-irregulares-2eso/", type: "juego", date: "2026-12-18" },
 
   // ---------- 3º ESO ----------
 
   // ---------- 4º ESO ----------
+  { id: "verbos-irregulares-4eso", course: "4eso", emoji: "🚀", title: "Irregular Verbs 4º ESO", desc: "Repasa los verbos irregulares para tu próximo examen.", url: "creaciones/verbos-irregulares-4eso/", type: "juego", date: "2026-12-18" },
 
   // ---------- CFGB ----------
 
