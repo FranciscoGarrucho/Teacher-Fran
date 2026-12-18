@@ -1,22 +1,20 @@
 {
-  "welcome": "Welcome to 3º ESO! 🧭 Present perfect, emociones y mucho más.",
+  "welcome": "Welcome to 3º ESO! 👋 Aquí tienes los juegos y actividades de inglés de tu curso.",
   "units": [
-    { "id": "t1", "title": "1º trimestre", "desc": "Present perfect vs past simple." },
-    { "id": "t2", "title": "2º trimestre", "desc": "Feelings and opinions." },
-    { "id": "t3", "title": "3º trimestre", "desc": "Review." }
-  ],
-  "vocab": [
-    { "id": "feelings", "title": "Feelings", "emoji": "😊", "words": [
-      { "en": "happy", "es": "feliz", "emoji": "😊" }, { "en": "sad", "es": "triste", "emoji": "😢" },
-      { "en": "angry", "es": "enfadado", "emoji": "😠" }, { "en": "scared", "es": "asustado", "emoji": "😨" },
-      { "en": "bored", "es": "aburrido", "emoji": "🥱" }, { "en": "tired", "es": "cansado", "emoji": "😴" },
-      { "en": "excited", "es": "emocionado", "emoji": "🤩" }, { "en": "worried", "es": "preocupado", "emoji": "😟" },
-      { "en": "surprised", "es": "sorprendido", "emoji": "😲" }, { "en": "nervous", "es": "nervioso", "emoji": "😬" }
-    ]},
-    { "id": "participles", "title": "Past participles", "emoji": "✍️", "words": [
-      { "en": "been", "es": "estado (be)" }, { "en": "done", "es": "hecho (do)" }, { "en": "gone", "es": "ido (go)" },
-      { "en": "seen", "es": "visto (see)" }, { "en": "eaten", "es": "comido (eat)" }, { "en": "written", "es": "escrito (write)" },
-      { "en": "taken", "es": "cogido (take)" }, { "en": "known", "es": "conocido (know)" }
-    ]}
+    {
+      "id": "t1",
+      "title": "1º trimestre",
+      "desc": ""
+    },
+    {
+      "id": "t2",
+      "title": "2º trimestre",
+      "desc": ""
+    },
+    {
+      "id": "t3",
+      "title": "3º trimestre",
+      "desc": ""
+    }
   ]
 }

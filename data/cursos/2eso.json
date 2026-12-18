@@ -1,22 +1,20 @@
 {
-  "welcome": "Welcome to 2º ESO! 🚀 Practica el pasado simple y los verbos irregulares.",
+  "welcome": "Welcome to 2º ESO! 👋 Aquí tienes los juegos y actividades de inglés de tu curso.",
   "units": [
-    { "id": "t1", "title": "1º trimestre", "desc": "Past simple: regular and irregular verbs." },
-    { "id": "t2", "title": "2º trimestre", "desc": "Listening and dictation." },
-    { "id": "t3", "title": "3º trimestre", "desc": "Review." }
-  ],
-  "vocab": [
-    { "id": "irregular", "title": "Irregular verbs (past)", "emoji": "⏪", "words": [
-      { "en": "went", "es": "fue (go)" }, { "en": "ate", "es": "comió (eat)" }, { "en": "saw", "es": "vio (see)" },
-      { "en": "bought", "es": "compró (buy)" }, { "en": "made", "es": "hizo (make)" }, { "en": "wrote", "es": "escribió (write)" },
-      { "en": "took", "es": "cogió (take)" }, { "en": "came", "es": "vino (come)" }, { "en": "had", "es": "tuvo (have)" },
-      { "en": "drank", "es": "bebió (drink)" }
-    ]},
-    { "id": "freetime", "title": "Free time", "emoji": "⚽", "words": [
-      { "en": "cinema", "es": "cine", "emoji": "🎬" }, { "en": "beach", "es": "playa", "emoji": "🏖️" },
-      { "en": "park", "es": "parque", "emoji": "🌳" }, { "en": "football", "es": "fútbol", "emoji": "⚽" },
-      { "en": "music", "es": "música", "emoji": "🎵" }, { "en": "friends", "es": "amigos", "emoji": "👫" },
-      { "en": "shopping", "es": "ir de compras", "emoji": "🛍️" }, { "en": "video games", "es": "videojuegos", "emoji": "🎮" }
-    ]}
+    {
+      "id": "t1",
+      "title": "1º trimestre",
+      "desc": ""
+    },
+    {
+      "id": "t2",
+      "title": "2º trimestre",
+      "desc": ""
+    },
+    {
+      "id": "t3",
+      "title": "3º trimestre",
+      "desc": ""
+    }
   ]
 }

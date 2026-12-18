@@ -1,28 +1,20 @@
 {
-  "welcome": "Welcome to 1º CFGB! ⚡ English for electricians: tools, materials and safety.",
+  "welcome": "Welcome to 1º CFGB! 👋 Aquí tienes los juegos y actividades de inglés de tu curso.",
   "units": [
-    { "id": "t1", "title": "1º trimestre", "desc": "Tools and safety." },
-    { "id": "t2", "title": "2º trimestre", "desc": "Electrical components." },
-    { "id": "t3", "title": "3º trimestre", "desc": "At work." }
-  ],
-  "vocab": [
-    { "id": "tools", "title": "Tools", "emoji": "🔧", "words": [
-      { "en": "screwdriver", "es": "destornillador", "emoji": "🪛" }, { "en": "pliers", "es": "alicates" },
-      { "en": "wire stripper", "es": "pelacables" }, { "en": "multimeter", "es": "polímetro" },
-      { "en": "drill", "es": "taladro" }, { "en": "hammer", "es": "martillo", "emoji": "🔨" },
-      { "en": "ladder", "es": "escalera", "emoji": "🪜" }, { "en": "tape measure", "es": "cinta métrica" }
-    ]},
-    { "id": "components", "title": "Electrical components", "emoji": "💡", "words": [
-      { "en": "wire", "es": "cable" }, { "en": "socket", "es": "enchufe (pared)", "emoji": "🔌" },
-      { "en": "plug", "es": "clavija" }, { "en": "switch", "es": "interruptor" },
-      { "en": "light bulb", "es": "bombilla", "emoji": "💡" }, { "en": "fuse", "es": "fusible" },
-      { "en": "circuit breaker", "es": "magnetotérmico" }, { "en": "battery", "es": "batería / pila", "emoji": "🔋" }
-    ]},
-    { "id": "safety", "title": "Safety", "emoji": "⛑️", "words": [
-      { "en": "helmet", "es": "casco", "emoji": "⛑️" }, { "en": "gloves", "es": "guantes", "emoji": "🧤" },
-      { "en": "goggles", "es": "gafas de protección", "emoji": "🥽" }, { "en": "danger", "es": "peligro", "emoji": "⚠️" },
-      { "en": "electric shock", "es": "descarga eléctrica", "emoji": "⚡" }, { "en": "first aid", "es": "primeros auxilios" },
-      { "en": "switch off", "es": "desconectar / apagar" }, { "en": "warning sign", "es": "señal de advertencia" }
-    ]}
+    {
+      "id": "t1",
+      "title": "1º trimestre",
+      "desc": ""
+    },
+    {
+      "id": "t2",
+      "title": "2º trimestre",
+      "desc": ""
+    },
+    {
+      "id": "t3",
+      "title": "3º trimestre",
+      "desc": ""
+    }
   ]
 }
