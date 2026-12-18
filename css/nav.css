@@ -35,7 +35,11 @@ body { margin: 0; }
   color: #fff;
   text-decoration: none;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
+.site-nav .brand img { display: block; border-radius: 8px; }
 .nav-links { display: flex; gap: 0.3rem; flex-wrap: wrap; }
 .nav-links a {
   color: #dfe2ff;
