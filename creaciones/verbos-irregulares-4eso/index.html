@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irregular Verbs 4º ESO – Repaso para el examen</title>
+<style>
+:root{
+  --bg:#f5f6fb; --surface:#ffffff; --surface-2:#f0f1f8; --ink:#15152b; --muted:#5d5f78; --line:#e3e5ef;
+  --accent:#6a45ff; --accent-soft:#eeeaff; --accent-2:#e83e78;
+  --good:#0b8a59; --good-bg:#e5f6ee; --good-solid:#0b8a59;
+  --bad:#cf2a45; --bad-bg:#fdecef; --bad-solid:#cf2a45;
+  --warn:#b45500; --warn-bg:#fff3e2; --warn-solid:#c25e00;
+  --gold:#f2a614;
+  --grad:linear-gradient(135deg,#6a45ff 0%,#9b4dff 50%,#ff4f86 100%);
+  --radius:20px; --shadow:0 1px 2px rgba(21,21,43,.04),0 8px 28px rgba(21,21,43,.07);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0e0f1d; --surface:#181a2e; --surface-2:#23253e; --ink:#f2f2fa; --muted:#a9abc6; --line:#2e3150;
+  --accent:#8f74ff; --accent-soft:#2a2552; --accent-2:#ff6b9a;
+  --good:#3ddc97; --good-bg:#0f3326; --good-solid:#138a57;
+  --bad:#ff7a8f; --bad-bg:#3b1823; --bad-solid:#c8283f;
+  --warn:#ffb35c; --warn-bg:#3a2810; --warn-solid:#b85800;
+  --gold:#ffc23d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{font-size:18px}
+@media (min-width:1000px){html{font-size:20px}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h2{margin:.1rem 0 .8rem;font-size:1.45rem;font-weight:850;letter-spacing:-.02em}
+h3{margin:.1rem 0 .55rem;font-size:1.12rem;font-weight:800;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:.84rem;margin:.7rem 0 0}
+.center{text-align:center}
+.big-emoji{font-size:3rem;margin:.2rem}
+
+/* Cabecera */
+.top{background:var(--surface);border-bottom:1px solid var(--line);padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:1.45rem;box-shadow:0 6px 16px rgba(106,69,255,.35)}
+h1{margin:0;font-size:1.25rem;font-weight:900;letter-spacing:-.03em}
+.ed{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.5px;background:#fff;color:#7a44c8;border-radius:999px;padding:.12rem .55rem;vertical-align:middle;margin-left:.3rem}
+.sub{margin:0;font-size:.8rem;color:var(--muted)}
+.hstats{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{background:var(--surface-2);border:1px solid var(--line);padding:.35rem .8rem;border-radius:999px;font-weight:800;font-size:.95rem;color:var(--ink)}
+.theme-btn{cursor:pointer;min-height:40px;min-width:44px}
+.pill.user{cursor:pointer;min-height:40px;max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--accent-soft);border-color:var(--accent)}
+.pill.nube{font-size:.85rem;font-weight:700}
+.pill.nube.ko{background:var(--warn-bg);border-color:var(--warn)}
+
+/* Pestañas */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:.3rem;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--line);padding:.5rem .75rem;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:none;background:transparent;color:var(--muted);font-weight:750;padding:.5rem 1rem;border-radius:999px;cursor:pointer;min-height:44px;white-space:nowrap;transition:background .15s,color .15s}
+.tabs button:hover{background:var(--surface-2);color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+
+main{max-width:1040px;margin:0 auto;padding:1.1rem .85rem 4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem 1.3rem;margin-bottom:1rem}
+
+/* Botones */
+.btn{border:none;border-radius:14px;padding:.8rem 1.35rem;min-height:52px;font-weight:800;font-size:1.05rem;cursor:pointer;background:var(--surface-2);color:var(--ink);transition:transform .12s,box-shadow .2s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn:active{transform:scale(.97)}
+.btn.big{font-size:1.15rem;padding:.9rem 1.6rem}
+.btn.pri{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(106,69,255,.33)}
+.btn.grad{background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(155,77,255,.35)}
+.btn.green{background:var(--good-solid);color:#fff}
+.btn.orange{background:var(--warn-solid);color:#fff}
+.btn.red{background:var(--bad-solid);color:#fff}
+.btn.ghost{background:transparent;border:2px solid var(--bad);color:var(--bad)}
+.btn.small{min-height:44px;font-size:.95rem;padding:.55rem 1rem}
+.row{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:.9rem}
+.icon-btn{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;min-width:46px;min-height:46px;font-size:1.2rem;cursor:pointer;color:var(--ink)}
+.icon-btn:hover{border-color:var(--accent)}
+
+.cfg-error{background:var(--bad-bg);border:1px solid var(--bad);color:var(--ink);border-radius:16px;padding:.9rem 1rem;margin-bottom:1rem}
+.cfg-error ul{margin:.3rem 0 0;padding-left:1.2rem}
+.note{background:var(--warn-bg);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:14px;padding:.75rem 1rem;margin-bottom:1rem}
+
+/* Banner del examen */
+.banner{position:relative;overflow:hidden;border-radius:24px;padding:1.4rem 1.5rem;color:#fff;background:var(--grad);display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;margin-bottom:1rem;box-shadow:0 14px 34px rgba(106,69,255,.28)}
+.banner::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.banner.warn{background:linear-gradient(135deg,#a84100,#e07400);box-shadow:0 14px 34px rgba(200,100,0,.3)}
+.banner.danger{background:linear-gradient(135deg,#b80f33,#f0386a);box-shadow:0 14px 34px rgba(220,30,70,.35);animation:pulse 1.8s ease-in-out infinite}
+.banner.passed{background:linear-gradient(135deg,#087f53,#12928f);box-shadow:0 14px 34px rgba(10,140,100,.28);grid-template-columns:1fr}
+.banner h2{font-size:1.65rem;margin:.15rem 0;letter-spacing:-.03em}
+.b-label{font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;opacity:.95}
+.b-date{font-size:1.1rem;font-weight:600;opacity:.98}
+.b-count{position:relative;z-index:1;text-align:center;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:.7rem 1.1rem;min-width:7.5rem}
+.b-count small{display:block;font-weight:750;font-size:.9rem}
+.b-num{display:block;font-size:3.2rem;font-weight:900;line-height:1;letter-spacing:-.04em}
+.b-big{display:block;font-size:1.5rem;font-weight:900;line-height:1.15}
+@media (max-width:560px){.banner{grid-template-columns:1fr}.b-count{display:flex;align-items:baseline;justify-content:center;gap:.4rem}.b-num{display:inline;font-size:2.4rem}}
+
+/* Aviso de verbos */
+.alerta{background:var(--warn-bg);border:1px solid var(--line);border-left:6px solid var(--warn);border-radius:var(--radius);padding:1.1rem 1.2rem;margin-bottom:1rem}
+.alerta h3{color:var(--warn);font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.chip{display:inline-flex;flex-direction:column;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.35rem .75rem;min-width:5.5rem}
+.chip b{font-size:1.05rem}
+.chip span{font-size:.78rem;color:var(--muted)}
+details.antiguos{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1.1rem;margin-bottom:1rem}
+details.antiguos summary{cursor:pointer;font-weight:750;color:var(--muted);min-height:40px;padding-top:.3rem}
+.total{font-size:1.05rem;margin:.2rem 0 1rem;text-align:center;color:var(--muted)}
+.total b{color:var(--ink)}
+
+/* Barras */
+.bar{height:14px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:.5rem 0}
+.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#0b8a59,#34d399);border-radius:999px;transition:width .6s}
+.bar.small{height:8px}
+.bar.timebar>span{background:var(--grad);transition:width .2s linear}
+.bar.timebar>span.low{background:linear-gradient(90deg,#cf2a45,#ff6b84)}
+.bar-label{display:flex;justify-content:space-between;font-weight:750;gap:.5rem}
+
+/* Selector de práctica */
+.poolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.6rem}
+.poolbtn{position:relative;border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:.8rem 1rem;text-align:left;cursor:pointer;font-weight:750;min-height:66px;color:var(--ink);transition:border-color .15s,background .15s}
+.poolbtn:hover:not(:disabled){border-color:var(--accent)}
+.poolbtn small{display:block;font-weight:500;color:var(--muted)}
+.poolbtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.poolbtn[aria-pressed="true"]::after{content:"✓";position:absolute;right:.8rem;top:50%;transform:translateY(-50%);width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:900}
+.poolbtn:disabled{opacity:.45;cursor:not-allowed}
+.poolbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.5rem .8rem;margin-bottom:1rem;font-weight:750}
+.poolbar select{padding:.45rem .6rem;border-radius:10px;border:2px solid var(--line);font-weight:700;max-width:100%;min-height:44px;background:var(--surface);color:var(--ink)}
+
+/* Tarjetas de modos */
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:.7rem}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1rem;cursor:pointer;color:var(--ink);min-height:124px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.mode:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.mode .mi{width:46px;height:46px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center;font-size:1.5rem;margin-bottom:.2rem}
+.mode b{font-size:1.05rem}
+.mode small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.mode.feature{background:var(--grad);color:#fff;border:0;box-shadow:0 10px 26px rgba(155,77,255,.3)}
+.mode.feature .mi{background:rgba(255,255,255,.22)}
+.mode.feature small{color:rgba(255,255,255,.92)}
+
+/* Inputs */
+.searchrow input,.field input,.siminput{width:100%;font-size:1.25rem;padding:.75rem .95rem;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.searchrow input:focus,.field input:focus,.siminput:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 4px rgba(106,69,255,.2)}
+
+/* Tabla */
+.tablewrap{overflow-x:auto;margin-top:.9rem;border:1px solid var(--line);border-radius:16px}
+table.vt{width:100%;border-collapse:collapse;font-size:1.05rem}
+table.vt th{background:var(--surface-2);color:var(--muted);text-align:left;padding:.65rem .7rem;font-size:.75rem;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+table.vt td{padding:.55rem .7rem;border-top:1px solid var(--line);vertical-align:middle}
+table.vt tr:hover td{background:var(--surface-2)}
+table.vt td.es{color:var(--muted);font-size:.95rem}
+.tag-new{display:inline-block;background:var(--accent-2);color:#fff;font-size:.66rem;font-weight:900;padding:.12rem .45rem;border-radius:6px;vertical-align:middle;letter-spacing:.5px}
+.st{color:var(--gold);letter-spacing:1px;white-space:nowrap}
+.st .off{color:var(--line)}
+
+/* Flashcards */
+.seg{display:inline-flex;flex-wrap:wrap;gap:.25rem;background:var(--surface-2);padding:.3rem;border-radius:14px;justify-content:center}
+.seg button{border:none;background:transparent;border-radius:10px;padding:.45rem .85rem;font-weight:750;cursor:pointer;min-height:42px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.flip{display:block;width:100%;max-width:540px;height:290px;margin:1rem auto .4rem;perspective:1200px;background:none;border:none;padding:0;cursor:pointer;color:inherit;border-radius:26px}
+.flip-inner{position:relative;display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,.7,.3,1.1);transform-style:preserve-3d}
+.flip.is-flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:26px;-webkit-backface-visibility:hidden;backface-visibility:hidden;padding:1rem}
+.face.front{background:var(--grad);color:#fff;box-shadow:0 16px 36px rgba(106,69,255,.3)}
+.face.back{background:var(--surface);border:2px solid var(--accent);transform:rotateY(180deg);box-shadow:var(--shadow)}
+.face .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;opacity:.9}
+.face .word{font-size:2.7rem;font-weight:900;line-height:1.1;margin:.3rem 0;letter-spacing:-.03em}
+.face .word.es{font-size:1.9rem}
+.face small{font-size:.82rem;opacity:.85;margin-top:.5rem}
+.forms3{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;width:100%}
+.forms3 div{background:var(--surface-2);border-radius:14px;padding:.6rem .3rem}
+.forms3 em{display:block;font-style:normal;font-size:.66rem;text-transform:uppercase;color:var(--muted);font-weight:800;letter-spacing:.5px}
+.forms3 b{font-size:1.4rem;word-break:break-word}
+.back .es-line{color:var(--muted);font-size:1.02rem;margin-top:.7rem}
+
+/* Preguntas */
+.q-label{font-size:1.05rem;color:var(--muted);font-weight:600;text-align:center}
+.q-word{font-size:2.7rem;font-weight:900;text-align:center;color:var(--accent);margin:.2rem 0 .9rem;line-height:1.12;letter-spacing:-.03em}
+.q-word.es{font-size:2rem;color:var(--accent-2)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
+.field label{display:block;font-weight:800;margin-bottom:.3rem;font-size:.92rem;color:var(--muted)}
+.field input.good,.siminput.good{border-color:var(--good);background:var(--good-bg)}
+.field input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.feedback{margin-top:.9rem;border-radius:16px;font-size:1.08rem}
+.feedback:empty{display:none}
+.feedback.ok{background:var(--good-bg);border:1px solid var(--good);padding:.85rem 1rem}
+.feedback.ko{background:var(--bad-bg);border:1px solid var(--bad);padding:.85rem 1rem}
+.feedback.neutral{background:var(--surface-2);padding:.85rem 1rem}
+.feedback ul{margin:.4rem 0 0;padding-left:1.2rem}
+mark.err{background:transparent;color:var(--bad);border-radius:4px;padding:0 1px;text-decoration:underline wavy var(--bad);text-underline-offset:3px}
+.ans{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.okc{color:var(--good)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.5rem}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;padding:.85rem 1rem;font-size:1.22rem;font-weight:750;border:2px solid var(--line);background:var(--surface);border-radius:16px;cursor:pointer;min-height:60px;color:var(--ink);transition:border-color .15s,background .15s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt .num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:10px;background:var(--surface-2);font-size:.9rem;color:var(--muted)}
+.opt.good{background:var(--good-bg);border-color:var(--good)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+.opt.chosen{background:var(--accent-soft);border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.scoreline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-weight:750;color:var(--muted);margin-bottom:.5rem;font-size:.95rem}
+
+/* Parejas */
+.pj-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.pj-head h2{margin:0;font-size:1.2rem}
+.hl{color:var(--accent-2)}
+.timer{font-size:1.6rem;font-weight:900;color:var(--accent);min-width:4.5rem;text-align:right;font-variant-numeric:tabular-nums}
+.pj-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.6rem}
+.pj-col{display:flex;flex-direction:column;gap:.5rem}
+.pj-colh{text-align:center;font-weight:800;color:var(--muted);text-transform:uppercase;font-size:.75rem;letter-spacing:1px}
+.pj-btn{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:.75rem .5rem;font-size:1.18rem;font-weight:800;cursor:pointer;min-height:58px;color:var(--ink);word-break:break-word;transition:border-color .15s,background .15s}
+.pj-btn:hover:not(:disabled){border-color:var(--accent)}
+.pj-btn.alt{background:var(--surface-2)}
+.pj-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.pj-btn.matched{background:var(--good-bg);border-color:var(--good);opacity:.55;cursor:default}
+.pj-btn:disabled{cursor:default}
+
+/* Meteoritos */
+.mt-hud{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;font-weight:800}
+.mt-hud .lives{font-size:1.25rem;letter-spacing:2px}
+.mt-hud .score{font-size:1.4rem;font-variant-numeric:tabular-nums}
+.combo{background:var(--accent-soft);color:var(--accent);padding:.2rem .75rem;border-radius:999px;font-size:.95rem}
+.arena{position:relative;height:min(56vh,520px);min-height:290px;border-radius:22px;overflow:hidden;margin:.7rem 0;background:radial-gradient(ellipse at 50% 125%,#4a2f9a 0%,#1a1440 50%,#0a0918 100%)}
+.arena::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;opacity:.75;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 32% 62%,#fff 50%,transparent 52%),radial-gradient(1.8px 1.8px at 54% 28%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 74% 74%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 88% 14%,#fff 50%,transparent 52%),radial-gradient(1.1px 1.1px at 22% 86%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 64% 50%,#fff 50%,transparent 52%),radial-gradient(1.1px 1.1px at 92% 46%,#fff 50%,transparent 52%),radial-gradient(1.3px 1.3px at 6% 52%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 44% 8%,#fff 50%,transparent 52%);animation:twinkle 4s ease-in-out infinite alternate}
+.ground{position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(0deg,rgba(143,116,255,.45),transparent);border-top:2px solid rgba(170,150,255,.8)}
+.ground.hit{background:linear-gradient(0deg,rgba(255,80,100,.7),transparent);border-top-color:#ff6b84}
+.meteor{position:absolute;top:0;left:0;transform:var(--pos);will-change:transform;padding:.55rem 1.1rem;border-radius:999px;background:radial-gradient(circle at 30% 30%,#ffe08a,#ff8a3d 55%,#e2401f);color:#2a0d00;font-weight:900;font-size:1.65rem;line-height:1.1;box-shadow:0 0 26px rgba(255,130,50,.8),0 0 70px rgba(255,90,40,.35);text-align:center;white-space:nowrap}
+.meteor small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:1.2px;font-weight:900;opacity:.8}
+.meteor::before{content:"";position:absolute;left:50%;bottom:100%;width:55%;height:80px;transform:translateX(-50%);background:linear-gradient(0deg,rgba(255,160,70,.6),transparent);border-radius:50% 50% 0 0;filter:blur(5px)}
+.meteor.boom{animation:boom .45s ease-out forwards}
+.meteor.crash{background:radial-gradient(circle,#ff8095,#8a1024);color:#fff;animation:boom .7s ease-out forwards}
+.mt-msg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(10,9,24,.88);color:#fff;padding:.75rem 1.3rem;border-radius:16px;font-weight:800;font-size:1.3rem;text-align:center;border:1px solid rgba(255,255,255,.2);white-space:nowrap;animation:fadeIn .25s}
+.mt-msg.lvl{background:var(--grad);border:0;font-size:1.6rem}
+.mt-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.mt-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:70px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:850;font-size:1.3rem;cursor:pointer;padding:.4rem;word-break:break-word;transition:border-color .12s,transform .08s}
+.mt-btn:hover:not(:disabled){border-color:var(--accent)}
+.mt-btn:active:not(:disabled){transform:scale(.96)}
+.mt-btn .num{font-size:.7rem;color:var(--muted);font-weight:800}
+.mt-btn.good{background:var(--good-bg);border-color:var(--good)}
+.mt-btn.bad{background:var(--bad-bg);border-color:var(--bad)}
+@media (max-width:560px){.mt-btn{font-size:1.05rem;min-height:62px}.meteor{font-size:1.35rem}}
+
+/* Progreso */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+.stat{background:var(--surface-2);border-radius:16px;padding:.85rem;text-align:center}
+.stat b{display:block;font-size:1.7rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-weight:700;font-size:.85rem}
+.diflist{list-style:none;padding:0;margin:.5rem 0}
+.diflist li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .8rem;border-radius:14px;background:var(--bad-bg);margin-bottom:.4rem;flex-wrap:wrap}
+.diflist .fails{color:var(--bad);font-weight:800;font-size:.88rem}
+.stargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.4rem}
+.stargrid div{background:var(--surface-2);border-radius:12px;padding:.45rem .7rem;display:flex;justify-content:space-between;align-items:center;gap:.3rem}
+.confirm{background:var(--bad-bg);border:1px solid var(--bad);border-radius:16px;padding:1rem}
+.savestatus{border-radius:14px;padding:.75rem 1rem;margin-bottom:.8rem;font-weight:600}
+.savestatus.ok{background:var(--good-bg)}
+.savestatus.ko{background:var(--warn-bg);border-left:5px solid var(--warn)}
+.codebox{width:100%;min-height:96px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;border:2px solid var(--line);border-radius:14px;padding:.7rem;background:var(--surface-2);color:var(--ink);word-break:break-all;resize:vertical}
+.codebox:focus{border-color:var(--accent);outline:none}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.session{display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap}
+
+/* Panel del profesor */
+.pf-tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.6rem}
+.pf-tools input,.pf-tools select,.pf-edit input,.pf-edit select,.pf-card textarea,.pf-card input[type=password]{font-size:1rem;padding:.55rem .7rem;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
+.pf-tools input{flex:1 1 12rem}
+table.pf{width:100%;border-collapse:collapse;font-size:.95rem;min-width:720px}
+table.pf th{background:var(--surface-2);color:var(--muted);text-align:left;padding:.5rem .55rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.8px}
+table.pf td{padding:.5rem .55rem;border-top:1px solid var(--line);vertical-align:middle}
+table.pf td.pin{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;letter-spacing:2px}
+.pf-edit{background:var(--accent-soft);border-radius:16px;padding:1rem;margin:.4rem 0}
+.pf-edit .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.pf-edit label,.pf-card label.lb{display:block;font-weight:800;font-size:.85rem;color:var(--muted);margin-bottom:.2rem}
+.pf-edit input,.pf-edit select{width:100%}
+.pf-card textarea{width:100%;min-height:110px}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;border-radius:6px;padding:.1rem .4rem;background:var(--warn-bg);color:var(--warn)}
+.prof-link{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.9rem;margin-top:1rem;min-height:40px}
+
+/* Ranking */
+.rk-ctrl{display:flex;flex-direction:column;align-items:center;gap:.5rem;margin-bottom:.8rem}
+.rk-list{list-style:none;padding:0;margin:.3rem 0 0}
+.rk-list li{display:grid;grid-template-columns:2.6rem 1fr auto;align-items:center;gap:.6rem;padding:.65rem .8rem;border-radius:14px;background:var(--surface-2);margin-bottom:.4rem}
+.rk-list li.top1{background:linear-gradient(90deg,rgba(242,166,20,.28),var(--surface-2))}
+.rk-list li.top2{background:linear-gradient(90deg,rgba(160,170,190,.3),var(--surface-2))}
+.rk-list li.top3{background:linear-gradient(90deg,rgba(205,127,50,.28),var(--surface-2))}
+.rk-list li.yo{outline:3px solid var(--accent);background:var(--accent-soft)}
+.rk-pos{font-size:1.35rem;font-weight:900;text-align:center}
+.rk-name b{font-size:1.08rem}
+.rk-name small{display:block;color:var(--muted);font-size:.78rem}
+.rk-val{font-weight:900;font-size:1.2rem;text-align:right;white-space:nowrap}
+.rk-val small{display:block;color:var(--muted);font-size:.72rem;font-weight:700}
+.rk-gap{text-align:center;color:var(--muted);letter-spacing:4px;margin:.2rem 0}
+
+/* Simulacro */
+.grade{font-size:4.2rem;font-weight:900;line-height:1;margin:.3rem 0;letter-spacing:-.04em}
+.grade.g-ok{color:var(--good)}.grade.g-mid{color:var(--warn)}.grade.g-ko{color:var(--bad)}
+.fallos{text-align:left;list-style:none;padding:0}
+.fallos li{background:var(--bad-bg);border-radius:14px;padding:.6rem .85rem;margin-bottom:.4rem}
+
+/* Entrada (inicio de sesión) */
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:rgba(14,15,29,.78);display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
+.login-card{background:var(--surface);color:var(--ink);border-radius:26px;padding:1.6rem 1.5rem;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .3s}
+.login-card .logo{margin:0 auto .6rem;width:58px;height:58px;font-size:1.8rem}
+.login-card h2{text-align:center}
+.login-card .field{margin-bottom:.8rem}
+.pin-in{letter-spacing:.5em;text-align:center;font-weight:800;max-width:12rem}
+.login-card select{width:100%;font-size:1.15rem;padding:.7rem .9rem;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-height:52px}
+.login-btns{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.me-box{background:var(--accent-soft);border-radius:18px;padding:1rem;text-align:center;margin-bottom:.4rem}
+.lmsg{border-radius:12px;padding:.7rem .9rem;margin-top:.6rem;font-weight:650}
+.lmsg.err{background:var(--bad-bg);border:1px solid var(--bad)}
+.lmsg.info{background:var(--surface-2)}
+
+/* Toast, puntos y confeti */
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(160%);background:var(--ink);color:var(--bg);padding:.75rem 1.25rem;border-radius:16px;font-weight:750;z-index:160;transition:transform .3s cubic-bezier(.3,.7,.3,1.2);max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+.floatpts{position:fixed;z-index:70;font-weight:900;font-size:1.35rem;color:#fff;background:var(--good-solid);padding:.15rem .65rem;border-radius:999px;pointer-events:none;animation:floatUp 1s ease-out forwards}
+#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:80;display:none}
+
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+@keyframes pop{0%{transform:scale(.96)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+@keyframes boom{from{transform:var(--pos) scale(1);opacity:1}to{transform:var(--pos) scale(1.9);opacity:0;filter:brightness(1.8)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes twinkle{from{opacity:.45}to{opacity:.85}}
+.shake{animation:shake .45s}
+.pop{animation:pop .35s}
+
+/* ═══════════ ESTILO «GALERÍA» (degradado turquesa → morado → rosa) ═══════════ */
+:root{
+  --bg:#f3f4f8; --accent:#7a44c8; --accent-soft:#f1eaff; --accent-2:#e2336b;
+  --grad:linear-gradient(100deg,#19b4c6 0%,#3f7fd9 28%,#7a44c8 56%,#b23aa8 80%,#e2457a 100%);
+  --radius:16px; --shadow:0 1px 2px rgba(30,20,60,.05),0 6px 18px rgba(30,20,60,.08);
+}
+[data-theme="dark"]{ --accent:#a07cff; --accent-soft:#2c2452; --accent-2:#ff5c8d; }
+body{background:var(--bg)}
+/* Cabecera con degradado */
+.top{background:var(--grad);border:0;color:#fff;box-shadow:0 4px 18px rgba(90,60,180,.25)}
+.top h1{color:#fff;letter-spacing:-.02em}
+.top .sub{color:rgba(255,255,255,.85)}
+.top .logo{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.top .pill{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+.top .pill.user{background:#fff;color:var(--accent);border-color:#fff}
+.top .pill.nube.ko{background:#ffb74d;color:#3a2000}
+/* Pestañas con subrayado */
+.tabs{background:var(--surface);box-shadow:0 2px 8px rgba(30,20,60,.06);border-bottom:0;padding:.2rem .6rem;gap:.1rem}
+.tabs::before,.tabs::after{content:"";margin:auto}
+.tabs button{border-radius:0;padding:.7rem .95rem;color:var(--muted);font-weight:700}
+.tabs button:hover{background:transparent;color:var(--ink)}
+.tabs button[aria-selected="true"]{background:transparent;color:var(--accent-2);box-shadow:inset 0 -3px 0 var(--accent-2)}
+.card{border:0}
+.btn.pri{background:var(--accent);box-shadow:0 6px 16px rgba(122,68,200,.3)}
+.btn.grad{background:var(--grad);box-shadow:0 8px 20px rgba(122,68,200,.3)}
+.banner{background:var(--grad)}
+.tag-new{background:var(--accent-2)}
+
+/* Fila de iconos circulares */
+.hero{background:var(--grad);border-radius:22px;padding:1rem .4rem 1.1rem;margin-bottom:1rem;color:#fff;box-shadow:0 12px 30px rgba(90,60,180,.22)}
+.hero-tit{text-align:center;font-weight:850;font-size:1.15rem;margin:.1rem 0 .7rem}
+.circ-wrap{display:flex;align-items:center;gap:.2rem}
+.circ-row{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.3rem .4rem;flex:1}
+.circ-row::-webkit-scrollbar{display:none}
+.circ{flex:0 0 auto;scroll-snap-align:start;background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:.4rem;cursor:pointer;width:6.2rem;padding:0}
+.circ-img{width:84px;height:84px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;font-size:2.3rem;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:transform .15s}
+.circ:hover .circ-img,.circ:focus-visible .circ-img{transform:translateY(-4px) scale(1.05)}
+.circ-lbl{font-weight:750;font-size:.9rem;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+.circ-arrow{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#5a3aa8;font-size:1.5rem;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+@media (max-width:560px){.circ-arrow{display:none}.circ{width:5.4rem}.circ-img{width:70px;height:70px;font-size:1.9rem}}
+.c-meteor{background:radial-gradient(circle at 30% 30%,#ffe08a,#ff8a3d 55%,#e2401f)}
+.c-flash{background:linear-gradient(135deg,#2dd4bf,#0e9aa7)}
+.c-escribe{background:linear-gradient(135deg,#a78bfa,#6d28d9)}
+.c-test{background:linear-gradient(135deg,#86efac,#16a34a)}
+.c-parejas{background:linear-gradient(135deg,#f9a8d4,#db2777)}
+.c-sim{background:linear-gradient(135deg,#93c5fd,#1d4ed8)}
+.c-ranking{background:linear-gradient(135deg,#fde68a,#f59e0b)}
+.c-tabla{background:linear-gradient(135deg,#fecaca,#ef4444)}
+.c-progreso{background:linear-gradient(135deg,#c4b5fd,#4f46e5)}
+
+/* Tarjetas tipo plantilla */
+.sec-tit{display:flex;justify-content:space-between;align-items:center;margin:1.2rem 0 .6rem}
+.sec-tit h3{margin:0}
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.9rem;margin-bottom:1rem}
+@media (max-width:560px){.tplgrid{grid-template-columns:1fr 1fr;gap:.6rem}.tpl-thumb{height:88px}.tpl-num{font-size:1.9rem}.tpl-word{font-size:.68rem;letter-spacing:2px}.tpl-foot{padding:.5rem .6rem}.tpl-foot b{font-size:.85rem}}
+.tpl{position:relative;border:3px solid transparent;background:var(--surface);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+.tpl:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,20,60,.14)}
+.tpl[aria-pressed="true"]{border-color:var(--accent-2)}
+.tpl[aria-pressed="true"]::after{content:"✓";position:absolute;right:.6rem;top:.6rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--accent-2);color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.tpl:disabled{opacity:.45;cursor:not-allowed}
+.tpl-thumb{display:flex;flex-direction:column;align-items:center;justify-content:center;height:112px;gap:.1rem;position:relative}
+.tpl-num{font-size:2.4rem;font-weight:900;line-height:1;letter-spacing:-.03em}
+.tpl-word{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:3px;font-size:.85rem;padding:.15rem .6rem;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.t-nuevos{background:linear-gradient(135deg,#e0f7fa,#b2ebf2);color:#0e7490}
+.t-antiguos{background:linear-gradient(135deg,#f5ecd7,#e7d8b5);color:#7a5b22}
+.t-examen{background:linear-gradient(135deg,#ede4ff,#d6c4ff);color:#5b21b6}
+.t-todos{background:linear-gradient(135deg,#1f3a4d,#2a5a6b);color:#ffe9a8}
+.t-dificiles{background:linear-gradient(135deg,#ffe4ec,#ffc2d4);color:#be123c}
+.tpl-foot{display:block;padding:.6rem .8rem .7rem;border-top:1px solid var(--line)}
+.tpl-foot b{display:block;font-size:.95rem}
+.tpl-foot small{color:var(--muted);font-size:.8rem}
+.ribbon{position:absolute;left:0;top:.6rem;z-index:2;background:var(--accent-2);color:#fff;font-weight:800;font-size:.75rem;padding:.25rem .6rem;border-radius:0 6px 6px 0;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+
+/* Entrada */
+.login-card{padding:0;overflow:hidden}
+.login-top{background:var(--grad);color:#fff;display:flex;align-items:center;gap:.8rem;padding:1rem 1.3rem}
+.login-top .logo{margin:0;width:48px;height:48px;font-size:1.5rem;background:#fff}
+.login-top b{display:block;font-size:1.2rem}
+.login-top small{opacity:.9}
+.login-body{padding:1.2rem 1.4rem 1.4rem}
+.recuerda{background:#fff6dc;border:1px solid #f5d76e;border-left:6px solid #f59e0b;color:#5a3d00;border-radius:12px;padding:.75rem .9rem;margin-bottom:1rem;font-size:.98rem}
+[data-theme="dark"] .recuerda{background:#3a2c08;color:#ffe2a0;border-color:#8a6a10}
+.ver-pin{display:flex;gap:.4rem;align-items:center;font-size:.9rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+@media (max-width:560px){
+  h1{font-size:1.05rem}.sub{display:none}
+  .top{padding:.6rem .7rem}.logo{width:38px;height:38px;font-size:1.2rem;border-radius:12px}
+  .hstats{gap:.3rem}.pill{padding:.25rem .55rem;font-size:.85rem}
+  .nube-txt{display:none}
+  .pill.user{max-width:7.5rem}
+  .q-word{font-size:2.15rem}
+  .face .word{font-size:2.1rem}
+  .forms3 b{font-size:1.12rem}
+  table.vt{font-size:.95rem}
+  .pj-btn{font-size:1.02rem}
+  .card{padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🚀</span>
+    <div>
+      <h1>Irregular Verbs <span class="ed" id="hEd">4º ESO</span></h1>
+      <p class="sub">Repasa los verbos irregulares para tu examen</p>
+    </div>
+  </div>
+  <div class="hstats">
+    <span class="pill" id="hPoints" title="Puntos">⭐ 0</span>
+    <span class="pill" id="hStreak" title="Racha de aciertos">🔥 0</span>
+    <span class="pill nube" id="hNube" title="Estado del guardado"><span id="hNubeIco">☁️</span> <span class="nube-txt" id="hNubeTxt"></span></span>
+    <button class="pill user" id="hUser" data-go="progreso" title="Mi sesión y mi progreso" hidden>👤</button>
+    <button class="pill theme-btn" id="themeBtn" data-act="theme" aria-label="Cambiar a modo oscuro">🌙</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Secciones">
+  <button role="tab" data-view="inicio">🏠 Inicio</button>
+  <button role="tab" data-view="tabla">📋 Tabla</button>
+  <button role="tab" data-view="flash">🃏 Flashcards</button>
+  <button role="tab" data-view="escribe">✍️ Escribe</button>
+  <button role="tab" data-view="test">✅ Test</button>
+  <button role="tab" data-view="parejas">🧩 Parejas</button>
+  <button role="tab" data-view="meteor">☄️ Meteoritos</button>
+  <button role="tab" data-view="sim">📝 Simulacro</button>
+  <button role="tab" data-view="ranking">🏆 Ranking</button>
+  <button role="tab" data-view="progreso">📈 Progreso</button>
+  <button role="tab" data-view="profe" id="tabProfe" hidden>👩‍🏫 Profesor</button>
+</nav>
+
+<main id="main">
+  <div id="poolbar" class="poolbar" hidden></div>
+  <section id="view-inicio" class="view"><div class="card">Cargando…</div></section>
+  <section id="view-tabla" class="view" hidden></section>
+  <section id="view-flash" class="view" hidden></section>
+  <section id="view-escribe" class="view" hidden></section>
+  <section id="view-test" class="view" hidden></section>
+  <section id="view-parejas" class="view" hidden></section>
+  <section id="view-meteor" class="view" hidden></section>
+  <section id="view-sim" class="view" hidden></section>
+  <section id="view-ranking" class="view" hidden></section>
+  <section id="view-progreso" class="view" hidden></section>
+  <section id="view-profe" class="view" hidden></section>
+  <noscript><div class="cfg-error">Esta página necesita JavaScript activado para funcionar.</div></noscript>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="login" class="overlay" role="dialog" aria-modal="true" aria-labelledby="loginTit" hidden>
+  <div class="login-card" id="loginBox"></div>
+</div>
+
+<script>
+/* ╔══════════════════════════════════════════════════════════════════════╗
+   ║                                                                      ║
+   ║   ⚙️  BLOQUE DE CONFIGURACIÓN  —  LO ÚNICO QUE TIENES QUE TOCAR       ║
+   ║                    EDICIÓN 4º ESO                                    ║
+   ║                                                                      ║
+   ╠══════════════════════════════════════════════════════════════════════╣
+   ║                                                                      ║
+   ║  Esta app es INDEPENDIENTE de la de 2º ESO: tiene sus propios        ║
+   ║  exámenes, sus propias versiones y su propio ranking. Usa la misma   ║
+   ║  hoja de cálculo y el mismo Apps Script.                             ║
+   ║                                                                      ║
+   ║  CÓMO AÑADIR UN EXAMEN NUEVO:                                        ║
+   ║   1. Copia el bloque de un examen: desde la llave {  hasta la  }.    ║
+   ║   2. Pégalo DETRÁS del último examen, separándolos con una COMA:     ║
+   ║          },                                                          ║
+   ║          {                                                           ║
+   ║   3. Cambia el nombre y la fecha. La fecha va entre comillas y con   ║
+   ║      el formato AÑO-MES-DÍA, por ejemplo "2026-12-15".               ║
+   ║   4. En "verbos" pon SOLO los verbos NUEVOS de ese examen.           ║
+   ║      Los de los exámenes anteriores entran solos (es acumulativo).   ║
+   ║                                                                      ║
+   ║  CÓMO SE ESCRIBE CADA VERBO (una línea por verbo):                   ║
+   ║      ["infinitivo", "past simple", "past participle", "español"],    ║
+   ║   - Los 4 textos van entre comillas y separados por comas.           ║
+   ║   - Cada línea termina en coma (en la última es opcional).           ║
+   ║   - Si hay dos formas válidas, sepáralas con "/":  "burnt/burned"    ║
+   ║     La app aceptará cualquiera de las dos.                           ║
+   ║                                                                      ║
+   ║  EXAMEN CON VERBOS DEL CURSO PASADO (cuenta para nota igual):        ║
+   ║   Añade la línea   cursoPasado: true,   debajo de la fecha. Así sus  ║
+   ║   verbos NO salen como "NUEVOS", sino como verbos del curso pasado.  ║
+   ║                                                                      ║
+   ║  VERBOS YA VISTOS: si un examen mezcla verbos ya estudiados con      ║
+   ║  verbos nuevos, pon los ya estudiados en "yaVistos" y los nuevos en  ║
+   ║  "verbos". Los de "yaVistos" entran, pero no salen como NUEVOS.      ║
+   ║                                                                      ║
+   ║  VERSIONES: cada examen que añades es una VERSIÓN nueva de la app.   ║
+   ║  En la hoja de cálculo cada alumno tendrá una fila por versión, y    ║
+   ║  conserva sus estrellas de la versión anterior.                      ║
+   ║                                                                      ║
+   ║  La app sabe sola cuál es el PRÓXIMO examen mirando la fecha de hoy. ║
+   ║  Si algo está mal escrito, saldrá un aviso en rojo explicando dónde. ║
+   ║                                                                      ║
+   ╚══════════════════════════════════════════════════════════════════════╝ */
+
+// ════════════════ 🔗 CONEXIÓN CON LA HOJA DE CÁLCULO ════════════════
+// La URL de tu Apps Script (la que termina en /exec). No hay que cambiarla.
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxM5oudepdUha1yyp6gWh5JEqK1YNfmE-37ul5bPyhdnUAZH841ayPp3k8PUns_CpciDg/exec";
+
+// ════════════════ 🏷️ EDICIÓN ════════════════
+// nombre: lo que sale en la cabecera.  logo: el emoji de la cabecera.
+// baseVersion: NO LO CAMBIES (en esta app es 0: versiones 1, 2, 3… en la hoja).
+const EDICION = { nombre: "4º ESO", baseVersion: 0, logo: "🚀" };
+
+// Grupos que el alumnado puede elegir al entrar EN ESTA APP.
+const GRUPOS = ["4º ESO A"];
+
+const EXAMENES = [
+
+  // ───────────────────────────── EXAMEN 1 ─────────────────────────────
+  {
+    nombre: "Examen 1 – Irregular verbs (50)",
+    fecha: "2026-11-10",   // AAAA-MM-DD
+    cursoPasado: true,     // true = sus verbos ya se vieron el curso pasado (no se marcan como NUEVOS). En los exámenes con verbos nuevos, borra esta línea.
+    verbos: [
+      // [infinitivo, past simple, past participle, significado]
+      ["be", "was/were", "been", "ser / estar"],
+      ["beat", "beat", "beaten", "golpear / vencer"],
+      ["become", "became", "become", "llegar a ser / convertirse"],
+      ["begin", "began", "begun", "empezar"],
+      ["bite", "bit", "bitten", "morder"],
+      ["blow", "blew", "blown", "soplar"],
+      ["break", "broke", "broken", "romper"],
+      ["bring", "brought", "brought", "traer"],
+      ["burn", "burnt/burned", "burnt/burned", "quemar"],
+      ["build", "built", "built", "construir"],
+      ["buy", "bought", "bought", "comprar"],
+      ["can", "could", "been able", "poder"],
+      ["catch", "caught", "caught", "coger / atrapar"],
+      ["choose", "chose", "chosen", "elegir"],
+      ["come", "came", "come", "venir"],
+      ["cost", "cost", "cost", "costar"],
+      ["cut", "cut", "cut", "cortar"],
+      ["do", "did", "done", "hacer"],
+      ["draw", "drew", "drawn", "dibujar"],
+      ["dream", "dreamt/dreamed", "dreamt/dreamed", "soñar"],
+      ["drink", "drank", "drunk", "beber"],
+      ["drive", "drove", "driven", "conducir"],
+      ["eat", "ate", "eaten", "comer"],
+      ["fall", "fell", "fallen", "caer(se)"],
+      ["feed", "fed", "fed", "alimentar / dar de comer"],
+      ["feel", "felt", "felt", "sentir(se)"],
+      ["fight", "fought", "fought", "luchar / pelear"],
+      ["find", "found", "found", "encontrar"],
+      ["fly", "flew", "flown", "volar"],
+      ["forget", "forgot", "forgotten", "olvidar"],
+      ["get", "got", "got/gotten", "conseguir / llegar / obtener"],
+      ["give", "gave", "given", "dar"],
+      ["go", "went", "gone", "ir"],
+      ["have", "had", "had", "tener / haber"],
+      ["hear", "heard", "heard", "oír"],
+      ["keep", "kept", "kept", "guardar / mantener"],
+      ["know", "knew", "known", "saber / conocer"],
+      ["leave", "left", "left", "dejar / irse / salir"],
+      ["let", "let", "let", "permitir / dejar"],
+      ["lose", "lost", "lost", "perder"],
+      ["make", "made", "made", "hacer / fabricar"],
+      ["meet", "met", "met", "conocer / quedar con"],
+      ["pay", "paid", "paid", "pagar"],
+      ["put", "put", "put", "poner"],
+      ["read", "read", "read", "leer"],
+      ["say", "said", "said", "decir"],
+      ["see", "saw", "seen", "ver"],
+      ["speak", "spoke", "spoken", "hablar"],
+      ["take", "took", "taken", "coger / tomar / llevar"],
+      ["think", "thought", "thought", "pensar"]
+    ]
+  },
+
+  // ───────────────────────────── EXAMEN 2 ─────────────────────────────
+  {
+    nombre: "Examen 2 – Irregular verbs (55)",
+    fecha: "2026-11-24",   // AAAA-MM-DD
+    verbos: [
+      ["forgive", "forgave", "forgiven", "perdonar"],
+      ["grow", "grew", "grown", "crecer / cultivar"],
+      ["hide", "hid", "hidden", "esconder(se)"],
+      ["hit", "hit", "hit", "golpear / pegar"],
+      ["hold", "held", "held", "sostener / agarrar / celebrar"]
+    ]
+  },
+
+  // ───────────────────────────── EXAMEN 3 ─────────────────────────────
+  {
+    nombre: "Examen 3 – Irregular verbs (60)",
+    fecha: "2026-12-11",   // AAAA-MM-DD  (viernes 11 de diciembre)
+    verbos: [
+      ["learn", "learnt/learned", "learnt/learned", "aprender"],
+      ["lend", "lent", "lent", "prestar"],
+      ["lie", "lay", "lain", "tumbarse / estar tumbado"],
+      ["ride", "rode", "ridden", "montar (en bici, a caballo)"],
+      ["ring", "rang", "rung", "sonar / llamar (por teléfono)"]
+    ]
+  }
+
+  // ─────────────── EJEMPLO: EXAMEN 4 (borra las dos barras // de cada línea para activarlo) ───────────────
+  // ,
+  // {
+  //   nombre: "Examen 4 – Irregular verbs (65)",
+  //   fecha: "2027-01-15",
+  //   verbos: [
+  //     ["run", "ran", "run", "correr"],
+  //     ["sell", "sold", "sold", "vender"],
+  //     ["send", "sent", "sent", "enviar"],
+  //     ["set", "set", "set", "poner / fijar / colocar"],
+  //     ["shake", "shook", "shaken", "agitar / sacudir / temblar"]
+  //   ]
+  // }
+
+];
+/* ════════════════════════  FIN DEL BLOQUE DE CONFIGURACIÓN  ════════════════════════
+   A partir de aquí está el funcionamiento de la app: no hace falta tocar nada más. */
+</script>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- Utilidades ---------- */
+var $ = function (s) { return document.querySelector(s); };
+var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+function fold(s) { return norm(s).normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function opts(form) { return String(form).split('/').map(norm).filter(Boolean); }
+function accepts(input, form) {
+  var a = norm(input); if (!a) return false;
+  var o = opts(form);
+  if (o.indexOf(a) >= 0) return true;
+  var parts = a.split('/').map(norm).filter(Boolean);
+  return parts.length > 0 && parts.every(function (p) { return o.indexOf(p) >= 0; });
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function pretty(f) { return String(f).split('/').map(function (s) { return s.trim(); }).join(' / '); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function fmt(n) { try { return Number(n).toLocaleString('es-ES'); } catch (e) { return String(n); } }
+var LABEL = { inf: 'Infinitive', past: 'Past simple', pp: 'Past participle' };
+
+/* ---------- Edición ---------- */
+var ED_NOMBRE = (typeof EDICION === 'object' && EDICION && EDICION.nombre) ? String(EDICION.nombre) : '';
+var BASE = (typeof EDICION === 'object' && EDICION && Number(EDICION.baseVersion)) || 0;
+// La app de 4º (base 0) conserva los nombres de siempre en el navegador, para no perder lo guardado.
+var PREF = BASE ? 'verbosIrregulares_' + (fold(ED_NOMBRE).replace(/[^a-z0-9]/g, '') || 'ed') + '_' : 'verbosIrregulares_';
+var LOGO = (typeof EDICION === 'object' && EDICION && EDICION.logo) ? String(EDICION.logo) : '🚀';
+var GRUPOS_ED = (typeof GRUPOS !== 'undefined' && Array.isArray(GRUPOS) && GRUPOS.length) ? GRUPOS.slice() : ['Mi grupo'];
+function deEstaApp(v) { v = Number(v); return v > BASE && v < BASE + 100; }
+
+/* ---------- Fechas ---------- */
+var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function parseFecha(s) {
+  var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || '').trim());
+  if (!m) return null;
+  var d = new Date(+m[1], +m[2] - 1, +m[3]);
+  if (d.getMonth() !== +m[2] - 1) return null;
+  return d;
+}
+function hoy0() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function fechaES(d) {
+  var t = DIAS[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+  if (d.getFullYear() !== new Date().getFullYear()) t += ' de ' + d.getFullYear();
+  return t;
+}
+
+/* ---------- Datos ---------- */
+var problemas = [];
+var ALL = [], BYID = {}, EXS = [];
+var PROX = null, proxIdx = -1, diasHasta = 0;
+var NUEVOS = [], ANTIGUOS = [], EXAMEN = [], NEW_SET = {};
+
+function build() {
+  if (typeof EXAMENES === 'undefined' || !Array.isArray(EXAMENES)) {
+    problemas.push('Hay un error de escritura en el bloque de configuración (seguramente falta o sobra una coma, una comilla, un corchete [ ] o una llave { }). Revisa los últimos cambios que hiciste.');
+    return;
+  }
+  EXAMENES.forEach(function (ex, i) {
+    if (!ex || typeof ex !== 'object') { problemas.push('El examen nº ' + (i + 1) + ' está mal escrito.'); return; }
+    var nombre = ex.nombre ? String(ex.nombre) : 'Examen ' + (i + 1);
+    var f = parseFecha(ex.fecha);
+    if (!f) { problemas.push('«' + nombre + '»: la fecha "' + ex.fecha + '" no es válida. Usa el formato AAAA-MM-DD, por ejemplo "2026-12-15". Este examen se ha ignorado.'); return; }
+    if (!Array.isArray(ex.verbos)) { problemas.push('«' + nombre + '»: falta la lista de verbos. Este examen se ha ignorado.'); return; }
+    if (ex.yaVistos != null && !Array.isArray(ex.yaVistos)) { problemas.push('«' + nombre + '»: la lista "yaVistos" está mal escrita. Se ha ignorado.'); }
+    EXS.push({ nombre: nombre, fecha: f, verbos: ex.verbos, yaVistos: Array.isArray(ex.yaVistos) ? ex.yaVistos : [], nuevos: [], vistos: [], cursoPasado: ex.cursoPasado === true || ex.repaso === true });
+  });
+  EXS.sort(function (a, b) { return a.fecha - b.fecha; });
+  EXS.forEach(function (ex, k) {
+    function add(v, j, visto) {
+      var okRow = Array.isArray(v) && v.length >= 4 && v.slice(0, 4).every(function (x) { return typeof x === 'string' && x.trim(); });
+      if (!okRow) { problemas.push('«' + ex.nombre + '»: el verbo nº ' + (j + 1) + (visto ? ' de "yaVistos"' : '') + ' no tiene sus 4 textos entre comillas. Se ha ignorado.'); return; }
+      var id = norm(v[0]);
+      if (BYID[id]) {
+        if (BYID[id].ex !== k) problemas.push('«' + ex.nombre + '»: el verbo "' + v[0] + '" ya estaba en un examen anterior (no hace falta repetirlo).');
+        else problemas.push('«' + ex.nombre + '»: el verbo "' + v[0] + '" está repetido.');
+        return;
+      }
+      var o = { id: id, inf: v[0].trim(), past: v[1].trim(), pp: v[2].trim(), es: v[3].trim(), ex: k, visto: !!visto };
+      BYID[id] = o; ALL.push(o);
+      if (visto) ex.vistos.push(o); else ex.nuevos.push(o);
+    }
+    ex.yaVistos.forEach(function (v, j) { add(v, j, true); });
+    ex.verbos.forEach(function (v, j) { add(v, j, false); });
+  });
+}
+
+function setup() {
+  var hoy = hoy0();
+  proxIdx = -1;
+  for (var i = 0; i < EXS.length; i++) { if (EXS[i].fecha >= hoy) { proxIdx = i; break; } }
+  PROX = proxIdx >= 0 ? EXS[proxIdx] : null;
+  if (PROX) {
+    diasHasta = Math.round((PROX.fecha - hoy) / 86400000);
+    EXAMEN = ALL.filter(function (v) { return v.ex <= proxIdx; });
+    if (PROX.cursoPasado) {
+      NUEVOS = [];
+      ANTIGUOS = EXAMEN.slice();
+    } else {
+      NUEVOS = PROX.nuevos.slice();
+      ANTIGUOS = ALL.filter(function (v) { return v.ex < proxIdx || (v.ex === proxIdx && v.visto); });
+    }
+  } else {
+    NUEVOS = []; ANTIGUOS = ALL.slice(); EXAMEN = ALL.slice();
+  }
+  NEW_SET = {};
+  NUEVOS.forEach(function (v) { NEW_SET[v.id] = true; });
+}
+function isNew(v) { return !!NEW_SET[v.id]; }
+
+/* ---------- Progreso (localStorage, siempre con try/catch) ---------- */
+// Cada alumno y cada versión tiene su propio progreso guardado.
+var VERSION = BASE + 1;   // = base de la edición + número de exámenes (se calcula al arrancar)
+var USER = null;          // { nombre, grupo, clave } del alumno que ha entrado
+var THEME_KEY = PREF + 'tema', USER_KEY = PREF + 'usuario';
+function progKey(clave, v) { return PREF + clave + '_v' + v; }
+function verTxt() { return 'Versión ' + (VERSION - BASE) + (ED_NOMBRE ? ' · ' + ED_NOMBRE : ''); }
+function defState() { return { points: 0, streak: 0, best: 0, verbs: {}, pool: 'examen', meteorBest: 0, theme: 'light', sims: [], updated: 0 }; }
+var S = defState();
+var storageOK = false, persisted = false;
+function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { } }
+function checkStorage() {
+  try { window.localStorage.setItem(PREF + 'test', '1'); window.localStorage.removeItem(PREF + 'test'); storageOK = true; } catch (e) { storageOK = false; }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(function (r) { persisted = !!r; }, function () { }); } catch (e) { }
+  var t = lsGet(THEME_KEY); if (t === 'dark' || t === 'light') S.theme = t;
+}
+function readLocal(clave) {
+  // Busca el progreso guardado en este navegador, empezando por la versión actual
+  for (var v = VERSION; v > BASE; v--) {
+    var raw = lsGet(progKey(clave, v));
+    if (raw) { try { var d = JSON.parse(raw); if (d && typeof d === 'object') return { v: v, d: d }; } catch (e) { } }
+  }
+  return null;
+}
+function save() {
+  lsSet(THEME_KEY, S.theme);
+  if (!USER) return;
+  S.updated = Date.now();
+  lsSet(progKey(USER.clave, VERSION), JSON.stringify(S));
+  queueSync();
+}
+
+/* ---------- Conexión con la hoja de cálculo del profe (Apps Script) ---------- */
+var HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+var URL_OK = typeof APPS_SCRIPT_URL === 'string' && /^https:\/\/script\.google(usercontent)?\.com\/.+/.test(APPS_SCRIPT_URL.trim());
+var HAS_SERVER = !!(HAS_GAS || URL_OK);
+function api(accion, datos) {
+  // Cada app guarda en sus propias pestañas de la hoja («Progreso 2º ESO», «Simulacros 2º ESO»…)
+  datos = datos || {};
+  if (ED_NOMBRE && datos.edicion == null) datos.edicion = ED_NOMBRE;
+  return new Promise(function (ok, ko) {
+    var done = false;
+    var t = setTimeout(function () { if (!done) { done = true; ko(new Error('tiempo')); } }, 20000);
+    function fin(f) { return function (x) { if (done) return; done = true; clearTimeout(t); f(x); }; }
+    try {
+      if (HAS_GAS) google.script.run.withSuccessHandler(fin(ok)).withFailureHandler(fin(ko)).api(accion, datos);
+      else if (HAS_SERVER) fetch(APPS_SCRIPT_URL.trim(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: accion, datos: datos }) })
+        .then(function (r) { return r.json(); }).then(fin(ok), fin(ko));
+      else fin(ko)(new Error('sin servidor'));
+    } catch (e) { fin(ko)(e); }
+  });
+}
+var nube = 'local';
+function setNube(st) {
+  nube = st;
+  var I = { ok: ['☁️', 'Guardado'], saving: ['⏳', 'Guardando…'], pending: ['✏️', 'Sin guardar'], offline: ['⚠️', 'Sin conexión'], local: ['📱', 'Solo aquí'] }[st] || ['☁️', ''];
+  var el = $('#hNube'); if (!el) return;
+  $('#hNubeIco').textContent = I[0]; $('#hNubeTxt').textContent = I[1];
+  el.classList.toggle('ko', st === 'offline');
+  el.title = st === 'offline' ? 'No se ha podido guardar en la hoja del profe. Se volverá a intentar solo.' + (typeof CONEXION !== 'undefined' && CONEXION.error ? ' Detalle: ' + CONEXION.error : '') :
+    st === 'local' ? 'Esta copia de la app no está conectada a la hoja del profe: el progreso solo se guarda en este dispositivo.' : 'Estado del guardado';
+  el.hidden = !USER;
+}
+function ejercicios() { var n = 0; Object.keys(S.verbs).forEach(function (k) { var x = S.verbs[k]; n += (x.c || 0) + (x.w || 0); }); return n - ((S.base && S.base.v === VERSION) ? (S.base.ej || 0) : 0); }
+function marcarBase() { if (!S.base || S.base.v !== VERSION) { S.base = null; var n = 0; Object.keys(S.verbs).forEach(function (k) { var x = S.verbs[k]; n += (x.c || 0) + (x.w || 0); }); S.base = { v: VERSION, dom: dominio(EXAMEN.length ? EXAMEN : ALL), ej: n }; } }
+function examenActual() { var n = PROX ? PROX.nombre : (EXS.length ? EXS[EXS.length - 1].nombre : ''); return ED_NOMBRE ? ED_NOMBRE + ' · ' + n : n; }
+function resumen() {
+  var list = EXAMEN.length ? EXAMEN : ALL, notas = (S.sims || []).map(function (x) { return x.nota; });
+  return {
+    puntos: S.points, rachaMax: S.best, dominio: dominio(list),
+    dominados: list.filter(function (v) { return stars(v) === 3; }).length,
+    simulacros: notas.length,
+    mejorNota: notas.length ? Math.max.apply(null, notas) : null,
+    ultimaNota: notas.length ? notas[notas.length - 1] : null,
+    dificiles: dificiles().slice(0, 5).map(function (v) { return v.inf; }).join(', '),
+    ejercicios: ejercicios(),
+    progreso: dominio(list) - ((S.base && S.base.v === VERSION) ? S.base.dom : 0)
+  };
+}
+var syncT = null, syncing = false, syncAgain = false;
+function queueSync() {
+  if (!USER) return;
+  if (!HAS_SERVER) { setNube('local'); return; }
+  if (nube !== 'offline') setNube('pending');
+  clearTimeout(syncT); syncT = setTimeout(sync, 4000);
+}
+function sync() {
+  clearTimeout(syncT);
+  if (!USER || !HAS_SERVER) return Promise.resolve();
+  if (syncing) { syncAgain = true; return Promise.resolve(); }
+  syncing = true; setNube('saving');
+  return api('guardar', { clave: USER.clave, pin: USER.pin, alta: !!USER.alta, nombre: USER.nombre, grupo: USER.grupo, version: VERSION, examen: examenActual(), resumen: resumen(), progreso: JSON.stringify(S) })
+    .then(function (r) {
+      if (r && (r.error === 'pin' || r.error === 'noexiste')) {
+        toast(r.error === 'pin' ? '🔑 Tu profe ha cambiado tu PIN. Vuelve a entrar.' : '✏️ Tu profe ha cambiado tu nombre o tu grupo. Vuelve a entrar.');
+        USER = null; var th = S.theme; S = defState(); S.theme = th; resetModes(); SIM = null; updateHeader(); showView('inicio'); openLogin();
+        return;
+      }
+      if (!r || !r.ok) throw new Error(r && r.error);
+      if (USER) USER.alta = false; setNube('ok');
+    },
+          function (e) { CONEXION.error = errTxt(e); setNube('offline'); })
+    .then(function () { }, function () { setNube('offline'); })
+    .then(function () { syncing = false; if (syncAgain) { syncAgain = false; sync(); } });
+}
+setInterval(function () { if (USER && nube === 'offline') sync(); }, 60000);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && nube === 'pending') sync(); });
+
+/* ---------- Entrada del alumno (¿has usado antes la app? + PIN) ---------- */
+function nombreBonito(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+// grupos: los de esta edición (para entrar). gruposServidor: los de los ajustes generales (los usa la app de 4º).
+var CFG = { grupos: GRUPOS_ED.slice(), gruposServidor: null, ranking: true };
+var PROFE = null;   // { token } cuando ha entrado el profesor
+function claveDe(nombre, grupo) { return fold(grupo) + '|' + fold(nombre); }
+function lastUser() { try { var u = JSON.parse(lsGet(USER_KEY) || 'null'); return u && u.nombre && u.grupo ? u : null; } catch (e) { return null; } }
+function pinHuella(clave, pin) { var s = clave + '#' + pin + '#verbos', h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+function pinKey(clave) { return PREF + 'pin_' + clave; }
+var LG = {};
+var CONEXION = { ok: null, error: '' };
+function errTxt(e) { return String((e && (e.message || e.toString())) || e || 'error desconocido').slice(0, 300); }
+function avisoConexion() {
+  if (!HAS_SERVER) return '<div class="lmsg err" style="margin-bottom:.8rem">⚠️ <b>Esta app no está conectada a la hoja del profe.</b> Falta la URL de Apps Script (la que termina en <b>/exec</b>) en <b>APPS_SCRIPT_URL</b>, al principio del archivo. Mientras tanto, el progreso solo se guarda en este dispositivo y no se puede entrar como Teacher.</div>';
+  if (CONEXION.ok === false) return '<div class="lmsg err" style="margin-bottom:.8rem">⚠️ <b>No se puede conectar con la hoja del profe.</b><br><small>Detalle: ' + esc(CONEXION.error) + '</small></div>';
+  return '';
+}
+function openLogin() { $('#login').hidden = false; drawLogin('nombre'); }
+function pinInput(id, label) {
+  return '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" class="pin-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="• • • •"></div>';
+}
+function verPin() { return '<label class="muted ver-pin"><input type="checkbox" id="lVer"> Mostrar el PIN</label>'; }
+function errHTML(d) { return '<div id="lErr">' + (d.error ? '<div class="lmsg err">' + d.error + '</div>' : '') + '</div>'; }
+function drawLogin(paso, d) {
+  d = d || {}; LG = d;
+  var box = $('#loginBox'), last = lastUser();
+  var h = '<div class="login-top"><span class="logo" aria-hidden="true">' + esc(LOGO) + '</span><div><b>Irregular Verbs' + (ED_NOMBRE ? ' · ' + esc(ED_NOMBRE) : '') + '</b><small>Repasa para tu examen</small></div></div><div class="login-body">';
+  if (paso === 'nombre') {
+    var nom = d.nombre != null ? d.nombre : (last ? last.nombre : ''), gru = d.grupo || (last ? last.grupo : '');
+    h += avisoConexion() + '<h2 id="loginTit">👋 ¡Hola! ¿Quién eres?</h2>' +
+      '<div class="recuerda"><b>⚠️ Recuerda:</b> escribe <b>el mismo apodo</b> y elige <b>el mismo grupo</b> que la última vez. Si no, ¡no podrás recuperar tu progreso!</div>' +
+      '<form id="nombreForm" autocomplete="off" novalidate>' +
+      '<div class="field"><label for="lNombre">Tu apodo (no pongas tu nombre real)</label><input id="lNombre" maxlength="30" placeholder="Ej.: SuperLuke, Rayo 7" value="' + esc(nom) + '" autocapitalize="words" spellcheck="false"></div>' +
+      '<div class="field"><label for="lGrupo">Tu grupo</label><select id="lGrupo">' + CFG.grupos.map(function (g) { return '<option' + (g === gru ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select></div>' +
+      errHTML(d) + '<div class="login-btns"><button class="btn grad big" type="submit">Continuar ➜</button></div></form>';
+  } else if (paso === 'pin') {
+    h += '<h2 id="loginTit">🔑 ¡Hola de nuevo!</h2><div class="me-box"><b>' + esc(d.nombre) + '</b> · ' + esc(d.grupo) + '</div>' +
+      '<form id="pinForm" autocomplete="off" novalidate>' + pinInput('lPin', 'Escribe tu PIN (4 números)') + verPin() + errHTML(d) +
+      '<div class="login-btns"><button class="btn green big" type="submit">🔓 Entrar</button><button class="btn" type="button" data-l="volver">← No soy ' + esc(d.nombre) + '</button></div>' +
+      '<p class="hint center">¿Se te ha olvidado el PIN? Pídeselo a tu profe.</p></form>';
+  } else if (paso === 'nuevo') {
+    h += '<h2 id="loginTit">🆕 ¡Es tu primera vez!</h2><div class="me-box"><b>' + esc(d.nombre) + '</b> · ' + esc(d.grupo) + '</div>' +
+      '<div class="lmsg info">' + (d.offline ? '⚠️ Ahora no hay conexión con la hoja del profe' + (CONEXION.error ? ' (<small>' + esc(CONEXION.error) + '</small>)' : '') + '. ' : '') + 'No hay nadie con este nombre en este grupo. <b>Si ya habías entrado antes</b>, vuelve atrás y escribe exactamente el mismo apodo.</div>' +
+      '<form id="nuevoForm" autocomplete="off" novalidate><p style="margin:.8rem 0 .4rem">Inventa un <b>PIN de 4 números</b> y apúntalo: lo necesitarás cada vez que entres.</p>' +
+      pinInput('lPin', 'Tu PIN nuevo') + pinInput('lPin2', 'Repite el PIN') + verPin() + errHTML(d) +
+      '<div class="login-btns"><button class="btn grad big" type="submit">🚀 Crear mi perfil</button><button class="btn" type="button" data-l="volver">← Volver</button></div></form>';
+  } else if (paso === 'profe') {
+    h += '<h2 id="loginTit">👩‍🏫 Acceso del profesor/a</h2>' +
+      '<form id="profeForm" autocomplete="off" novalidate><div class="field"><label for="pfPass">PIN especial del profesor/a</label><input id="pfPass" type="password" autocomplete="current-password"></div>' + errHTML(d) +
+      '<div class="login-btns"><button class="btn pri big" type="submit">🔓 Entrar</button><button class="btn" type="button" data-l="volver">← Volver</button></div></form>';
+  } else if (paso === 'cargando') {
+    h += '<h2 id="loginTit">⏳ Un momento…</h2><p class="center">Comprobando tus datos.</p>';
+  } else if (paso === 'bloqueado') {
+    h += '<h2 id="loginTit">🔒 Perfil bloqueado un rato</h2><p>Se ha escrito mal el PIN de <b>' + esc(d.nombre) + '</b> demasiadas veces.</p>' +
+      '<div class="lmsg info">Espera <b>10 minutos</b> y vuelve a intentarlo, o pide tu PIN a tu profe.</div>' +
+      '<div class="login-btns"><button class="btn" data-l="volver">← Volver</button></div>';
+  }
+  box.innerHTML = h + '</div>';
+  $$('.pin-in').forEach(function (p) { p.addEventListener('input', function () { p.value = p.value.replace(/\D/g, '').slice(0, 4); }); });
+  var ver = $('#lVer'); if (ver) ver.addEventListener('change', function (e) { $$('.pin-in').forEach(function (p) { p.type = e.target.checked ? 'text' : 'password'; }); });
+  function err(msg, el) { $('#lErr').innerHTML = '<div class="lmsg err">' + msg + '</div>'; if (el) { anim(el, 'shake'); el.focus(); } }
+  var f;
+  if ((f = $('#nombreForm'))) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nombre = nombreBonito($('#lNombre').value), grupo = $('#lGrupo').value;
+      if (nombre.length < 2) return err('Escribe tu apodo (al menos 2 letras).', $('#lNombre'));
+      identificar(nombre, grupo);
+    });
+    setTimeout(function () { $('#lNombre').focus(); }, 30);
+  } else if ((f = $('#pinForm'))) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pin = $('#lPin').value;
+      if (!/^\d{4}$/.test(pin)) return err('El PIN tiene que tener <b>4 números</b>.', $('#lPin'));
+      entrar(d.nombre, d.grupo, pin, true);
+    });
+    setTimeout(function () { $('#lPin').focus(); }, 30);
+  } else if ((f = $('#nuevoForm'))) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pin = $('#lPin').value;
+      if (!/^\d{4}$/.test(pin)) return err('El PIN tiene que tener <b>4 números</b>.', $('#lPin'));
+      if ($('#lPin2').value !== pin) return err('Los dos PIN no coinciden. Escríbelos otra vez.', $('#lPin2'));
+      if (/^(\d)\1{3}$/.test(pin) || pin === '1234') return err('Ese PIN es muy fácil de adivinar. Elige otro.', $('#lPin'));
+      entrar(d.nombre, d.grupo, pin, false);
+    });
+    setTimeout(function () { $('#lPin').focus(); }, 30);
+  } else if ((f = $('#profeForm'))) {
+    f.addEventListener('submit', function (e) { e.preventDefault(); entrarProfe($('#pfPass').value); });
+    setTimeout(function () { $('#pfPass').focus(); }, 30);
+  } else { var b = box.querySelector('button'); if (b) b.focus(); }
+}
+$('#loginBox').addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('[data-l]') : null; if (!b) return;
+  if (b.getAttribute('data-l') === 'volver') drawLogin('nombre', { nombre: LG.nombre, grupo: LG.grupo });
+});
+/* Paso 1: ¿quién es? (profesor, alumno que ya existe o alumno nuevo) */
+function identificar(nombre, grupo) {
+  var clave = claveDe(nombre, grupo), d = { nombre: nombre, grupo: grupo };
+  drawLogin('cargando', d);
+  if (!HAS_SERVER) { drawLogin(readLocal(clave) ? 'pin' : 'nuevo', d); return; }
+  api('identificar', { nombre: nombre, grupo: grupo }).then(function (r) {
+    if (!r || !r.ok) throw new Error(r && r.error);
+    if (r.profe) { drawLogin('profe', d); return; }
+    if (r.encontrado) { d.nombre = r.nombre || nombre; drawLogin('pin', d); return; }
+    drawLogin('nuevo', d);
+  }).then(null, function (e) {
+    CONEXION.ok = false; CONEXION.error = errTxt(e);
+    if (fold(nombre) === 'teacher') { d.error = '⚠️ No se puede conectar con la hoja, así que no se puede comprobar el acceso del profesor/a.<br><small>Detalle: ' + esc(CONEXION.error) + '</small>'; drawLogin('nombre', d); return; }
+    d.offline = !readLocal(clave); drawLogin(readLocal(clave) ? 'pin' : 'nuevo', d);
+  });
+}
+/* Paso 2: comprobar el PIN (o crear el perfil) y cargar el progreso */
+function entrar(nombre, grupo, pin, yaUsada) {
+  var clave = claveDe(nombre, grupo), base = { nombre: nombre, grupo: grupo };
+  function volverA(paso, error) { var d = { nombre: nombre, grupo: grupo, error: error }; drawLogin(paso, d); }
+  drawLogin('cargando', base);
+  var p;
+  if (!HAS_SERVER) p = Promise.resolve(null);
+  else if (yaUsada) p = api('cargar', { clave: clave, version: VERSION, pin: pin });
+  else p = api('cargar', { clave: clave, version: VERSION, soloComprobar: true });
+  p.then(function (r) { if (r && !r.ok) throw new Error(r.error); seguir(r, false); }, function () { seguir(null, true); })
+   .then(null, function () { seguir(null, true); });
+  function seguir(rem, sinConexion) {
+    var loc = readLocal(clave), huella = lsGet(pinKey(clave));
+    if (rem) {
+      if (!yaUsada && (rem.encontrado || loc)) return volverA('pin', 'Ese nombre ya existe en este grupo. Si es el tuyo, escribe tu PIN; si no, vuelve atrás y elige otro.');
+      if (yaUsada && !rem.encontrado && !loc) return volverA('nuevo');
+      if (yaUsada && rem.bloqueado) return volverA('bloqueado');
+      if (yaUsada && rem.encontrado && rem.pinOk === false)
+        return volverA('pin', '❌ PIN incorrecto.' + (rem.quedan ? ' Te quedan ' + rem.quedan + ' intento' + (rem.quedan === 1 ? '' : 's') + '.' : ''));
+    } else {
+      if (!yaUsada && loc) return volverA('pin', 'Ese nombre ya existe en este dispositivo. Escribe tu PIN.');
+      if (yaUsada && huella && huella !== pinHuella(clave, pin)) return volverA('pin', '❌ PIN incorrecto.');
+    }
+    if (rem && rem.encontrado && rem.nombre) nombre = rem.nombre;
+    // Se queda con el progreso más reciente de ESTA app: primero la versión más alta, después el más actualizado
+    var cand = [];
+    if (rem && rem.pinOk && rem.progreso && deEstaApp(rem.version)) { try { cand.push({ v: Number(rem.version), d: JSON.parse(rem.progreso) }); } catch (e) { } }
+    if (loc && (!huella || huella === pinHuella(clave, pin))) cand.push(loc);
+    cand.sort(function (a, b) { return (b.v - a.v) || ((b.d.updated || 0) - (a.d.updated || 0)); });
+    var theme = S.theme;
+    S = Object.assign(defState(), cand.length ? cand[0].d : {});
+    if (!S.verbs || typeof S.verbs !== 'object') S.verbs = {};
+    if (!Array.isArray(S.sims)) S.sims = [];
+    if (!cand.length) S.theme = theme;
+    var nom1 = nombre.split(' ')[0], msg = cand.length ? '¡Hola de nuevo, ' + nom1 + '! Tu progreso está recuperado 💪' : '¡Bienvenido/a, ' + nom1 + '! 🎉';
+    if (cand.length && cand[0].v < VERSION) {   // versión nueva: se conservan estrellas y puntos; los simulacros empiezan de cero
+      S.sims = []; S.desdeVersion = cand[0].v;
+      msg = '✨ ¡Hay verbos nuevos! Conservas tus estrellas de antes';
+    }
+    if (rem && rem.sinPin) msg = '🔑 Tu nuevo PIN ha quedado guardado. ' + msg;
+    if (!poolList(S.pool).length) S.pool = 'examen';
+    marcarBase();
+    USER = { nombre: nombre, grupo: grupo, clave: clave, pin: pin, alta: !(rem && rem.encontrado) };
+    lsSet(USER_KEY, JSON.stringify({ nombre: nombre, grupo: grupo }));
+    lsSet(pinKey(clave), pinHuella(clave, pin));
+    $('#login').hidden = true;
+    resetModes(); SIM = null;
+    applyTheme(); updateHeader(); showView('inicio');
+    toast(msg);
+    save(); sync();
+    if (sinConexion) { setNube('offline'); setTimeout(function () { toast('⚠️ No hay conexión con la hoja del profe. Tu progreso se guarda en este dispositivo y se enviará más tarde.'); }, 2600); }
+  }
+}
+function entrarProfe(pass) {
+  var d = { nombre: LG.nombre, grupo: LG.grupo };
+  if (!pass) { d.error = 'Escribe tu PIN especial.'; drawLogin('profe', d); return; }
+  drawLogin('cargando', d);
+  api('profe', { op: 'login', contrasena: pass }).then(function (r) {
+    if (!r || !r.ok) { d.error = r && r.error === 'bloqueado' ? '🔒 Demasiados intentos. Espera 10 minutos.' : '❌ PIN incorrecto.'; drawLogin('profe', d); return; }
+    PROFE = { token: r.token, inicial: r.inicial };
+    USER = null; var th = S.theme; S = defState(); S.theme = th;
+    $('#login').hidden = true; $('#tabProfe').hidden = false; tabRanking();
+    resetModes(); SIM = null; updateHeader(); showView('profe');
+    toast('👩‍🏫 Has entrado como profesor/a');
+  }, function () { d.error = '⚠️ No hay conexión con la hoja. Inténtalo de nuevo.'; drawLogin('profe', d); });
+}
+function cargarConfig() {
+  if (!HAS_SERVER) return Promise.resolve();
+  return api('config', {}).then(function (r) {
+    if (r && r.ok && r.config) { aplicarConfig(r.config); CONEXION.ok = true; CONEXION.error = ''; }
+    else { CONEXION.ok = false; CONEXION.error = (r && r.error) || 'respuesta vacía del servidor'; }
+  }, function (e) { CONEXION.ok = false; CONEXION.error = errTxt(e); });
+}
+function aplicarConfig(c) {
+  // En esta edición el alumnado elige siempre entre los grupos del bloque de configuración.
+  if (Array.isArray(c.grupos) && c.grupos.length) CFG.gruposServidor = c.grupos.slice();
+  CFG.ranking = c.ranking !== false;
+  tabRanking();
+}
+function tabRanking() { var t = document.querySelector('.tabs button[data-view="ranking"]'); if (t) t.hidden = !CFG.ranking && !PROFE; }
+function logout() {
+  if (PROFE) {
+    api('profe', { op: 'salir', token: PROFE.token }).then(function () { }, function () { });
+    PROFE = null; $('#tabProfe').hidden = true; tabRanking(); RK.lista = null;
+    updateHeader(); showView('inicio'); openLogin(); return;
+  }
+  sync();
+  USER = null;
+  var th = S.theme; S = defState(); S.theme = th;
+  resetModes(); SIM = null; updateHeader(); showView('inicio');
+  openLogin();
+}
+
+/* ---------- Tema claro / oscuro ---------- */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', S.theme === 'dark' ? 'dark' : 'light');
+  var b = $('#themeBtn');
+  if (b) { b.textContent = S.theme === 'dark' ? '☀️' : '🌙'; b.setAttribute('aria-label', S.theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'); }
+}
+
+/* ---------- Código de progreso (copia de seguridad) ---------- */
+var CODE_PREFIX = 'VERBOS1-';
+function makeCode() {
+  var v = [];
+  Object.keys(S.verbs).forEach(function (id) { var x = S.verbs[id]; if (x && (x.c || x.w)) v.push([id, x.m || 0, x.c || 0, x.w || 0]); });
+  var json = JSON.stringify({ p: S.points, b: S.best, mb: S.meteorBest || 0, v: v });
+  return CODE_PREFIX + btoa(unescape(encodeURIComponent(json)));
+}
+function readCode(code) {
+  var c = String(code || '').replace(/\s+/g, '');
+  var i = c.indexOf(CODE_PREFIX);
+  if (i < 0) return null;
+  try {
+    var d = JSON.parse(decodeURIComponent(escape(atob(c.slice(i + CODE_PREFIX.length)))));
+    if (!d || !Array.isArray(d.v)) return null;
+    return d;
+  } catch (e) { return null; }
+}
+function mergeCode(d) {
+  var n = 0;
+  d.v.forEach(function (r) {
+    if (!Array.isArray(r) || typeof r[0] !== 'string') return;
+    var inc = { m: Math.max(0, Math.min(6, +r[1] || 0)), c: Math.max(0, +r[2] || 0), w: Math.max(0, +r[3] || 0) };
+    var cur = S.verbs[r[0]];
+    if (!cur || (inc.c + inc.w) > (cur.c + cur.w)) { S.verbs[r[0]] = inc; n++; }
+  });
+  S.points = Math.max(S.points, +d.p || 0);
+  S.best = Math.max(S.best, +d.b || 0);
+  S.meteorBest = Math.max(S.meteorBest || 0, +d.mb || 0);
+  save(); updateHeader(); resetModes();
+  return n;
+}
+function copyText(txt, ok) {
+  function fallback() {
+    var ta = $('#codeOut'); if (ta) { ta.focus(); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { toast('Selecciona el código y cópialo a mano 👆'); } }
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback);
+    else fallback();
+  } catch (e) { fallback(); }
+}
+function vs(id) { if (!S.verbs[id]) S.verbs[id] = { m: 0, c: 0, w: 0 }; return S.verbs[id]; }
+function mOf(v) { var s = S.verbs[v.id]; return s ? (s.m || 0) : 0; }
+function stars(v) { return Math.floor(Math.min(6, mOf(v)) / 2); }
+function starsHTML(v) { var n = stars(v); return '<span class="st" title="' + n + ' de 3 estrellas" aria-label="' + n + ' de 3 estrellas">' + '★'.repeat(n) + '<span class="off">' + '★'.repeat(3 - n) + '</span></span>'; }
+function dominio(list) {
+  if (!list.length) return 0;
+  var s = 0; list.forEach(function (v) { s += Math.min(6, mOf(v)); });
+  return Math.round(100 * s / (6 * list.length));
+}
+function record(v, ok, o) {
+  o = o || {};
+  var s = vs(v.id);
+  if (ok) {
+    s.c++; s.m = Math.min(6, (s.m || 0) + 1);
+    if (!o.silent) {
+      S.streak++; if (S.streak > S.best) S.best = S.streak;
+      var pts = 10 + Math.min(S.streak - 1, 10) * 2;
+      S.points += pts; floatPts('+' + pts);
+      if (S.streak % 5 === 0) toast('🔥 ¡Racha de ' + S.streak + ' aciertos seguidos!');
+    }
+  } else {
+    s.w++; s.m = Math.max(0, (s.m || 0) - (o.soft ? 1 : 2));
+    if (!o.silent) S.streak = 0;
+  }
+  save(); updateHeader();
+}
+function dificiles() {
+  return ALL.filter(function (v) { var s = S.verbs[v.id]; return s && s.w > 0 && s.m < 6; })
+    .sort(function (a, b) {
+      var sa = S.verbs[a.id], sb = S.verbs[b.id];
+      return ((sb.w - sb.c * 0.3) - (sa.w - sa.c * 0.3)) || (sa.m - sb.m);
+    }).slice(0, 12);
+}
+
+/* ---------- Selección de verbos para practicar ---------- */
+var POOLS = [
+  { id: 'nuevos', icon: '🆕', label: 'Solo los nuevos' },
+  { id: 'antiguos', icon: '📚', label: 'Solo los antiguos' },
+  { id: 'examen', icon: '🎯', label: 'Todo lo que entra en el examen' },
+  { id: 'todos', icon: '🌍', label: 'Todos los verbos' },
+  { id: 'dificiles', icon: '💪', label: 'Mis verbos difíciles' }
+];
+function poolList(id) {
+  switch (id) {
+    case 'nuevos': return NUEVOS;
+    case 'antiguos': return ANTIGUOS;
+    case 'todos': return ALL;
+    case 'dificiles': return dificiles();
+    default: return EXAMEN;
+  }
+}
+function getPool() { return poolList(S.pool); }
+function poolInfo(id) { for (var i = 0; i < POOLS.length; i++) if (POOLS[i].id === id) return POOLS[i]; return POOLS[2]; }
+function resetModes() { FC = null; WR = null; TS = null; stopTimers(); PJ = null; mtStop(); MT = null; }
+function setPool(id) {
+  if (!poolList(id).length) return;
+  S.pool = id; save(); resetModes();
+  if (current === 'inicio') renderInicio(); else showView(current);
+  toast(poolInfo(id).icon + ' Practicas: ' + poolInfo(id).label + ' (' + poolList(id).length + ' verbos)');
+}
+
+/* ---------- Voz ---------- */
+var canSpeak = ('speechSynthesis' in window) && typeof window.SpeechSynthesisUtterance !== 'undefined';
+function voz() {
+  try {
+    var all = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < all.length; i++) if (/en[-_]GB/i.test(all[i].lang)) return all[i];
+    for (i = 0; i < all.length; i++) if (/^en/i.test(all[i].lang)) return all[i];
+  } catch (e) { }
+  return null;
+}
+function speak(v) {
+  if (!v) return;
+  if (!canSpeak) { toast('😕 Este navegador no puede leer en voz alta'); return; }
+  try {
+    window.speechSynthesis.cancel();
+    var txt = [v.inf, v.past, v.pp].map(function (f) { return f.split('/').map(function (s) { return s.trim(); }).join(' or '); }).join('. ');
+    var u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'en-GB'; u.rate = 0.85;
+    var vo = voz(); if (vo) u.voice = vo;
+    window.speechSynthesis.speak(u);
+  } catch (e) { }
+}
+if (canSpeak) { try { window.speechSynthesis.getVoices(); } catch (e) { } }
+
+/* ---------- Mensajes, puntos, animaciones, confeti ---------- */
+var toastT = null;
+function toast(msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2400);
+}
+function floatPts(txt) {
+  var ref = $('#hPoints').getBoundingClientRect();
+  var e = document.createElement('span');
+  e.className = 'floatpts'; e.textContent = txt; e.setAttribute('aria-hidden', 'true');
+  e.style.left = Math.max(8, ref.left) + 'px'; e.style.top = (ref.bottom + 6) + 'px';
+  document.body.appendChild(e);
+  setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 1100);
+}
+function anim(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function updateHeader() {
+  $('#hPoints').textContent = '⭐ ' + fmt(S.points);
+  $('#hStreak').textContent = '🔥 ' + S.streak;
+  var u = $('#hUser');
+  u.hidden = !USER && !PROFE;
+  if (USER) { u.textContent = '👤 ' + USER.nombre.split(' ')[0]; u.title = USER.nombre + ' · ' + USER.grupo + ' — ver mi progreso'; u.setAttribute('data-go', 'progreso'); }
+  else if (PROFE) { u.textContent = '👩‍🏫 Profe'; u.title = 'Panel del profesor/a'; u.setAttribute('data-go', 'profe'); }
+  $('#hNube').hidden = !USER;
+}
+function confetti() {
+  try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { }
+  var c = $('#confetti'); if (!c.getContext) return;
+  var ctx = c.getContext('2d'), W = c.width = window.innerWidth, H = c.height = window.innerHeight;
+  c.style.display = 'block';
+  var colors = ['#5b2ee0', '#d42a66', '#f2a100', '#08804f', '#2fc28b', '#2563c9', '#ffd23f'];
+  var ps = [];
+  for (var i = 0; i < 200; i++) ps.push({ x: Math.random() * W, y: -20 - Math.random() * H * 0.6, w: 6 + Math.random() * 8, h: 8 + Math.random() * 10, vy: 2 + Math.random() * 4, vx: -2 + Math.random() * 4, r: Math.random() * 6.28, vr: -0.2 + Math.random() * 0.4, c: pick(colors) });
+  var t0 = null;
+  function f(t) {
+    if (t0 === null) t0 = t;
+    ctx.clearRect(0, 0, W, H);
+    ps.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    if (t - t0 < 4500) requestAnimationFrame(f); else { ctx.clearRect(0, 0, W, H); c.style.display = 'none'; }
+  }
+  requestAnimationFrame(f);
+}
+
+/* ---------- Navegación ---------- */
+var current = 'inicio';
+var RENDER = {};
+function showView(name) {
+  stopTimers();
+  if (current === 'parejas' && name !== 'parejas') PJ = null;
+  if (current === 'meteor' && name !== 'meteor') { if (MT && MT.running) { mtStop(); MT = null; } }
+  current = name;
+  $$('.view').forEach(function (s) { s.hidden = (s.id !== 'view-' + name); });
+  $$('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-view') === name ? 'true' : 'false'); });
+  renderPoolbar(name);
+  RENDER[name]();
+  var tab = document.querySelector('.tabs button[data-view="' + name + '"]');
+  if (tab && tab.scrollIntoView) { try { tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } }
+}
+function renderPoolbar(view) {
+  var pb = $('#poolbar');
+  if (['inicio', 'sim', 'progreso', 'ranking', 'profe'].indexOf(view) >= 0) { pb.hidden = true; return; }
+  pb.hidden = false;
+  var o = POOLS.map(function (p) {
+    var n = poolList(p.id).length;
+    if (p.id === 'dificiles' && !n && S.pool !== 'dificiles') return '';
+    return '<option value="' + p.id + '"' + (S.pool === p.id ? ' selected' : '') + (n ? '' : ' disabled') + '>' + p.icon + ' ' + esc(p.label) + ' (' + n + ')</option>';
+  }).join('');
+  pb.innerHTML = '<label for="poolSel">🎯 Practicando:</label><select id="poolSel">' + o + '</select>';
+  $('#poolSel').addEventListener('change', function (e) { setPool(e.target.value); });
+}
+function emptyView(view, msg) {
+  var m = msg || (S.pool === 'dificiles' ? '¡Ya no tienes verbos difíciles! 🎉 Elige otra selección.' : 'No hay verbos en esta selección.');
+  $('#view-' + view).innerHTML = '<div class="card center"><p class="big-emoji">🤷</p><p>' + m + '</p><button class="btn pri" data-go="inicio">Elegir otros verbos</button></div>';
+}
+
+/* ========== INICIO ========== */
+function chip(v) { return '<span class="chip" title="' + esc(v.es) + '"><b>' + esc(v.inf) + '</b><span>' + esc(pretty(v.past)) + ' · ' + esc(pretty(v.pp)) + '</span></span>'; }
+function renderInicio() {
+  var h = '';
+  if (problemas.length) h += '<div class="cfg-error" role="alert"><b>⚠️ Aviso para el profesor/a — revisa el bloque de configuración:</b><ul>' + problemas.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
+  if (!storageOK && !HAS_SERVER) h += '<div class="note">⚠️ Este navegador no guarda tu progreso. Antes de salir, ve a <b>📈 Mi progreso</b> y copia tu código.</div>';
+  if (!ALL.length) { $('#view-inicio').innerHTML = h + '<div class="card center"><p class="big-emoji">📭</p><p>Todavía no hay verbos configurados.</p></div>'; return; }
+
+  var M = [
+    ['meteor', '☄️', 'Meteoritos', 'c-meteor'], ['flash', '🃏', 'Flashcards', 'c-flash'], ['escribe', '✍️', 'Escribe', 'c-escribe'],
+    ['test', '✅', 'Test', 'c-test'], ['parejas', '🧩', 'Parejas', 'c-parejas'], ['sim', '📝', 'Simulacro', 'c-sim'],
+    CFG.ranking ? ['ranking', '🏆', 'Ranking', 'c-ranking'] : null, ['tabla', '📋', 'Tabla', 'c-tabla'], ['progreso', '📈', 'Mi progreso', 'c-progreso']
+  ].filter(Boolean);
+  h += '<section class="hero" aria-label="Modos de práctica"><p class="hero-tit">' + (USER ? '¡Hola, ' + esc(USER.nombre.split(' ')[0]) + '! ' : '') + '¿Cómo quieres practicar hoy?</p>' +
+    '<div class="circ-wrap"><button class="circ-arrow" data-act="circIzq" aria-label="Anteriores">‹</button><div class="circ-row" id="circRow">' +
+    M.map(function (m) { return '<button class="circ" data-go="' + m[0] + '"><span class="circ-img ' + m[3] + '" aria-hidden="true">' + m[1] + '</span><span class="circ-lbl">' + m[2] + '</span></button>'; }).join('') +
+    '</div><button class="circ-arrow" data-act="circDer" aria-label="Siguientes">›</button></div></section>';
+
+  if (PROX) {
+    var cls = '', txt;
+    if (diasHasta === 0) { cls = 'danger'; txt = '<span class="b-big">¡El examen es HOY! 💥</span>'; }
+    else if (diasHasta === 1) { cls = 'danger'; txt = '<span class="b-big">¡El examen es MAÑANA!</span>'; }
+    else { txt = '<small>Faltan</small><span class="b-num">' + diasHasta + '</span><small>días</small>'; if (diasHasta <= 3) cls = 'warn'; }
+    h += '<section class="banner ' + cls + '" aria-label="Próximo examen"><div><div class="b-label">📅 Próximo examen</div><h2>' + esc(PROX.nombre) + '</h2><div class="b-date">' + esc(cap(fechaES(PROX.fecha))) + '</div></div><div class="b-count">' + txt + '</div></section>';
+    if (PROX.cursoPasado) {
+      h += '<section class="alerta" aria-label="Verbos que entran"><h3>⚠️ ¡Atención! Entran los verbos del curso pasado (' + PROX.nuevos.length + ')</h3>' +
+        '<p style="margin:.2rem 0">Ya los visteis el año pasado, pero <b>este examen cuenta para nota</b>: ¡repásalos bien!</p>' +
+        '<div class="chips">' + PROX.vistos.concat(PROX.nuevos).map(chip).join('') + '</div></section>';
+      var prevRep = ANTIGUOS.filter(function (v) { return v.ex < proxIdx; });
+      if (prevRep.length) h += '<details class="antiguos"><summary>📚 Verbos de exámenes anteriores (también entran) · ' + prevRep.length + '</summary><div class="chips small">' + prevRep.map(chip).join('') + '</div></details>';
+      h += '<p class="total">En este examen entran <b>' + EXAMEN.length + ' verbos</b>, todos del curso pasado.</p>';
+    } else {
+      h += '<section class="alerta" aria-label="Verbos nuevos"><h3>⚠️ ¡Atención! Verbos NUEVOS de este examen (' + NUEVOS.length + ')</h3>' +
+        (proxIdx === 0 && !ANTIGUOS.length ? '<p style="margin:.2rem 0">Es el primer examen: <b>todos los verbos son nuevos</b>.</p>' : '<p style="margin:.2rem 0">¡Estos son los que todavía no habéis estudiado antes!</p>') +
+        '<div class="chips">' + NUEVOS.map(chip).join('') + '</div></section>';
+      if (ANTIGUOS.length) h += '<details class="antiguos"><summary>📚 Verbos ya vistos (también entran) · ' + ANTIGUOS.length + '</summary><div class="chips small">' + ANTIGUOS.map(chip).join('') + '</div></details>';
+      h += '<p class="total">En este examen entran <b>' + EXAMEN.length + ' verbos</b>' + (ANTIGUOS.length ? ' (' + NUEVOS.length + ' nuevos + ' + ANTIGUOS.length + ' de antes)' : '') + '.</p>';
+    }
+  } else {
+    h += '<section class="banner passed"><div><div class="b-label">🎉 Fin de los exámenes</div><h2>Ya han pasado todos los exámenes</h2><div class="b-date">Puedes seguir practicando con todos los verbos (' + ALL.length + ').</div></div></section>';
+  }
+
+  var dom = dominio(EXAMEN);
+  h += '<div class="card"><div class="bar-label"><span>🏅 Tu dominio de ' + (PROX ? 'lo que entra en el examen' : 'todos los verbos') + '</span><span>' + dom + '%</span></div>' +
+    '<div class="bar" role="progressbar" aria-label="Dominio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + dom + '"><span style="width:' + dom + '%"></span></div>' +
+    '<p class="hint">Cada verbo puede tener hasta 3 estrellas ★★★. ¡Acierta varias veces seguidas para conseguirlas!</p></div>';
+
+  var TPL = { nuevos: ['t-nuevos', 'NEW VERBS'], antiguos: ['t-antiguos', 'REVIEW'], examen: ['t-examen', 'EXAM READY'], todos: ['t-todos', 'ALL VERBS'], dificiles: ['t-dificiles', 'TRAINING'] };
+  h += '<div class="sec-tit"><h3>🎯 ¿Qué verbos quieres practicar?</h3></div><div class="tplgrid" role="group" aria-label="Verbos para practicar">';
+  POOLS.forEach(function (p) {
+    var n = poolList(p.id).length;
+    if (p.id === 'dificiles' && !n) return;
+    var extra = '';
+    if (p.id === 'nuevos' && !PROX) extra = 'No hay examen próximo';
+    else if (p.id === 'nuevos' && PROX.cursoPasado) extra = 'Este examen no tiene verbos nuevos';
+    else if (p.id === 'antiguos' && PROX && !n) extra = 'En este examen no hay antiguos';
+    else extra = n + ' verbos';
+    var t = TPL[p.id];
+    h += '<button class="tpl" data-pool="' + p.id + '" aria-pressed="' + (S.pool === p.id) + '"' + (n ? '' : ' disabled') + '>' +
+      (p.id === 'nuevos' && n ? '<span class="ribbon">Nuevo</span>' : '') +
+      '<span class="tpl-thumb ' + t[0] + '"><span class="tpl-num">' + n + '</span><span class="tpl-word">' + t[1] + '</span></span>' +
+      '<span class="tpl-foot"><b>' + p.icon + ' ' + esc(p.label) + '</b><small>' + extra + '</small></span></button>';
+  });
+  h += '</div>';
+
+  if (EXS.length) {
+    h += '<p class="hint center">🗓️ Exámenes: ' + EXS.map(function (e, i) {
+      var d = e.fecha; return esc(e.nombre) + ' (' + d.getDate() + '/' + (d.getMonth() + 1) + ')' + (i === proxIdx ? ' ← próximo' : '');
+    }).join(' · ') + ' · ' + esc(verTxt()) + '</p>';
+  }
+  $('#view-inicio').innerHTML = h;
+}
+
+/* ========== TABLA ========== */
+var tablaQ = '';
+function renderTabla() {
+  var pool = getPool();
+  if (!pool.length) { emptyView('tabla'); return; }
+  $('#view-tabla').innerHTML = '<div class="card"><h2>📋 Tabla de verbos</h2>' +
+    '<div class="searchrow"><input id="buscar" type="search" placeholder="🔍 Busca un verbo (en inglés o en español)" aria-label="Buscar verbo" autocomplete="off" value="' + esc(tablaQ) + '"></div>' +
+    '<div class="tablewrap"><table class="vt"><thead><tr><th>Infinitive</th><th>Past Simple</th><th>Past Participle</th><th>Español</th><th><span class="sr">Dominio</span>⭐</th><th><span class="sr">Escuchar</span>🔊</th></tr></thead><tbody id="tbody"></tbody></table></div>' +
+    '<p id="tcount" class="hint"></p></div>';
+  $('#buscar').addEventListener('input', function (e) { tablaQ = e.target.value; fillTabla(); });
+  fillTabla();
+}
+function fillTabla() {
+  var q = fold(tablaQ);
+  var pool = getPool().slice().sort(function (a, b) { return a.inf.localeCompare(b.inf); });
+  var rows = pool.filter(function (v) { return !q || [v.inf, v.past, v.pp, v.es].some(function (f) { return fold(f).indexOf(q) >= 0; }); });
+  $('#tbody').innerHTML = rows.map(function (v) {
+    return '<tr><td><b>' + esc(v.inf) + '</b>' + (isNew(v) ? ' <span class="tag-new">NUEVO</span>' : '') + '</td><td>' + esc(pretty(v.past)) + '</td><td>' + esc(pretty(v.pp)) + '</td><td class="es">' + esc(v.es) + '</td><td>' + starsHTML(v) + '</td><td><button class="icon-btn" data-speak="' + esc(v.id) + '" aria-label="Escuchar ' + esc(v.inf) + '">🔊</button></td></tr>';
+  }).join('') || '<tr><td colspan="6" class="muted">No hay resultados para «' + esc(tablaQ) + '»</td></tr>';
+  $('#tcount').textContent = rows.length + ' de ' + pool.length + ' verbos' + (canSpeak ? ' · Pulsa 🔊 para escuchar las tres formas' : '');
+}
+
+/* ========== FLASHCARDS ========== */
+var FC = null, fcFront = 'mix';
+function renderFlash() {
+  var pool = getPool();
+  if (!pool.length) { emptyView('flash'); return; }
+  if (!FC || FC.poolKey !== S.pool) initFlash(); else drawFlash();
+}
+function initFlash() {
+  var pool = getPool();
+  FC = { poolKey: S.pool, deck: shuffle(pool), cur: null, side: 'inf', known: 0, total: pool.length };
+  nextFlash();
+}
+function nextFlash() {
+  FC.cur = FC.deck.shift() || null;
+  if (FC.cur) FC.side = fcFront === 'mix' ? (Math.random() < 0.5 ? 'inf' : 'es') : fcFront;
+  drawFlash();
+}
+function drawFlash() {
+  var box = $('#view-flash');
+  var seg = '<div class="seg" role="group" aria-label="Qué sale por delante">' + [['mix', '🔀 Mezcla'], ['inf', '🇬🇧 Infinitivo'], ['es', '🇪🇸 Español']].map(function (x) {
+    return '<button data-fcfront="' + x[0] + '" aria-pressed="' + (fcFront === x[0]) + '">' + x[1] + '</button>';
+  }).join('') + '</div>';
+  if (!FC.cur) {
+    box.innerHTML = '<div class="card center"><h2>🃏 Flashcards</h2><p class="big-emoji">🎉</p><p><b>¡Ronda completada!</b> Has repasado los ' + FC.total + ' verbos.</p><div class="row"><button class="btn pri big" data-act="fcRestart">Otra ronda 🔁</button></div></div>';
+    return;
+  }
+  var v = FC.cur;
+  var front = FC.side === 'es'
+    ? '<span class="lbl">¿Cómo se dice en inglés?</span><span class="word es">' + esc(v.es) + '</span>'
+    : '<span class="lbl">Infinitive</span><span class="word">' + esc(v.inf) + '</span>';
+  box.innerHTML = '<div class="card center"><h2>🃏 Flashcards</h2>' + seg +
+    '<p class="muted" style="margin:.6rem 0 0">Quedan <b>' + (FC.deck.length + 1) + '</b> · Ya sabes <b>' + FC.known + '</b> de ' + FC.total + '</p>' +
+    '<button class="flip" id="flipcard" aria-label="Tarjeta: ' + esc(FC.side === 'es' ? v.es : v.inf) + '. Pulsa para girarla.">' +
+    '<span class="flip-inner"><span class="face front">' + front + '<small>Pulsa para girar ↻</small></span>' +
+    '<span class="face back"><span class="forms3"><div><em>Infinitive</em><b>' + esc(v.inf) + '</b></div><div><em>Past simple</em><b>' + esc(pretty(v.past)) + '</b></div><div><em>Past participle</em><b>' + esc(pretty(v.pp)) + '</b></div></span><span class="es-line">🇪🇸 ' + esc(v.es) + '</span></span>' +
+    '</span></button>' +
+    '<div id="fcLive" class="sr" aria-live="polite"></div>' +
+    '<div class="row"><button class="btn green big" data-fc="know">Lo sé ✅</button><button class="btn orange big" data-fc="again">Repasar 🔁</button><button class="icon-btn" data-speak="' + esc(v.id) + '" aria-label="Escuchar">🔊</button></div>' +
+    '<p class="hint">⌨️ Espacio: girar · 1: Lo sé · 2: Repasar · Las flashcards son para repasar: no dan puntos ni estrellas.</p></div>';
+}
+function flip() {
+  var c = $('#flipcard'); if (!c || !FC || !FC.cur) return;
+  c.classList.toggle('is-flipped');
+  if (c.classList.contains('is-flipped')) $('#fcLive').textContent = FC.cur.inf + ', ' + pretty(FC.cur.past) + ', ' + pretty(FC.cur.pp) + '. ' + FC.cur.es;
+}
+function fcAnswer(know) {
+  // Las flashcards son de autoevaluación: NO suman puntos, ni racha, ni estrellas.
+  if (!FC || !FC.cur) return;
+  var v = FC.cur;
+  if (know) FC.known++;
+  else FC.deck.splice(Math.min(2, FC.deck.length), 0, v);
+  nextFlash();
+}
+
+/* ========== ESCRIBE ========== */
+var WR = null;
+function pickVerb(pool, avoid) {
+  var c = pool.length > 1 ? pool.filter(function (v) { return v !== avoid; }) : pool;
+  var w = c.map(function (v) { var s = S.verbs[v.id]; return 1 + (6 - Math.min(6, s ? s.m : 0)) * 1.5 + (s ? Math.min(s.w, 5) * 0.5 : 0); });
+  var tot = w.reduce(function (a, b) { return a + b; }, 0), r = Math.random() * tot;
+  for (var i = 0; i < c.length; i++) { r -= w[i]; if (r <= 0) return c[i]; }
+  return c[c.length - 1];
+}
+function renderEscribe() {
+  if (!getPool().length) { emptyView('escribe'); return; }
+  if (!WR || WR.poolKey !== S.pool) { WR = { poolKey: S.pool, n: 0, ok: 0 }; newWrite(); } else drawWrite();
+}
+function newWrite() {
+  var pool = getPool();
+  if (!pool.length) { emptyView('escribe'); return; }
+  WR.v = pickVerb(pool, WR.v); WR.mode = Math.random() < 0.5 ? 'inf' : 'es'; WR.checked = false;
+  drawWrite();
+}
+function wKeys() { return WR.mode === 'es' ? ['inf', 'past', 'pp'] : ['past', 'pp']; }
+function drawWrite() {
+  var v = WR.v, keys = wKeys();
+  var prompt = WR.mode === 'inf'
+    ? '<div class="q-label">Escribe el <b>past simple</b> y el <b>past participle</b> de:</div><div class="q-word">' + esc(v.inf) + '</div>'
+    : '<div class="q-label">¿Cómo se dice en inglés? Escribe las <b>tres formas</b>:</div><div class="q-word es">' + esc(v.es) + '</div>';
+  var fields = keys.map(function (k) {
+    return '<div class="field"><label for="f-' + k + '">' + LABEL[k] + '</label><input id="f-' + k + '" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></div>';
+  }).join('');
+  $('#view-escribe').innerHTML = '<div class="card" id="wrCard"><div class="scoreline"><span>✍️ Escribe</span><span>Aciertos: ' + WR.ok + ' / ' + WR.n + '</span></div>' +
+    prompt + '<div class="fields">' + fields + '</div>' +
+    '<div class="row"><button class="btn pri big" id="wrBtn" data-act="wrCheck">Comprobar ✔</button></div>' +
+    '<div id="wrFb" class="feedback" aria-live="polite"></div>' +
+    '<p class="hint">⌨️ Enter: pasar a la siguiente casilla y comprobar · No importan las mayúsculas</p></div>';
+  keys.forEach(function (k, i) {
+    $('#f-' + k).addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (WR.checked) { newWrite(); return; }
+      if (i < keys.length - 1) $('#f-' + keys[i + 1]).focus(); else checkWrite();
+    });
+  });
+  setTimeout(function () { var f = $('#f-' + keys[0]); if (f) f.focus(); }, 30);
+}
+function diffHTML(input, form) {
+  var a = norm(input);
+  if (!a) return '<i>(en blanco)</i>';
+  var best = 0;
+  opts(form).forEach(function (x) { var i = 0; while (i < a.length && i < x.length && a[i] === x[i]) i++; if (i > best) best = i; });
+  return '<span class="ans">' + esc(a.slice(0, best)) + '<mark class="err">' + (esc(a.slice(best)) || '…') + '</mark></span>';
+}
+function checkWrite() {
+  if (!WR || WR.checked) return;
+  var v = WR.v, keys = wKeys(), vals = {};
+  keys.forEach(function (k) { vals[k] = $('#f-' + k).value; });
+  var ok = keys.every(function (k) { return accepts(vals[k], v[k]); });
+  var alt = null;
+  if (!ok && WR.mode === 'es') {
+    var mine = v.es.split('/').map(fold).filter(Boolean);
+    for (var i = 0; i < ALL.length && !alt; i++) {
+      var o = ALL[i];
+      if (o === v) continue;
+      var share = o.es.split('/').map(fold).some(function (x) { return mine.indexOf(x) >= 0; });
+      if (share && keys.every(function (k) { return accepts(vals[k], o[k]); })) alt = o;
+    }
+    if (alt) ok = true;
+  }
+  var target = alt || v;
+  WR.checked = true; WR.n++; if (ok) WR.ok++;
+  keys.forEach(function (k) { var inp = $('#f-' + k); inp.classList.add(accepts(vals[k], target[k]) ? 'good' : 'bad'); inp.readOnly = true; });
+  record(v, ok);
+  var fb = $('#wrFb'), sol = '<b>' + esc(target.inf) + ' – ' + esc(pretty(target.past)) + ' – ' + esc(pretty(target.pp)) + '</b>';
+  if (ok) {
+    fb.className = 'feedback ok';
+    fb.innerHTML = '🎉 <b>¡Correcto!</b> ' + sol + (alt ? '<br>👍 Es «' + esc(alt.inf) + '», que también significa eso. ¡Vale!' : '');
+    anim($('#wrCard'), 'pop');
+  } else {
+    fb.className = 'feedback ko';
+    var fails = keys.filter(function (k) { return !accepts(vals[k], v[k]); }).map(function (k) {
+      return '<li><b>' + LABEL[k] + ':</b> has escrito ' + diffHTML(vals[k], v[k]) + ' → correcto: <b class="okc">' + esc(pretty(v[k])) + '</b></li>';
+    }).join('');
+    fb.innerHTML = '❌ <b>¡Casi!</b> La respuesta correcta es: ' + sol + '<ul>' + fails + '</ul>';
+    anim($('#wrCard'), 'shake');
+  }
+  var btn = $('#wrBtn');
+  btn.textContent = 'Siguiente ➜'; btn.setAttribute('data-act', 'wrNext');
+  var sp = document.createElement('button'); sp.className = 'icon-btn'; sp.setAttribute('data-speak', v.id); sp.setAttribute('aria-label', 'Escuchar'); sp.textContent = '🔊';
+  btn.parentNode.appendChild(sp);
+  btn.focus();
+}
+
+/* ========== TEST (y preguntas de opción múltiple) ========== */
+function regular(inf) {
+  var b = opts(inf)[0];
+  if (/e$/.test(b) && b.length > 2) return b + 'd';
+  if (/[^aeiou]y$/.test(b)) return b.slice(0, -1) + 'ied';
+  if (/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(b)) return b + b.slice(-1) + 'ed';
+  return b + 'ed';
+}
+function makeQuestion(v, type) {
+  var options, correct, prompt, word;
+  if (type === 'inf') {
+    var shown = pick(opts(v[Math.random() < 0.5 ? 'past' : 'pp']));
+    correct = v.inf;
+    var others = shuffle(ALL.filter(function (o) { return o !== v && !accepts(shown, o.past) && !accepts(shown, o.pp); })).slice(0, 3).map(function (o) { return o.inf; });
+    options = shuffle([correct].concat(others));
+    prompt = '¿De qué verbo es esta forma?'; word = shown;
+  } else {
+    correct = v[type];
+    var specials = [];
+    if (type === 'pp') {
+      specials.push(pick(opts(v.past)));
+      specials.push(opts(v.past)[0] + 'en');
+      specials.push(opts(v.inf)[0] + (/e$/.test(v.inf) ? 'n' : 'en'));
+    } else {
+      specials.push(pick(opts(v.pp)));
+      specials.push(opts(v.inf)[0]);
+    }
+    var cands = [regular(v.inf)].concat(shuffle(specials)).concat(shuffle(ALL.filter(function (o) { return o !== v; })).map(function (o) { return o[type]; }));
+    var corr = opts(correct), seen = {}, list = [];
+    for (var i = 0; i < cands.length && list.length < 3; i++) {
+      var c = cands[i], n = norm(c);
+      if (!n || seen[n]) continue;
+      if (opts(c).some(function (p) { return corr.indexOf(p) >= 0; })) continue;
+      seen[n] = true; list.push(c);
+    }
+    options = shuffle([correct].concat(list));
+    prompt = 'Elige el <b>' + LABEL[type].toUpperCase() + '</b> de:'; word = v.inf;
+  }
+  return { v: v, type: type, prompt: prompt, word: word, options: options, ci: options.indexOf(correct), correct: correct };
+}
+var TS = null;
+function renderTest() {
+  if (!getPool().length) { emptyView('test'); return; }
+  if (!TS || TS.poolKey !== S.pool) { TS = { poolKey: S.pool, n: 0, ok: 0 }; newTest(); } else drawTest();
+}
+function newTest() {
+  var pool = getPool();
+  if (!pool.length) { emptyView('test'); return; }
+  var v = pickVerb(pool, TS.q ? TS.q.v : null), r = Math.random();
+  TS.q = makeQuestion(v, r < 0.4 ? 'past' : (r < 0.8 ? 'pp' : 'inf'));
+  TS.answered = false; TS.chosen = -1;
+  drawTest();
+}
+function optsHTML(q, attr, state) {
+  return '<div class="opts">' + q.options.map(function (o, i) {
+    var cls = 'opt';
+    if (state && state.answered) { if (i === q.ci) cls += ' good'; else if (i === state.chosen) cls += ' bad'; }
+    return '<button class="' + cls + '" ' + attr + '="' + i + '"' + (state && state.answered ? ' disabled' : '') + '><span class="num">' + (i + 1) + '</span>' + esc(pretty(o)) + '</button>';
+  }).join('') + '</div>';
+}
+function drawTest() {
+  var q = TS.q;
+  $('#view-test').innerHTML = '<div class="card" id="tsCard"><div class="scoreline"><span>✅ Test</span><span>Aciertos: ' + TS.ok + ' / ' + TS.n + '</span></div>' +
+    '<div class="q-label">' + q.prompt + '</div><div class="q-word">' + esc(q.word) + '</div>' +
+    optsHTML(q, 'data-opt', TS) +
+    '<div id="tsFb" class="feedback" aria-live="polite"></div><div class="row" id="tsNext"></div>' +
+    '<p class="hint">⌨️ Pulsa 1, 2, 3 o 4 para responder · Enter: siguiente</p></div>';
+}
+function answerTest(i) {
+  if (!TS || TS.answered || !TS.q || i < 0 || i >= TS.q.options.length) return;
+  var q = TS.q, ok = i === q.ci;
+  TS.answered = true; TS.chosen = i; TS.n++; if (ok) TS.ok++;
+  record(q.v, ok);
+  drawTest();
+  var fb = $('#tsFb'), v = q.v;
+  fb.className = 'feedback ' + (ok ? 'ok' : 'ko');
+  fb.innerHTML = (ok ? '🎉 <b>¡Correcto!</b> ' : '❌ <b>¡Ups!</b> Era <b>' + esc(pretty(q.correct)) + '</b>. ') + esc(v.inf) + ' – ' + esc(pretty(v.past)) + ' – ' + esc(pretty(v.pp)) + ' <span class="muted">(' + esc(v.es) + ')</span>';
+  anim($('#tsCard'), ok ? 'pop' : 'shake');
+  $('#tsNext').innerHTML = '<button class="btn pri big" data-act="tsNext">Siguiente ➜</button><button class="icon-btn" data-speak="' + esc(v.id) + '" aria-label="Escuchar">🔊</button>';
+  $('#tsNext button').focus();
+}
+
+/* ========== UNE LAS PAREJAS ========== */
+var PJ = null, pjTimer = null, PJ_TIME = 45;
+function stopTimers() { if (pjTimer) { clearInterval(pjTimer); pjTimer = null; } }
+function renderParejas() {
+  if (getPool().length < 2) { emptyView('parejas', getPool().length ? 'Necesitas al menos 2 verbos para jugar a las parejas. Elige otra selección.' : null); return; }
+  if (PJ && PJ.over) { drawParejas(); return; }
+  PJ = null;
+  $('#view-parejas').innerHTML = '<div class="card center"><h2>🧩 Une las parejas</h2><p class="big-emoji">⏱️</p>' +
+    '<p>Une cada <b>infinitivo</b> con su <b>past simple</b> o su <b>past participle</b>.<br>Tienes <b>' + PJ_TIME + ' segundos</b> para ' + Math.min(6, getPool().length) + ' parejas. ¡Cada fallo te quita 2 segundos!</p>' +
+    '<div class="row"><button class="btn pri big" data-act="pjStart">¡Empezar! ▶</button></div></div>';
+}
+function initParejas() {
+  stopTimers();
+  var pool = getPool(), type = Math.random() < 0.5 ? 'past' : 'pp', chosen = [], used = {};
+  shuffle(pool).forEach(function (v) {
+    if (chosen.length >= 6) return;
+    var f = norm(v[type]); if (used[f]) return;
+    used[f] = true; chosen.push(v);
+  });
+  PJ = { type: type, verbs: chosen, left: shuffle(chosen), right: shuffle(chosen), sel: null, matched: {}, nMatched: 0, end: Date.now() + PJ_TIME * 1000, over: false, errors: 0, result: '' };
+  drawParejas();
+  pjTimer = setInterval(pjTick, 200);
+}
+function drawParejas() {
+  var L = PJ.left.map(function (x, i) { var m = PJ.matched[x.id]; return '<button class="pj-btn' + (m ? ' matched' : '') + '" data-pl="' + i + '"' + (m || PJ.over ? ' disabled' : '') + '>' + esc(x.inf) + '</button>'; }).join('');
+  var R = PJ.right.map(function (x, i) { var m = PJ.matched[x.id]; return '<button class="pj-btn alt' + (m ? ' matched' : '') + '" data-pr="' + i + '"' + (m || PJ.over ? ' disabled' : '') + '>' + esc(pretty(x[PJ.type])) + '</button>'; }).join('');
+  $('#view-parejas').innerHTML = '<div class="card"><div class="pj-head"><h2>🧩 Une cada infinitivo con su <span class="hl">' + LABEL[PJ.type].toUpperCase() + '</span></h2><div class="timer" aria-label="Segundos restantes"><span id="pjTime">' + Math.max(0, Math.ceil((PJ.end - Date.now()) / 1000)) + '</span> s</div></div>' +
+    '<div class="bar timebar"><span id="pjBar" style="width:' + Math.max(0, (PJ.end - Date.now()) / (PJ_TIME * 10)) + '%"></span></div>' +
+    '<div class="pj-grid"><div class="pj-col"><div class="pj-colh">Infinitive</div>' + L + '</div><div class="pj-col"><div class="pj-colh">' + LABEL[PJ.type] + '</div>' + R + '</div></div>' +
+    '<div id="pjMsg" class="feedback" aria-live="polite">' + PJ.result + '</div></div>';
+  if (PJ.result) $('#pjMsg').className = 'feedback neutral';
+}
+function pjTick() {
+  if (!PJ || PJ.over) { stopTimers(); return; }
+  var rem = Math.max(0, PJ.end - Date.now()), t = $('#pjTime'), b = $('#pjBar');
+  if (t) t.textContent = Math.ceil(rem / 1000);
+  if (b) { b.style.width = (rem / (PJ_TIME * 1000) * 100) + '%'; b.className = rem < 10000 ? 'low' : ''; }
+  if (rem <= 0) pjTimeout();
+}
+function pjClick(side, idx, btn) {
+  if (!PJ || PJ.over) return;
+  var verb = side === 'L' ? PJ.left[idx] : PJ.right[idx];
+  if (PJ.matched[verb.id]) return;
+  if (!PJ.sel || PJ.sel.side === side) {
+    if (PJ.sel) PJ.sel.btn.classList.remove('sel');
+    PJ.sel = { side: side, verb: verb, btn: btn }; btn.classList.add('sel');
+    return;
+  }
+  var a = PJ.sel; PJ.sel = null; a.btn.classList.remove('sel');
+  var Lp = side === 'L' ? { verb: verb, btn: btn } : a, Rp = side === 'R' ? { verb: verb, btn: btn } : a;
+  var msg = $('#pjMsg');
+  if (norm(Lp.verb[PJ.type]) === norm(Rp.verb[PJ.type])) {
+    PJ.matched[Lp.verb.id] = true; PJ.matched[Rp.verb.id] = true; PJ.nMatched++;
+    [Lp.btn, Rp.btn].forEach(function (b) { b.classList.add('matched'); b.disabled = true; anim(b, 'pop'); });
+    record(Lp.verb, true);
+    msg.className = 'feedback ok'; msg.textContent = '✅ ' + Lp.verb.inf + ' → ' + pretty(Lp.verb[PJ.type]);
+    if (PJ.nMatched >= PJ.verbs.length) pjWin();
+  } else {
+    [Lp.btn, Rp.btn].forEach(function (b) { anim(b, 'shake'); });
+    record(Lp.verb, false); PJ.errors++; PJ.end -= 2000;
+    msg.className = 'feedback ko'; msg.textContent = '❌ ¡No es pareja! −2 segundos';
+  }
+}
+function pjWin() {
+  stopTimers();
+  var rem = Math.max(0, Math.ceil((PJ.end - Date.now()) / 1000)), bonus = rem * 2;
+  S.points += bonus; save(); updateHeader(); if (bonus) floatPts('+' + bonus);
+  PJ.over = true;
+  PJ.result = '🏆 <b>¡Ronda completada!</b> Te han sobrado ' + rem + ' s → <b>+' + bonus + ' puntos extra</b>' + (PJ.errors ? ' · Fallos: ' + PJ.errors : ' · ¡Sin fallos! 🌟') +
+    '<div class="row"><button class="btn pri big" data-act="pjStart">Otra ronda ➜</button></div>';
+  drawParejas();
+  $('#pjMsg button').focus();
+}
+function pjTimeout() {
+  stopTimers();
+  PJ.over = true;
+  var miss = PJ.verbs.filter(function (v) { return !PJ.matched[v.id]; });
+  PJ.result = '⏰ <b>¡Se acabó el tiempo!</b> Te faltaron estas parejas:<ul>' + miss.map(function (v) { return '<li><b>' + esc(v.inf) + '</b> → ' + esc(pretty(v[PJ.type])) + '</li>'; }).join('') + '</ul>' +
+    '<div class="row"><button class="btn pri big" data-act="pjStart">Otra ronda ➜</button></div>';
+  drawParejas();
+  $('#pjMsg button').focus();
+}
+
+/* ========== LLUVIA DE METEORITOS ========== */
+var MT = null, MT_LIVES = 3;
+function mtStop() { if (MT) { MT.running = false; if (MT.raf) cancelAnimationFrame(MT.raf); } }
+function renderMeteor() {
+  if (getPool().length < 2) { emptyView('meteor', getPool().length ? 'Necesitas al menos 2 verbos para jugar. Elige otra selección.' : null); return; }
+  if (MT && !MT.running && MT.over) { drawMeteorOver(); return; }
+  mtStop(); MT = null;
+  $('#view-meteor').innerHTML = '<div class="card center"><h2>☄️ Lluvia de meteoritos</h2><p class="big-emoji">🌍</p>' +
+    '<p>Caen meteoritos con un verbo. <b>Destrúyelos</b> pulsando el <b>past simple</b> o el <b>past participle</b> correcto antes de que lleguen al suelo.</p>' +
+    '<p class="muted">Tienes ' + MT_LIVES + ' vidas ❤️. Cada acierto seguido sube el combo (hasta ×5) y cada 5 aciertos los meteoritos caen más rápido.</p>' +
+    '<p><b>🏆 Tu récord: ' + fmt(S.meteorBest || 0) + ' puntos</b></p>' +
+    '<div class="row"><button class="btn grad big" data-act="mtStart">¡Jugar! 🚀</button></div>' +
+    '<p class="hint">⌨️ En el ordenador o la pizarra: teclas 1, 2 y 3</p></div>';
+}
+function mtStart() {
+  mtStop();
+  MT = { id: Date.now(), score: 0, lives: MT_LIVES, combo: 1, hits: 0, level: 1, fails: [], running: true, over: false, cur: null, last: null, raf: 0, prev: null };
+  $('#view-meteor').innerHTML = '<div class="card"><div class="mt-hud"><span class="score">⭐ <span id="mtScore">0</span></span><span class="combo" id="mtCombo">Combo ×1</span><span class="muted" id="mtLevel">Nivel 1</span><span class="lives" id="mtLives" aria-label="Vidas"></span></div>' +
+    '<div class="arena" id="arena"><div class="ground" id="mtGround"></div></div>' +
+    '<div class="mt-opts" id="mtOpts"></div><div id="mtLive" class="sr" aria-live="assertive"></div>' +
+    '<p class="hint center">⌨️ Teclas 1, 2 y 3</p></div>';
+  mtHud();
+  mtSpawn();
+  MT.raf = requestAnimationFrame(mtLoop);
+}
+function mtHud() {
+  if (!MT) return;
+  var s = $('#mtScore'); if (!s) return;
+  s.textContent = fmt(MT.score);
+  $('#mtCombo').textContent = 'Combo ×' + MT.combo;
+  $('#mtLevel').textContent = 'Nivel ' + MT.level;
+  $('#mtLives').textContent = '❤️'.repeat(Math.max(0, MT.lives)) + '🖤'.repeat(Math.max(0, MT_LIVES - MT.lives));
+}
+function mtLater(fn, ms) { var id = MT.id; setTimeout(function () { if (MT && MT.id === id && MT.running) fn(); }, ms); }
+function mtSpawn() {
+  var arena = $('#arena'); if (!arena) return;
+  $$('#arena .meteor, #arena .mt-msg').forEach(function (e) { e.parentNode.removeChild(e); });
+  $('#mtGround').classList.remove('hit');
+  var v = pickVerb(getPool(), MT.prev); MT.prev = v;
+  var type = Math.random() < 0.5 ? 'past' : 'pp';
+  var q = makeQuestion(v, type);
+  var dis = q.options.filter(function (o, i) { return i !== q.ci; }).slice(0, 2);
+  var options = shuffle([q.correct].concat(dis));
+  var el = document.createElement('div');
+  el.className = 'meteor';
+  el.innerHTML = '<small>' + (type === 'past' ? 'Past simple' : 'Participle') + '</small>' + esc(v.inf);
+  arena.appendChild(el);
+  var W = arena.clientWidth || 600, H = arena.clientHeight || 400, mw = el.offsetWidth || 140, mh = el.offsetHeight || 60;
+  var x = 8 + Math.random() * Math.max(0, W - mw - 16);
+  var dur = Math.max(2.4, 7.5 - (MT.level - 1) * 0.6);
+  MT.cur = { v: v, type: type, options: options, ci: options.indexOf(q.correct), correct: q.correct, el: el, x: x, y: -mh, h: mh, H: H, speed: (H + mh) / dur, locked: false };
+  el.style.setProperty('--pos', 'translate(' + x + 'px,' + (-mh) + 'px)');
+  $('#mtOpts').innerHTML = options.map(function (o, i) { return '<button class="mt-btn" data-mt="' + i + '"><span class="num">' + (i + 1) + '</span>' + esc(pretty(o)) + '</button>'; }).join('');
+  $('#mtLive').textContent = v.inf + ', ' + LABEL[type];
+}
+function mtLoop(t) {
+  if (!MT || !MT.running) return;
+  if (MT.last === null) MT.last = t;
+  var dt = Math.min(0.1, (t - MT.last) / 1000); MT.last = t;
+  var c = MT.cur;
+  if (c && !c.locked) {
+    c.y += c.speed * dt;
+    c.el.style.setProperty('--pos', 'translate(' + c.x + 'px,' + c.y + 'px)');
+    if (c.y + c.h >= c.H - 24) mtMiss(-1);
+  }
+  MT.raf = requestAnimationFrame(mtLoop);
+}
+function mtMsg(html, cls) {
+  var m = document.createElement('div'); m.className = 'mt-msg' + (cls ? ' ' + cls : ''); m.innerHTML = html;
+  var a = $('#arena'); if (a) a.appendChild(m);
+}
+function mtAnswer(i) {
+  if (!MT || !MT.running) return;
+  var c = MT.cur; if (!c || c.locked || i < 0 || i >= c.options.length) return;
+  if (i !== c.ci) { mtMiss(i); return; }
+  c.locked = true;
+  MT.hits++;
+  var pts = 10 * MT.combo; MT.score += pts;
+  MT.combo = Math.min(5, MT.combo + 1);
+  record(c.v, true, { silent: true });
+  c.el.innerHTML = '💥 +' + pts; c.el.classList.add('boom');
+  var b = document.querySelector('[data-mt="' + i + '"]'); if (b) b.classList.add('good');
+  $$('.mt-btn').forEach(function (x) { x.disabled = true; });
+  var lvlUp = MT.hits % 5 === 0;
+  if (lvlUp) { MT.level++; mtMsg('🚀 ¡Nivel ' + MT.level + '!', 'lvl'); }
+  mtHud();
+  mtLater(mtSpawn, lvlUp ? 900 : 380);
+}
+function mtMiss(i) {
+  var c = MT.cur; if (!c || c.locked) return;
+  c.locked = true;
+  MT.lives--; MT.combo = 1;
+  MT.fails.push(c);
+  record(c.v, false, { silent: true });
+  c.el.classList.add('crash');
+  if (i < 0) $('#mtGround').classList.add('hit');
+  $$('.mt-btn').forEach(function (x, k) { x.disabled = true; if (k === c.ci) x.classList.add('good'); else if (k === i) x.classList.add('bad'); });
+  anim($('#arena'), 'shake');
+  mtMsg((i < 0 ? '💥 ¡Ha caído! ' : '❌ ') + esc(c.v.inf) + ' → <b>' + esc(pretty(c.correct)) + '</b>');
+  mtHud();
+  if (MT.lives <= 0) mtLater(mtOver, 1300); else mtLater(mtSpawn, 1400);
+}
+function mtOver() {
+  mtStop();
+  MT.over = true;
+  S.points += MT.score;
+  MT.record = MT.score > (S.meteorBest || 0);
+  if (MT.record) S.meteorBest = MT.score;
+  save(); updateHeader();
+  drawMeteorOver();
+  if (MT.record && MT.score > 0) setTimeout(confetti, 150);
+}
+function drawMeteorOver() {
+  var seen = {}, fails = MT.fails.filter(function (c) { if (seen[c.v.id + c.type]) return false; seen[c.v.id + c.type] = true; return true; });
+  $('#view-meteor').innerHTML = '<div class="card center"><h2>☄️ ¡Fin de la partida!</h2>' +
+    (MT.record && MT.score > 0 ? '<p class="big-emoji">🏆</p><p><b>¡NUEVO RÉCORD!</b></p>' : '<p class="big-emoji">🌍</p>') +
+    '<div class="grade g-ok">' + fmt(MT.score) + '<span style="font-size:1.4rem"> puntos</span></div>' +
+    '<p class="muted">Meteoritos destruidos: ' + MT.hits + ' · Nivel alcanzado: ' + MT.level + ' · Récord: ' + fmt(S.meteorBest || 0) + '</p>' +
+    (fails.length ? '<h3 style="text-align:left">Repasa estos:</h3><ul class="fallos">' + fails.map(function (c) {
+      return '<li><b>' + esc(c.v.inf) + '</b> – ' + esc(pretty(c.v.past)) + ' – ' + esc(pretty(c.v.pp)) + ' <span class="muted">(' + esc(c.v.es) + ')</span></li>';
+    }).join('') + '</ul>' : '') +
+    '<div class="row"><button class="btn grad big" data-act="mtStart">Jugar otra vez 🚀</button></div></div>';
+  var b = $('#view-meteor .btn'); if (b) b.focus();
+}
+
+/* ========== SIMULACRO DE EXAMEN ========== */
+var SIM = null, SIM_N = 20;
+function simBase() { return EXAMEN.length ? EXAMEN : ALL; }
+function renderSim() {
+  if (!ALL.length) { emptyView('sim', 'No hay verbos configurados.'); return; }
+  if (!SIM) {
+    $('#view-sim').innerHTML = '<div class="card center"><h2>📝 Simulacro de examen</h2><p class="big-emoji">🎓</p>' +
+      '<p><b>' + SIM_N + ' preguntas</b> al azar de lo que entra en ' + (PROX ? '<b>' + esc(PROX.nombre) + '</b>' : '<b>todos los exámenes</b>') + ' (' + simBase().length + ' verbos).</p>' +
+      '<p class="muted">Cada pregunta vale 0,5 puntos. No sabrás si aciertas hasta el final… ¡como en el examen de verdad!</p>' +
+      '<div class="row"><button class="btn pri big" data-act="simStart">¡Empezar! ▶</button></div></div>';
+  } else if (SIM.done) drawSimResult();
+  else drawSimQ();
+}
+function startSim() {
+  var base = simBase(), verbs = [];
+  while (verbs.length < SIM_N) verbs = verbs.concat(shuffle(base));
+  verbs = verbs.slice(0, SIM_N);
+  var qs = verbs.map(function (v) {
+    var t = pick(['wpast', 'wpp', 'mcpast', 'mcpp']);
+    var type = /past$/.test(t) ? 'past' : 'pp';
+    if (t.indexOf('mc') === 0) { var q = makeQuestion(v, type); q.kind = 'mc'; return q; }
+    return { kind: 'w', v: v, type: type, correct: v[type] };
+  });
+  SIM = { qs: qs, i: 0, answers: [], done: false, lock: false };
+  drawSimQ();
+}
+function drawSimQ() {
+  var q = SIM.qs[SIM.i];
+  var top = '<div class="scoreline"><span>📝 Simulacro</span><span>Pregunta ' + (SIM.i + 1) + ' de ' + SIM_N + '</span></div><div class="bar small"><span style="width:' + (SIM.i / SIM_N * 100) + '%"></span></div>';
+  var body;
+  if (q.kind === 'w') {
+    body = '<div class="q-label" style="margin-top:.8rem">Escribe el <b>' + LABEL[q.type].toUpperCase() + '</b> de:</div><div class="q-word">' + esc(q.v.inf) + '</div>' +
+      '<label class="sr" for="simIn">' + LABEL[q.type] + '</label><input id="simIn" class="siminput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">' +
+      '<div class="row"><button class="btn pri big" data-act="simNext">Siguiente ➜</button></div><p class="hint center">⌨️ Pulsa Enter para continuar</p>';
+  } else {
+    body = '<div class="q-label" style="margin-top:.8rem">' + q.prompt + '</div><div class="q-word">' + esc(q.word) + '</div>' + optsHTML(q, 'data-sopt', null) + '<p class="hint center">⌨️ Pulsa 1, 2, 3 o 4</p>';
+  }
+  $('#view-sim').innerHTML = '<div class="card">' + top + body + '</div>';
+  SIM.lock = false;
+  if (q.kind === 'w') {
+    var inp = $('#simIn');
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); simWrite(); } });
+    setTimeout(function () { inp.focus(); }, 30);
+  }
+}
+function simWrite() {
+  if (!SIM || SIM.lock) return;
+  var q = SIM.qs[SIM.i]; if (q.kind !== 'w') return;
+  var val = $('#simIn').value;
+  simStore(q, val, accepts(val, q.correct));
+}
+function simMC(i) {
+  if (!SIM || SIM.lock || SIM.done) return;
+  var q = SIM.qs[SIM.i]; if (q.kind !== 'mc' || i < 0 || i >= q.options.length) return;
+  SIM.lock = true;
+  var b = document.querySelector('[data-sopt="' + i + '"]'); if (b) b.classList.add('chosen');
+  setTimeout(function () { simStore(q, q.options[i], i === q.ci); }, 250);
+}
+function simStore(q, given, ok) {
+  SIM.lock = true;
+  SIM.answers.push({ q: q, given: given, ok: ok });
+  SIM.i++;
+  if (SIM.i >= SIM_N) finishSim(); else drawSimQ();
+}
+function finishSim() {
+  SIM.done = true;
+  var hits = 0;
+  SIM.answers.forEach(function (a) { if (a.ok) hits++; record(a.q.v, a.ok, { silent: true }); });
+  S.points += hits * 10;
+  SIM.hits = hits;
+  var nota = Math.round(hits * 100 / SIM_N) / 10;
+  if (!Array.isArray(S.sims)) S.sims = [];
+  S.sims.push({ f: Date.now(), nota: nota, ac: hits });
+  if (S.sims.length > 30) S.sims.shift();
+  save(); updateHeader(); sync();
+  if (USER && HAS_SERVER) {
+    var fallosTxt = SIM.answers.filter(function (a) { return !a.ok; }).map(function (a) {
+      return a.q.v.inf + ' (' + LABEL[a.q.type] + '): ' + (norm(a.given) || '—');
+    }).join('; ');
+    api('simulacro', { clave: USER.clave, pin: USER.pin, nombre: USER.nombre, grupo: USER.grupo, version: VERSION, examen: examenActual(), nota: nota, aciertos: hits, total: SIM_N, fallos: fallosTxt }).then(function () { }, function () { });
+  }
+  drawSimResult();
+  if (hits === SIM_N) setTimeout(confetti, 200);
+}
+function drawSimResult() {
+  var hits = SIM.hits, nota = hits * 10 / SIM_N, notaTxt = (Math.round(nota * 10) / 10).toString().replace('.', ',');
+  var cls = nota >= 7 ? 'g-ok' : (nota >= 5 ? 'g-mid' : 'g-ko');
+  var msg = nota === 10 ? '🏆 ¡PERFECTO! ¡Un 10! Estás listo/a para el examen.' : nota >= 9 ? '🌟 ¡Excelente! Casi perfecto.' : nota >= 7 ? '😃 ¡Muy bien! Repasa los fallos y a por el 10.' : nota >= 5 ? '🙂 Aprobado, pero repasa bien los fallos.' : '💪 Hay que repasar más. ¡Tú puedes!';
+  var fails = SIM.answers.filter(function (a) { return !a.ok; });
+  var list = fails.map(function (a) {
+    return '<li>' + LABEL[a.q.type] + ' de <b>' + esc(a.q.v.inf) + '</b>: has puesto ' + (norm(a.given) ? diffHTML(a.given, a.q.correct) : '<i>(en blanco)</i>') + ' → correcto: <b class="okc">' + esc(pretty(a.q.correct)) + '</b></li>';
+  }).join('');
+  $('#view-sim').innerHTML = '<div class="card center"><h2>📝 Resultado del simulacro</h2><div class="grade ' + cls + '">' + notaTxt + '<span style="font-size:1.6rem"> / 10</span></div>' +
+    '<p><b>' + msg + '</b></p><p class="muted">Aciertos: ' + hits + ' de ' + SIM_N + ' · +' + (hits * 10) + ' puntos</p>' +
+    (fails.length ? '<h3 style="text-align:left">❌ Tus fallos (' + fails.length + ')</h3><ul class="fallos">' + list + '</ul>' : '<p>¡Sin ningún fallo! 🎉</p>') +
+    '<div class="row"><button class="btn pri big" data-act="simStart">Repetir simulacro 🔁</button>' + (dificiles().length ? '<button class="btn orange big" data-act="repasarDif">Repasar mis difíciles 💪</button>' : '') + '</div></div>';
+}
+
+/* ========== RANKING ========== */
+var RK = { tipo: 'trabajo', todos: false, lista: null, estado: 'cargando', hora: null };
+var RK_TIPOS = {
+  trabajo: { ico: '💪', txt: 'Más trabajo', desc: 'Ejercicios hechos en esta versión', val: function (x) { return x.ej; }, fmt: function (x) { return fmt(x.ej) + '<small>ejercicios · ⭐ ' + fmt(x.pts) + '</small>'; } },
+  progreso: { ico: '📈', txt: 'Más progreso', desc: 'Cuánto ha subido su dominio desde que empezó este examen', val: function (x) { return x.pro; }, fmt: function (x) { return (x.pro > 0 ? '+' : '') + x.pro + '%<small>dominio ' + x.dom + '%</small>'; } },
+  dominio: { ico: '🏅', txt: 'Más dominio', desc: '% de dominio de lo que entra en el examen', val: function (x) { return x.dom; }, fmt: function (x) { return x.dom + '%<small>' + fmt(x.ej) + ' ejercicios</small>'; } }
+};
+function renderRanking() {
+  if (PROFE) { loadRanking(); return; }   // el profesor/a lo ve siempre (aunque esté oculto para el alumnado)
+  if (!USER) { $('#view-ranking').innerHTML = '<div class="card center"><p class="big-emoji">🔒</p><p>Entra con tu nombre y PIN para ver el ranking.</p></div>'; return; }
+  if (!CFG.ranking) { $('#view-ranking').innerHTML = '<div class="card center"><p class="big-emoji">🙈</p><p>El ranking está desactivado ahora mismo.</p></div>'; return; }
+  if (!HAS_SERVER) { $('#view-ranking').innerHTML = '<div class="card center"><p class="big-emoji">📡</p><p>El ranking solo funciona cuando la app se abre desde el <b>enlace del profe</b> (conectada a la hoja de clase).</p></div>'; return; }
+  loadRanking();
+}
+function loadRanking() {
+  RK.estado = 'cargando'; RK.aviso = ''; drawRanking();
+  if (PROFE) {
+    if (!RK.grupo) RK.grupo = GRUPOS_ED.length === 1 ? GRUPOS_ED[0] : '';
+    profeApi('ranking', { version: VERSION, grupo: RK.grupo }).then(function (r) {
+      if (r && !r.ok && /desconocida/i.test(String(r.error))) { RK.estado = 'error'; RK.aviso = 'servidor'; }
+      else if (!r || !r.ok) throw new Error(r && r.error);
+      else { RK.lista = r.lista || []; RK.estado = 'ok'; RK.hora = new Date(); }
+      if (current === 'ranking') drawRanking();
+    }).then(null, function (e) { if (String(e && e.message) === 'sesion') return; RK.estado = 'error'; if (current === 'ranking') drawRanking(); });
+    return;
+  }
+  sync().then(function () {
+    return api('ranking', { clave: USER.clave, pin: USER.pin, grupo: USER.grupo, version: VERSION, todos: RK.todos });
+  }).then(function (r) {
+    if (!r || !r.ok) throw new Error(r && r.error);
+    RK.lista = r.lista || []; RK.estado = 'ok'; RK.hora = new Date();
+    if (current === 'ranking') drawRanking();
+  }, function () { RK.estado = 'error'; if (current === 'ranking') drawRanking(); });
+}
+function drawRanking() {
+  var T = RK_TIPOS[RK.tipo];
+  var h = '<div class="card"><h2 class="center">🏆 Ranking</h2><div class="rk-ctrl">' +
+    '<div class="seg" role="group" aria-label="Tipo de ranking">' + Object.keys(RK_TIPOS).map(function (k) {
+      return '<button data-act="rkTipo" data-rk="' + k + '" aria-pressed="' + (RK.tipo === k) + '">' + RK_TIPOS[k].ico + ' ' + RK_TIPOS[k].txt + '</button>';
+    }).join('') + '</div>' +
+    (PROFE ? (GRUPOS_ED.length > 1 ? '<div class="seg" role="group" aria-label="Qué grupo">' +
+        GRUPOS_ED.map(function (g) { return '<button data-act="rkGrupoProfe" data-rk="' + esc(g) + '" aria-pressed="' + (RK.grupo === g) + '">👥 ' + esc(g) + '</button>'; }).join('') +
+        '<button data-act="rkGrupoProfe" data-rk="" aria-pressed="' + !RK.grupo + '">🌍 Todos</button></div>' : '')
+      : (CFG.grupos.length > 1 ? '<div class="seg" role="group" aria-label="Qué alumnos">' +
+        '<button data-act="rkAmbito" data-rk="grupo" aria-pressed="' + !RK.todos + '">👥 ' + esc(USER.grupo) + '</button>' +
+        '<button data-act="rkAmbito" data-rk="todos" aria-pressed="' + RK.todos + '">🌍 Todos los grupos</button></div>' : '')) +
+    '<p class="muted center" style="margin:.2rem 0 0;font-size:.9rem">' + T.desc + ' · ' + esc(examenActual()) + '</p>' +
+    (PROFE ? '<p class="hint center" style="margin:.2rem 0 0">👩‍🏫 Vista del profesor/a' + (CFG.ranking ? '' : ' · ahora el ranking está <b>oculto</b> para el alumnado') + '</p>' : '') + '</div>';
+  if (RK.estado === 'cargando') h += '<p class="center">⏳ Cargando el ranking…</p>';
+  else if (RK.estado === 'error' && RK.aviso === 'servidor') h += '<div class="note">⚠️ Para ver el ranking como profesor/a hay que <b>publicar la nueva versión del Apps Script</b> (Código.gs): Implementar → Gestionar implementaciones → ✏️ → Nueva versión → Implementar.</div><div class="row"><button class="btn pri" data-act="rkReload">Reintentar 🔄</button></div>';
+  else if (RK.estado === 'error') h += '<div class="note">⚠️ No se ha podido cargar el ranking. Comprueba la conexión.</div><div class="row"><button class="btn pri" data-act="rkReload">Reintentar 🔄</button></div>';
+  else {
+    var lista = RK.lista.filter(function (x) { return !x.yo; });
+    if (USER) {
+      var r = resumen();
+      var yo = { n: USER.nombre.split(' ')[0] + (USER.nombre.split(' ')[1] ? ' ' + USER.nombre.split(' ')[1].charAt(0).toUpperCase() + '.' : ''), g: USER.grupo, pts: S.points, dom: r.dominio, ej: r.ejercicios, pro: r.progreso, yo: true };
+      if (yo.ej > 0) lista.push(yo);
+    }
+    lista.sort(function (a, b) { return (T.val(b) - T.val(a)) || (b.pts - a.pts); });
+    var pos = 0, prev = null;
+    lista.forEach(function (x, i) { if (prev === null || T.val(x) !== prev) pos = i + 1; x.pos = pos; prev = T.val(x); });
+    if (!lista.length) h += '<p class="center muted">Todavía no hay nadie en el ranking. ¡Haz ejercicios y sé el primero! 🚀</p>';
+    else {
+      var MEDAL = ['🥇', '🥈', '🥉'], TOP = 10, miIdx = -1;
+      lista.forEach(function (x, i) { if (x.yo) miIdx = i; });
+      function li(x) {
+        return '<li class="' + (x.pos <= 3 ? 'top' + x.pos : '') + (x.yo ? ' yo' : '') + '"><span class="rk-pos">' + (x.pos <= 3 ? MEDAL[x.pos - 1] : x.pos + 'º') + '</span>' +
+          '<span class="rk-name"><b>' + esc(x.n) + (x.yo ? ' (tú)' : '') + '</b>' + ((PROFE ? !RK.grupo && GRUPOS_ED.length > 1 : RK.todos) ? '<small>' + esc(x.g) + '</small>' : '') + '</span><span class="rk-val">' + T.fmt(x) + '</span></li>';
+      }
+      h += '<ol class="rk-list">' + lista.slice(0, TOP).map(li).join('') + '</ol>';
+      if (miIdx >= TOP) h += '<div class="rk-gap">• • •</div><ol class="rk-list">' + li(lista[miIdx]) + '</ol>';
+      if (miIdx < 0 && USER) h += '<p class="hint center">Todavía no apareces: haz algún ejercicio de esta versión para entrar en el ranking.</p>';
+      h += '<p class="hint center">' + lista.length + ' alumno' + (lista.length === 1 ? '' : 's') + ' · Se ven el nombre y la inicial del apellido · Actualizado a las ' + RK.hora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + '</p>';
+    }
+    h += '<div class="row"><button class="btn small" data-act="rkReload">🔄 Actualizar</button></div>';
+  }
+  $('#view-ranking').innerHTML = h + '</div>';
+}
+
+/* ========== PANEL DEL PROFESOR ========== */
+var PF = { alumnos: null, estado: 'cargando', grupo: GRUPOS_ED.length === 1 ? GRUPOS_ED[0] : '', q: '', editar: null, orden: 'nombre', msg: '' };
+function profeApi(op, datos) {
+  datos = datos || {}; datos.op = op; datos.token = PROFE ? PROFE.token : '';
+  return api('profe', datos).then(function (r) {
+    if (r && r.error === 'sesion') { toast('⏰ La sesión del profesor ha caducado. Vuelve a entrar.'); logout(); throw new Error('sesion'); }
+    return r;
+  });
+}
+function renderProfe() {
+  if (!PROFE) { $('#view-profe').innerHTML = '<div class="card center"><p>Esta pestaña es solo para el profesor/a.</p></div>'; return; }
+  pfCargar();
+}
+function pfCargar() {
+  PF.estado = 'cargando'; drawProfe();
+  profeApi('lista').then(function (r) {
+    if (!r || !r.ok) throw new Error(r && r.error);
+    PF.alumnos = r.alumnos || []; PF.estado = 'ok'; aplicarConfig(r.config || {});
+    if (current === 'profe') drawProfe();
+  }, function (e) { if (String(e && e.message) === 'sesion') return; PF.estado = 'error'; if (current === 'profe') drawProfe(); });
+}
+function pfFecha(ms) {
+  if (!ms) return '–';
+  var d = new Date(ms), hoy = hoy0(), dia = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  var dd = Math.round((hoy - dia) / 86400000), hh = d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  return dd === 0 ? 'hoy ' + hh : dd === 1 ? 'ayer ' + hh : d.getDate() + '/' + (d.getMonth() + 1) + ' ' + hh;
+}
+function pfTag(a) {
+  if (!deEstaApp(a.version)) return ' <span class="tag">otra app</span>';
+  if (a.version < VERSION) return ' <span class="tag">v' + (a.version - BASE) + '</span>';
+  return '';
+}
+function drawProfe() {
+  var h = '<div class="card session"><div><h2 style="margin:0">👩‍🏫 Panel del profesor/a</h2><span class="muted" style="font-size:.9rem">' + esc(verTxt()) + ' · ' + esc(examenActual()) + '</span></div>' +
+    '<button class="btn small" data-act="logout">🚪 Salir</button></div>';
+  if (PROFE.inicial) h += '<div class="note">🔑 Sigues usando el <b>PIN especial inicial</b>. Cámbialo abajo, en «PIN especial del profesor/a».</div>';
+  if (PF.msg) h += '<div class="feedback ok" style="margin:0 0 1rem">' + PF.msg + '</div>';
+
+  // ---- Alumnado ----
+  h += '<div class="card"><h3>👥 Alumnado</h3>';
+  if (PF.estado === 'cargando') h += '<p>⏳ Cargando…</p>';
+  else if (PF.estado === 'error') h += '<div class="note">⚠️ No se ha podido cargar la lista.</div><button class="btn pri" data-act="pfRecargar">Reintentar</button>';
+  else {
+    var grupos = GRUPOS_ED.slice();
+    (CFG.gruposServidor || []).forEach(function (g) { if (grupos.indexOf(g) < 0) grupos.push(g); });
+    PF.alumnos.forEach(function (a) { if (grupos.indexOf(a.grupo) < 0) grupos.push(a.grupo); });
+    var q = fold(PF.q), lista = PF.alumnos.filter(function (a) { return (!PF.grupo || a.grupo === PF.grupo) && (!q || fold(a.nombre).indexOf(q) >= 0); });
+    var ord = { nombre: function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); }, puntos: function (a, b) { return b.puntos - a.puntos; },
+      ejercicios: function (a, b) { return b.ejercicios - a.ejercicios; }, dominio: function (a, b) { return b.dominio - a.dominio; }, ultima: function (a, b) { return b.ultima - a.ultima; } };
+    lista.sort(ord[PF.orden] || ord.nombre);
+    h += '<div class="pf-tools"><input id="pfBuscar" type="search" placeholder="🔍 Buscar por nombre" value="' + esc(PF.q) + '" aria-label="Buscar alumno">' +
+      '<select id="pfGrupo" aria-label="Grupo"><option value="">Todos los grupos</option>' + grupos.map(function (g) { return '<option' + (g === PF.grupo ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select>' +
+      '<select id="pfOrden" aria-label="Ordenar">' + [['nombre', 'Orden: nombre'], ['puntos', 'Orden: puntos'], ['ejercicios', 'Orden: ejercicios'], ['dominio', 'Orden: dominio'], ['ultima', 'Orden: última conexión']].map(function (o) {
+        return '<option value="' + o[0] + '"' + (PF.orden === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+      '<button class="btn small" data-act="pfRecargar">🔄</button></div>';
+    if (PF.editar) h += pfEditorHTML(PF.editar, grupos);
+    if (!lista.length) h += '<p class="muted">' + (PF.alumnos.length ? 'Ningún alumno coincide con la búsqueda.' : 'Todavía no se ha registrado ningún alumno.') + '</p>';
+    else {
+      h += '<div class="tablewrap"><table class="pf"><thead><tr><th>Nombre</th><th>Grupo</th><th>PIN</th><th>Puntos</th><th>Ejerc.</th><th>Dominio</th><th>Mejor simul.</th><th>Última conexión</th><th></th></tr></thead><tbody>' +
+        lista.map(function (a) {
+          return '<tr><td><b>' + esc(a.nombre) + '</b>' + (a.bloqueado ? ' <span class="tag">🔒 bloqueado</span>' : '') + pfTag(a) + '</td>' +
+            '<td>' + esc(a.grupo) + '</td><td class="pin">' + (a.pin ? esc(a.pin) : '<span class="muted" style="letter-spacing:0;font-family:inherit;font-weight:600">sin PIN</span>') + '</td>' +
+            '<td>' + fmt(a.puntos) + '</td><td>' + fmt(a.ejercicios) + '</td><td>' + a.dominio + '%</td><td>' + (a.mejorNota == null ? '–' : String(a.mejorNota).replace('.', ',')) + '</td>' +
+            '<td>' + pfFecha(a.ultima) + '</td><td><button class="icon-btn" data-act="pfEditar" data-clave="' + esc(a.clave) + '" aria-label="Editar ' + esc(a.nombre) + '">✏️</button></td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    h += '<p class="hint">' + lista.length + ' de ' + PF.alumnos.length + ' alumnos · «v1» = aún no ha entrado en la versión actual de esta app · Las notas de cada simulacro están en la hoja, pestaña «Simulacros' + (ED_NOMBRE ? ' ' + esc(ED_NOMBRE) : '') + '».</p>';
+  }
+  h += '</div>';
+
+  // ---- Ajustes ----
+  h += '<div class="card pf-card"><h3>⚙️ Ajustes de la app</h3>' +
+    '<p style="margin-top:0">Grupos de esta app' + (ED_NOMBRE ? ' (' + esc(ED_NOMBRE) + ')' : '') + ': <b>' + GRUPOS_ED.map(esc).join(', ') + '</b>.<br><span class="muted" style="font-size:.9rem">Se cambian en el bloque de configuración del archivo HTML (GRUPOS).</span></p>' +
+    '<label style="display:flex;gap:.5rem;align-items:center;margin:.7rem 0;font-weight:700;cursor:pointer"><input type="checkbox" id="pfRanking"' + (CFG.ranking ? ' checked' : '') + '> 🏆 Mostrar el ranking al alumnado <span class="muted" style="font-weight:500">(en las dos apps)</span></label>' +
+    '<div id="pfAjMsg"></div><button class="btn pri small" data-act="pfAjustes">💾 Guardar ajustes</button>' +
+    '<p class="hint">Para añadir verbos o exámenes, edita el bloque de configuración del archivo HTML y vuelve a subirlo.</p></div>';
+
+  // ---- Contraseña ----
+  h += '<div class="card pf-card"><h3>🔑 PIN especial del profesor/a</h3><p class="muted" style="margin-top:0">Para entrar como profesor/a, escribe «Teacher» como nombre en la pantalla de entrada y después este PIN. Es el mismo en las dos apps.</p><div class="fields">' +
+    '<div><label class="lb" for="pfC1">Nuevo PIN especial (números o letras, mín. 4)</label><input id="pfC1" type="password" autocomplete="new-password" style="width:100%"></div>' +
+    '<div><label class="lb" for="pfC2">Repítelo</label><input id="pfC2" type="password" autocomplete="new-password" style="width:100%"></div></div>' +
+    '<div id="pfCMsg"></div><button class="btn pri small" data-act="pfContrasena" style="margin-top:.7rem">Cambiar PIN especial</button></div>';
+
+  $('#view-profe').innerHTML = h;
+  var b = $('#pfBuscar');
+  if (b) {
+    b.addEventListener('input', function (e) { PF.q = e.target.value; var pos = e.target.selectionStart; drawProfe(); var nb = $('#pfBuscar'); nb.focus(); try { nb.setSelectionRange(pos, pos); } catch (er) { } });
+    $('#pfGrupo').addEventListener('change', function (e) { PF.grupo = e.target.value; drawProfe(); });
+    $('#pfOrden').addEventListener('change', function (e) { PF.orden = e.target.value; drawProfe(); });
+  }
+}
+function pfAlumno(clave) { for (var i = 0; i < (PF.alumnos || []).length; i++) if (PF.alumnos[i].clave === clave) return PF.alumnos[i]; return null; }
+function pfEditorHTML(clave, grupos) {
+  var a = pfAlumno(clave); if (!a) return '';
+  return '<div class="pf-edit" id="pfEdit"><h3 style="margin-top:0">✏️ Editar a ' + esc(a.nombre) + '</h3><div class="grid">' +
+    '<div><label for="peNombre">Nombre o apodo</label><input id="peNombre" maxlength="30" value="' + esc(a.nombre) + '"></div>' +
+    '<div><label for="peGrupo">Grupo</label><select id="peGrupo">' + grupos.map(function (g) { return '<option' + (g === a.grupo ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select></div>' +
+    '<div><label for="pePin">PIN (4 números)</label><input id="pePin" inputmode="numeric" maxlength="4" value="' + esc(a.pin) + '" placeholder="vacío = elige uno nuevo"></div></div>' +
+    '<p class="hint">Si dejas el PIN vacío, el alumno pondrá uno nuevo la próxima vez que entre (y se le quita el bloqueo, si lo tiene).</p>' +
+    '<div id="peMsg"></div><div class="row" style="justify-content:flex-start"><button class="btn green small" data-act="pfGuardar">💾 Guardar cambios</button>' +
+    '<button class="btn small" data-act="pfCancelar">Cancelar</button><button class="btn ghost small" data-act="pfBorrarPreg">🗑️ Borrar alumno</button></div><div id="peBorrar"></div></div>';
+}
+function pfMsg(id, ok, txt) { var m = $('#' + id); if (m) m.innerHTML = '<div class="lmsg ' + (ok ? 'info' : 'err') + '" style="margin:.5rem 0">' + txt + '</div>'; }
+var PF_ACTIONS = {
+  pfRecargar: function () { PF.msg = ''; pfCargar(); },
+  pfEditar: function (t) { PF.editar = t.getAttribute('data-clave'); PF.msg = ''; drawProfe(); var e = $('#pfEdit'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'center' }); var n = $('#peNombre'); if (n) n.focus(); },
+  pfCancelar: function () { PF.editar = null; drawProfe(); },
+  pfGuardar: function () {
+    var a = pfAlumno(PF.editar); if (!a) return;
+    var nombre = nombreBonito($('#peNombre').value), grupo = $('#peGrupo').value, pin = $('#pePin').value.trim();
+    if (nombre.length < 2) return pfMsg('peMsg', false, 'El nombre debe tener al menos 2 letras.');
+    if (pin && !/^\d{4}$/.test(pin)) return pfMsg('peMsg', false, 'El PIN debe tener 4 números, o déjalo vacío.');
+    pfMsg('peMsg', true, '⏳ Guardando…');
+    profeApi('editar', { clave: a.clave, nombre: nombre, grupo: grupo, pin: pin }).then(function (r) {
+      if (!r || !r.ok) { pfMsg('peMsg', false, esc((r && r.error) || 'No se ha podido guardar.')); return; }
+      PF.editar = null; PF.msg = '✅ Cambios guardados para <b>' + esc(nombre) + '</b>' + (pin ? ' (PIN ' + esc(pin) + ')' : ' (sin PIN: elegirá uno nuevo al entrar)') + '.';
+      pfCargar();
+    }, function () { pfMsg('peMsg', false, '⚠️ Sin conexión. Inténtalo de nuevo.'); });
+  },
+  pfBorrarPreg: function () {
+    var a = pfAlumno(PF.editar); if (!a) return;
+    $('#peBorrar').innerHTML = '<div class="confirm" style="margin-top:.7rem"><b>¿Borrar a ' + esc(a.nombre) + ' (' + esc(a.grupo) + ')?</b><br>Se borrarán su progreso de todas las versiones (de las dos apps) y sus simulacros. No se puede deshacer.' +
+      '<div class="row" style="justify-content:flex-start"><button class="btn red small" data-act="pfBorrar">Sí, borrar</button><button class="btn small" data-act="pfBorrarNo">No</button></div></div>';
+  },
+  pfBorrarNo: function () { $('#peBorrar').innerHTML = ''; },
+  pfBorrar: function () {
+    var a = pfAlumno(PF.editar); if (!a) return;
+    profeApi('borrar', { clave: a.clave }).then(function (r) {
+      if (!r || !r.ok) { pfMsg('peMsg', false, 'No se ha podido borrar.'); return; }
+      PF.editar = null; PF.msg = '🗑️ Se ha borrado a <b>' + esc(a.nombre) + '</b>.'; pfCargar();
+    }, function () { pfMsg('peMsg', false, '⚠️ Sin conexión. Inténtalo de nuevo.'); });
+  },
+  pfAjustes: function () {
+    // Los grupos generales (los de la app de 4º) se mantienen tal cual; aquí solo se cambia el ranking.
+    if (!CFG.gruposServidor || !CFG.gruposServidor.length) return pfMsg('pfAjMsg', false, 'No se han podido leer los ajustes actuales. Pulsa 🔄 y vuelve a intentarlo.');
+    profeApi('ajustes', { grupos: CFG.gruposServidor, ranking: $('#pfRanking').checked }).then(function (r) {
+      if (!r || !r.ok) { pfMsg('pfAjMsg', false, esc((r && r.error) || 'No se ha podido guardar.')); return; }
+      aplicarConfig(r.config); PF.msg = '✅ Ajustes guardados. El alumnado los verá la próxima vez que abra la app.'; drawProfe();
+    }, function () { pfMsg('pfAjMsg', false, '⚠️ Sin conexión.'); });
+  },
+  pfContrasena: function () {
+    var c1 = $('#pfC1').value, c2 = $('#pfC2').value;
+    if (c1.length < 4) return pfMsg('pfCMsg', false, 'Al menos 4 caracteres.');
+    if (c1 !== c2) return pfMsg('pfCMsg', false, 'Los dos PIN no coinciden.');
+    profeApi('contrasena', { nueva: c1 }).then(function (r) {
+      if (!r || !r.ok) { pfMsg('pfCMsg', false, esc((r && r.error) || 'No se ha podido cambiar.')); return; }
+      PROFE.inicial = false; PF.msg = '🔑 PIN especial cambiado. Úsalo la próxima vez que entres.'; drawProfe();
+    }, function () { pfMsg('pfCMsg', false, '⚠️ Sin conexión.'); });
+  }
+};
+
+/* ========== PROGRESO ========== */
+function renderProgreso() {
+  var list = EXAMEN.length ? EXAMEN : ALL, dom = dominio(list);
+  var mastered = list.filter(function (v) { return stars(v) === 3; }).length;
+  var dif = dificiles();
+  var notas = (S.sims || []).map(function (x) { return x.nota; });
+  var h = '';
+  if (USER) {
+    h += '<div class="card session"><div>👤 <b>' + esc(USER.nombre) + '</b> · ' + esc(USER.grupo) + '<br><span class="muted" style="font-size:.85rem">' + esc(verTxt()) + ' · ' + esc(examenActual()) + '</span></div>' +
+      '<button class="btn small" data-act="logout">🚪 Cerrar sesión</button></div>';
+  }
+  h += '<div class="card"><h2>📈 Mi progreso</h2><div class="stats">' +
+    '<div class="stat"><b>⭐ ' + fmt(S.points) + '</b><span>Puntos</span></div>' +
+    '<div class="stat"><b>🔥 ' + S.streak + '</b><span>Racha actual</span></div>' +
+    '<div class="stat"><b>🏆 ' + S.best + '</b><span>Mejor racha</span></div>' +
+    '<div class="stat"><b>★ ' + mastered + '/' + list.length + '</b><span>Verbos dominados</span></div>' +
+    '<div class="stat"><b>📝 ' + (notas.length ? String(Math.max.apply(null, notas)).replace('.', ',') : '–') + '</b><span>Mejor simulacro</span></div></div>' +
+    '<div style="margin-top:1rem"><div class="bar-label"><span>🏅 Dominio de ' + (PROX ? 'lo que entra en el examen' : 'todos los verbos') + '</span><span>' + dom + '%</span></div>' +
+    '<div class="bar" role="progressbar" aria-label="Dominio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + dom + '"><span style="width:' + dom + '%"></span></div></div></div>';
+
+  h += '<div class="card"><h3>💪 Mis verbos difíciles</h3>';
+  if (!dif.length) h += '<p class="muted">¡Todavía no tienes verbos difíciles! Aquí saldrán los que más falles.</p>';
+  else {
+    h += '<ul class="diflist">' + dif.map(function (v) {
+      var s = S.verbs[v.id];
+      return '<li><span><b>' + esc(v.inf) + '</b> – ' + esc(pretty(v.past)) + ' – ' + esc(pretty(v.pp)) + ' <span class="muted">(' + esc(v.es) + ')</span></span><span class="fails">' + s.w + ' fallo' + (s.w === 1 ? '' : 's') + ' ' + starsHTML(v) + '</span></li>';
+    }).join('') + '</ul><div class="row"><button class="btn orange big" data-act="repasarDif">Repasar solo estos 🔁</button></div>';
+  }
+  h += '</div>';
+
+  h += '<div class="card"><h3>⭐ Estrellas de cada verbo</h3><div class="stargrid">' + list.slice().sort(function (a, b) { return a.inf.localeCompare(b.inf); }).map(function (v) {
+    return '<div><b>' + esc(v.inf) + '</b>' + starsHTML(v) + '</div>';
+  }).join('') + '</div></div>';
+
+  var estado;
+  if (HAS_SERVER) estado = nube === 'offline'
+    ? '<div class="savestatus ko">⚠️ Ahora mismo no hay conexión con la hoja del profe. Tu progreso está guardado en este dispositivo y se enviará solo cuando vuelva la conexión.</div>'
+    : '<div class="savestatus ok">✅ Tu progreso se guarda en tu perfil. Para recuperarlo en otro móvil u ordenador, entra con el <b>mismo nombre y grupo</b>.</div>';
+  else estado = storageOK
+    ? '<div class="savestatus ok">✅ Tu progreso se guarda solo en este navegador y sigue ahí cuando vuelvas a abrir la app (si la abres siempre desde el mismo enlace o archivo).</div>'
+    : '<div class="savestatus ko">⚠️ Este navegador <b>no puede guardar</b> tu progreso (pasa en modo incógnito o al abrir el archivo desde una vista previa). <b>Copia tu código antes de salir</b> o abre la app en Chrome o Safari.</div>';
+  h += '<div class="card" id="saveCard"><h3>💾 Guardar mi progreso</h3>' + estado +
+    '<details><summary style="cursor:pointer;font-weight:750;min-height:40px">🔑 Copia de seguridad con código</summary>' +
+    '<p style="margin:.2rem 0 .6rem">También puedes guardar tu <b>código personal</b> en tus notas o descargarlo como archivo, y recuperarlo después.</p>' +
+    '<div class="row" style="justify-content:flex-start;margin-top:.2rem"><button class="btn pri small" data-act="copyCode">📋 Copiar mi código</button><button class="btn small" data-act="downloadCode">⬇️ Descargar archivo</button></div>' +
+    '<label class="sr" for="codeOut">Tu código de progreso</label><textarea id="codeOut" class="codebox" readonly style="margin-top:.7rem">' + esc(makeCode()) + '</textarea>' +
+    '<h3 style="margin-top:1.1rem">🔄 Recuperar con un código</h3>' +
+    '<label class="sr" for="codeIn">Pega aquí tu código</label><textarea id="codeIn" class="codebox" placeholder="Pega aquí tu código (empieza por VERBOS1-)"></textarea>' +
+    '<div class="row" style="justify-content:flex-start"><button class="btn green small" data-act="importCode">Recuperar con el código</button><span class="btn small filebtn">📂 Cargar archivo<input type="file" id="codeFile" accept=".txt,text/plain" aria-label="Cargar archivo de progreso"></span></div>' +
+    '<div id="importMsg" class="feedback" aria-live="polite"></div></details></div>';
+
+  h += '<div class="card"><h3>🗑️ Empezar de cero</h3><div id="resetZone"><button class="btn ghost" data-act="askReset">Borrar mi progreso</button></div></div>';
+  $('#view-progreso').innerHTML = h;
+  var fi = $('#codeFile');
+  if (fi) fi.addEventListener('change', function () {
+    var f = fi.files && fi.files[0]; if (!f) return;
+    try {
+      var r = new FileReader();
+      r.onload = function () { doImport(String(r.result || '')); };
+      r.onerror = function () { importMsg(false, 'No se ha podido leer el archivo.'); };
+      r.readAsText(f);
+    } catch (e) { importMsg(false, 'No se ha podido leer el archivo.'); }
+  });
+}
+function importMsg(ok, txt) { var m = $('#importMsg'); if (!m) return; m.className = 'feedback ' + (ok ? 'ok' : 'ko'); m.innerHTML = txt; }
+function doImport(code) {
+  var d = readCode(code);
+  if (!d) { importMsg(false, '❌ Ese código no es válido. Comprueba que lo has copiado entero (empieza por <b>VERBOS1-</b>).'); return; }
+  var n = mergeCode(d);
+  renderProgreso();
+  var det = $('#saveCard details'); if (det) det.open = true;
+  importMsg(true, '✅ ¡Progreso recuperado! Se han actualizado ' + n + ' verbos. Se ha combinado con lo que ya tenías.');
+  var c = $('#saveCard'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' });
+}
+function downloadCode() {
+  try {
+    var blob = new Blob(['Mi progreso de Irregular Verbs' + (ED_NOMBRE ? ' (' + ED_NOMBRE + ')' : '') + '\nGuardado el ' + new Date().toLocaleDateString('es-ES') + '\n\n' + makeCode() + '\n'], { type: 'text/plain' });
+    var a = document.createElement('a');
+    var nombre = 'mi-progreso-verbos' + (ED_NOMBRE ? '-' + fold(ED_NOMBRE).replace(/[^a-z0-9]/g, '') : '') + '.txt';
+    a.href = URL.createObjectURL(blob); a.download = nombre;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    toast('⬇️ Archivo descargado: ' + nombre);
+  } catch (e) { toast('No se ha podido descargar. Usa «Copiar mi código».'); }
+}
+function askReset() {
+  $('#resetZone').innerHTML = '<div class="confirm" role="alertdialog" aria-labelledby="cfT"><p id="cfT" style="margin-top:0"><b>¿Seguro que quieres borrar todo tu progreso?</b><br>Perderás tus puntos, rachas, estrellas y notas de simulacro. Esto no se puede deshacer.</p>' +
+    '<div class="row" style="justify-content:flex-start"><button class="btn red" data-act="doReset">Sí, borrar todo</button><button class="btn" data-act="cancelReset" id="cfNo">Cancelar</button></div></div>';
+  $('#cfNo').focus();
+}
+function doReset() {
+  var pool = S.pool;
+  var th = S.theme; S = defState(); S.theme = th; S.pool = poolList(pool).length && pool !== 'dificiles' ? pool : 'examen';
+  marcarBase(); save(); sync(); resetModes(); SIM = null; updateHeader();
+  renderProgreso(); toast('🧹 Tu progreso se ha borrado');
+}
+
+/* ---------- Acciones de botones ---------- */
+var ACTIONS = {
+  fcRestart: function () { initFlash(); },
+  wrCheck: function () { checkWrite(); },
+  wrNext: function () { newWrite(); },
+  tsNext: function () { newTest(); },
+  pjStart: function () { initParejas(); },
+  mtStart: function () { mtStart(); },
+  simStart: function () { startSim(); },
+  simNext: function () { simWrite(); },
+  repasarDif: function () {
+    if (!dificiles().length) return;
+    S.pool = 'dificiles'; save(); resetModes();
+    showView('escribe'); toast('💪 Ahora practicas solo tus verbos difíciles');
+  },
+  askReset: askReset,
+  theme: function () { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); },
+  copyCode: function () { copyText(makeCode(), function () { toast('📋 ¡Código copiado! Guárdalo en un lugar seguro'); }); },
+  downloadCode: function () { downloadCode(); },
+  importCode: function () { var t = $('#codeIn'); doImport(t ? t.value : ''); },
+  cancelReset: function () { renderProgreso(); },
+  doReset: doReset,
+  rkTipo: function (t) { RK.tipo = t.getAttribute('data-rk'); drawRanking(); },
+  rkAmbito: function (t) { RK.todos = t.getAttribute('data-rk') === 'todos'; loadRanking(); },
+  rkGrupoProfe: function (t) { RK.grupo = t.getAttribute('data-rk'); loadRanking(); },
+  rkReload: function () { loadRanking(); },
+  circIzq: function () { var r = $('#circRow'); if (r) r.scrollBy({ left: -260, behavior: 'smooth' }); },
+  circDer: function () { var r = $('#circRow'); if (r) r.scrollBy({ left: 260, behavior: 'smooth' }); },
+  pfRecargar: function (t) { PF_ACTIONS.pfRecargar(t); },
+  logout: logout
+};
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('button') : null;
+  if (!t) return;
+  var d = t.dataset;
+  if (d.view) showView(d.view);
+  else if (d.go) showView(d.go);
+  else if (d.pool) setPool(d.pool);
+  else if (d.speak) speak(BYID[d.speak]);
+  else if (d.fc) fcAnswer(d.fc === 'know');
+  else if (d.fcfront) {
+    fcFront = d.fcfront;
+    if (FC && FC.cur) FC.side = fcFront === 'mix' ? (Math.random() < 0.5 ? 'inf' : 'es') : fcFront;
+    drawFlash();
+  }
+  else if (t.id === 'flipcard') flip();
+  else if (d.act && ACTIONS[d.act]) ACTIONS[d.act](t);
+  else if (d.act && PF_ACTIONS[d.act]) PF_ACTIONS[d.act](t);
+  else if (d.opt !== undefined) answerTest(+d.opt);
+  else if (d.sopt !== undefined) simMC(+d.sopt);
+  else if (d.pl !== undefined) pjClick('L', +d.pl, t);
+  else if (d.pr !== undefined) pjClick('R', +d.pr, t);
+  else if (d.mt !== undefined) mtAnswer(+d.mt);
+});
+
+document.addEventListener('keydown', function (e) {
+  if (!$('#login').hidden) return;
+  var tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var onBtn = tag === 'button';
+  if (current === 'flash' && FC && FC.cur) {
+    if (e.key === ' ' && !onBtn) { e.preventDefault(); flip(); }
+    else if (e.key === '1') fcAnswer(true);
+    else if (e.key === '2') fcAnswer(false);
+  } else if (current === 'test' && TS && TS.q) {
+    if (!TS.answered && /^[1-4]$/.test(e.key)) answerTest(+e.key - 1);
+    else if (TS.answered && e.key === 'Enter' && !onBtn) newTest();
+  } else if (current === 'meteor' && MT && MT.running && /^[1-3]$/.test(e.key)) {
+    e.preventDefault(); mtAnswer(+e.key - 1);
+  } else if (current === 'sim' && SIM && !SIM.done && /^[1-4]$/.test(e.key)) {
+    simMC(+e.key - 1);
+  }
+});
+
+RENDER = { inicio: renderInicio, tabla: renderTabla, flash: renderFlash, escribe: renderEscribe, test: renderTest, parejas: renderParejas, meteor: renderMeteor, sim: renderSim, ranking: renderRanking, progreso: renderProgreso, profe: renderProfe };
+
+/* ---------- Arranque ---------- */
+try {
+  $('.top .logo').textContent = LOGO;
+  if (ED_NOMBRE) { $('#hEd').textContent = ED_NOMBRE; document.title = 'Irregular Verbs ' + ED_NOMBRE + ' – Repaso para el examen'; } else $('#hEd').hidden = true;
+  build(); setup();
+  VERSION = BASE + Math.max(1, EXS.length);
+  checkStorage();
+  applyTheme();
+  updateHeader();
+  setNube(HAS_SERVER ? 'ok' : 'local');
+  showView('inicio');
+  $('#login').hidden = false; drawLogin('cargando');
+  cargarConfig().then(function () { if (!USER && !PROFE) drawLogin('nombre'); if (current === 'inicio') renderInicio(); });
+} catch (err) {
+  $('#view-inicio').innerHTML = '<div class="cfg-error" role="alert"><b>⚠️ Algo ha fallado al arrancar la app.</b><br>Revisa el bloque de configuración. Detalle técnico: ' + esc(err && err.message ? err.message : err) + '</div>';
+}
+})();
+</script>
+<script src="../../js/tf.js?v=202612181300" data-game="verbos-irregulares-4eso"></script>
+</body>
+</html>

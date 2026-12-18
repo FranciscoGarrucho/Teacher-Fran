@@ -94,6 +94,8 @@ body { margin: 0; }
 }
 .locked-card .lock-emoji { font-size: 3.5rem; }
 .locked-card h2 { font-family: "Fredoka", "Nunito", system-ui, sans-serif; margin: 0.5rem 0; }
+.locked-card .hint { margin: 0 0 1rem; }
+.locked-card .btn { display: inline-flex; align-items: center; justify-content: center; }
 
 /* ---------- Pie ---------- */
 .footer {

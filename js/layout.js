@@ -49,9 +49,10 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 })();
 
 // Aviso de "sin acceso". Devuelve true si se puede seguir.
-function guardPage(allowed, courseId) {
+// own = true en las creaciones HTML (tf.js): se oculta toda la página, aunque tenga su propio <main>.
+function guardPage(allowed, courseId, own = false) {
   if (allowed) return true;
-  let main = document.querySelector("main");
+  let main = own ? null : document.querySelector("main");
   if (!main) {
     [...document.body.children].forEach((el) => {
       if (!el.matches("nav.site-nav, .footer, script")) el.style.display = "none";
