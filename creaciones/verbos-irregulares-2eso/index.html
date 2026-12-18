@@ -753,9 +753,51 @@ function save() {
 var HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
 var URL_OK = typeof APPS_SCRIPT_URL === 'string' && /^https:\/\/script\.google(usercontent)?\.com\/.+/.test(APPS_SCRIPT_URL.trim());
 var HAS_SERVER = !!(HAS_GAS || URL_OK);
+
+/* ---------- Sesión de la web Teacher Fran (un solo inicio de sesión) ----------
+   Si el alumno ya ha entrado en el aula de su curso en la web, la app usa ese alias
+   y guarda en la hoja de la web (pestañas «Verbos» y «Simulacros verbos»).
+   Si el profesor/a ha entrado en la Zona del profesor, entra directamente como profe. */
+var WEB = (function () {
+  var curso = String(ED_NOMBRE).toLowerCase().replace(/[^0-9a-z]/g, '');
+  var w = { on: false, profe: '', alumno: null, curso: curso, app: 'verbos-irregulares-' + curso, raiz: '../../', avisado: false };
+  try { w.profe = window.sessionStorage.getItem('tf_teacher') || ''; } catch (e) { }
+  try { var s = JSON.parse(window.localStorage.getItem('tf_session') || 'null'); if (s && s.token && s.alias && s.course === curso) w.alumno = s; } catch (e) { }
+  w.on = !!(curso && (w.profe || w.alumno));
+  w.url = new Promise(function (ok) {
+    function listo() { ok(typeof CONFIG === 'object' && CONFIG && CONFIG.APPS_SCRIPT_URL ? CONFIG.APPS_SCRIPT_URL : ''); }
+    document.addEventListener('tf-ready', listo);
+    setTimeout(listo, 15000);
+  });
+  return w;
+})();
+function webApi(accion, datos) {
+  var profe = accion === 'profe', cuerpo = {};
+  Object.keys(datos).forEach(function (k) { if (k !== 'pin' && k !== 'clave') cuerpo[k] = datos[k]; });
+  cuerpo.action = profe ? 'verbosProfe' : 'verbos';
+  cuerpo.op = profe ? datos.op : accion;
+  cuerpo.app = WEB.app;
+  cuerpo.token = profe ? WEB.profe : (WEB.alumno ? WEB.alumno.token : '');
+  return WEB.url.then(function (url) {
+    if (!url) throw new Error('sin servidor');
+    return new Promise(function (ok, ko) {
+      var t = setTimeout(function () { ko(new Error('tiempo')); }, 20000);
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { clearTimeout(t); ok(r); }, function (e) { clearTimeout(t); ko(e); });
+    });
+  }).then(function (r) {
+    if (r && r.error === 'session') {
+      if (profe) return { ok: false, error: 'sesion' };
+      if (!WEB.avisado) { WEB.avisado = true; toast('🔑 Tu sesión de la web ha caducado. Vuelve a entrar en tu aula.'); }
+    }
+    return r;
+  });
+}
 function api(accion, datos) {
   // Cada app guarda en sus propias pestañas de la hoja («Progreso 2º ESO», «Simulacros 2º ESO»…)
   datos = datos || {};
+  if (WEB.on) return webApi(accion, datos);
   if (ED_NOMBRE && datos.edicion == null) datos.edicion = ED_NOMBRE;
   return new Promise(function (ok, ko) {
     var done = false;
@@ -1004,6 +1046,46 @@ function entrarProfe(pass) {
     toast('👩‍🏫 Has entrado como profesor/a');
   }, function () { d.error = '⚠️ No hay conexión con la hoja. Inténtalo de nuevo.'; drawLogin('profe', d); });
 }
+/* Entrada directa con la sesión de la web (sin nombre ni PIN) */
+function entrarWeb() {
+  GRUPOS_ED = [ED_NOMBRE]; CFG.grupos = [ED_NOMBRE]; PF.grupo = ED_NOMBRE; RK.grupo = ED_NOMBRE;
+  if (WEB.profe) {
+    PROFE = { token: WEB.profe, inicial: false };
+    USER = null;
+    $('#login').hidden = true; $('#tabProfe').hidden = false; tabRanking();
+    resetModes(); SIM = null; updateHeader(); showView('profe');
+    return;
+  }
+  var nombre = WEB.alumno.alias, grupo = ED_NOMBRE, clave = 'web_' + fold(nombre).replace(/\s+/g, '_');
+  api('cargar', { version: VERSION }).then(function (r) { if (!r || !r.ok) throw new Error(r && r.error); seguir(r, false); },
+    function (e) { CONEXION.error = errTxt(e); seguir(null, true); })
+    .then(null, function (e) { CONEXION.error = errTxt(e); seguir(null, true); });
+  function seguir(rem, sinConexion) {
+    if (USER) return;
+    if (rem) CFG.ranking = rem.ranking !== false;
+    tabRanking();
+    var cand = [], loc = readLocal(clave);
+    if (rem && rem.progreso && deEstaApp(rem.version)) { try { cand.push({ v: Number(rem.version), d: JSON.parse(rem.progreso) }); } catch (e) { } }
+    if (loc) cand.push(loc);
+    cand.sort(function (a, b) { return (b.v - a.v) || ((b.d.updated || 0) - (a.d.updated || 0)); });
+    var theme = S.theme;
+    S = Object.assign(defState(), cand.length ? cand[0].d : {});
+    if (!S.verbs || typeof S.verbs !== 'object') S.verbs = {};
+    if (!Array.isArray(S.sims)) S.sims = [];
+    if (!cand.length) S.theme = theme;
+    var msg = cand.length ? '¡Hola de nuevo, ' + nombre + '! Tu progreso está recuperado 💪' : '¡Bienvenido/a, ' + nombre + '! 🎉';
+    if (cand.length && cand[0].v < VERSION) { S.sims = []; S.desdeVersion = cand[0].v; msg = '✨ ¡Hay verbos nuevos! Conservas tus estrellas de antes'; }
+    if (!poolList(S.pool).length) S.pool = 'examen';
+    marcarBase();
+    USER = { nombre: nombre, grupo: grupo, clave: clave, pin: '', alta: false };
+    $('#login').hidden = true;
+    resetModes(); SIM = null;
+    applyTheme(); updateHeader(); showView('inicio');
+    toast(msg);
+    save(); sync();
+    if (sinConexion) setNube('offline');
+  }
+}
 function cargarConfig() {
   if (!HAS_SERVER) return Promise.resolve();
   return api('config', {}).then(function (r) {
@@ -1019,6 +1101,11 @@ function aplicarConfig(c) {
 }
 function tabRanking() { var t = document.querySelector('.tabs button[data-view="ranking"]'); if (t) t.hidden = !CFG.ranking && !PROFE; }
 function logout() {
+  if (WEB.on) {
+    var ir = function () { location.href = WEB.raiz + (WEB.profe ? 'profesor.html' : WEB.curso + '/'); };
+    if (USER) { setTimeout(ir, 3000); sync().then(ir, ir); } else ir();
+    return;
+  }
   if (PROFE) {
     api('profe', { op: 'salir', token: PROFE.token }).then(function () { }, function () { });
     PROFE = null; $('#tabProfe').hidden = true; tabRanking(); RK.lista = null;
@@ -1851,6 +1938,7 @@ function finishSim() {
     }).join('; ');
     api('simulacro', { clave: USER.clave, pin: USER.pin, nombre: USER.nombre, grupo: USER.grupo, version: VERSION, examen: examenActual(), nota: nota, aciertos: hits, total: SIM_N, fallos: fallosTxt }).then(function () { }, function () { });
   }
+  if (WEB.alumno && !WEB.profe && typeof window.saveResult === 'function') { try { window.saveResult(WEB.app, hits, SIM_N); } catch (e) { } }
   drawSimResult();
   if (hits === SIM_N) setTimeout(confetti, 200);
 }
@@ -1940,7 +2028,7 @@ function drawRanking() {
       h += '<ol class="rk-list">' + lista.slice(0, TOP).map(li).join('') + '</ol>';
       if (miIdx >= TOP) h += '<div class="rk-gap">• • •</div><ol class="rk-list">' + li(lista[miIdx]) + '</ol>';
       if (miIdx < 0 && USER) h += '<p class="hint center">Todavía no apareces: haz algún ejercicio de esta versión para entrar en el ranking.</p>';
-      h += '<p class="hint center">' + lista.length + ' alumno' + (lista.length === 1 ? '' : 's') + ' · Se ven el nombre y la inicial del apellido · Actualizado a las ' + RK.hora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + '</p>';
+      h += '<p class="hint center">' + lista.length + ' alumno' + (lista.length === 1 ? '' : 's') + ' · ' + (WEB.on ? 'Se ve el alias' : 'Se ven el nombre y la inicial del apellido') + ' · Actualizado a las ' + RK.hora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + '</p>';
     }
     h += '<div class="row"><button class="btn small" data-act="rkReload">🔄 Actualizar</button></div>';
   }
@@ -1981,7 +2069,7 @@ function pfTag(a) {
 }
 function drawProfe() {
   var h = '<div class="card session"><div><h2 style="margin:0">👩‍🏫 Panel del profesor/a</h2><span class="muted" style="font-size:.9rem">' + esc(verTxt()) + ' · ' + esc(examenActual()) + '</span></div>' +
-    '<button class="btn small" data-act="logout">🚪 Salir</button></div>';
+    '<button class="btn small" data-act="logout">' + (WEB.on ? '↩️ Volver a la web' : '🚪 Salir') + '</button></div>';
   if (PROFE.inicial) h += '<div class="note">🔑 Sigues usando el <b>PIN especial inicial</b>. Cámbialo abajo, en «PIN especial del profesor/a».</div>';
   if (PF.msg) h += '<div class="feedback ok" style="margin:0 0 1rem">' + PF.msg + '</div>';
 
@@ -2005,18 +2093,20 @@ function drawProfe() {
     if (PF.editar) h += pfEditorHTML(PF.editar, grupos);
     if (!lista.length) h += '<p class="muted">' + (PF.alumnos.length ? 'Ningún alumno coincide con la búsqueda.' : 'Todavía no se ha registrado ningún alumno.') + '</p>';
     else {
-      h += '<div class="tablewrap"><table class="pf"><thead><tr><th>Nombre</th><th>Grupo</th><th>PIN</th><th>Puntos</th><th>Ejerc.</th><th>Dominio</th><th>Mejor simul.</th><th>Última conexión</th><th></th></tr></thead><tbody>' +
+      h += '<div class="tablewrap"><table class="pf"><thead><tr><th>Nombre</th><th>Grupo</th>' + (WEB.on ? '' : '<th>PIN</th>') + '<th>Puntos</th><th>Ejerc.</th><th>Dominio</th><th>Mejor simul.</th><th>Última conexión</th><th></th></tr></thead><tbody>' +
         lista.map(function (a) {
           return '<tr><td><b>' + esc(a.nombre) + '</b>' + (a.bloqueado ? ' <span class="tag">🔒 bloqueado</span>' : '') + pfTag(a) + '</td>' +
-            '<td>' + esc(a.grupo) + '</td><td class="pin">' + (a.pin ? esc(a.pin) : '<span class="muted" style="letter-spacing:0;font-family:inherit;font-weight:600">sin PIN</span>') + '</td>' +
+            '<td>' + esc(a.grupo) + '</td>' + (WEB.on ? '' : '<td class="pin">' + (a.pin ? esc(a.pin) : '<span class="muted" style="letter-spacing:0;font-family:inherit;font-weight:600">sin PIN</span>') + '</td>') +
             '<td>' + fmt(a.puntos) + '</td><td>' + fmt(a.ejercicios) + '</td><td>' + a.dominio + '%</td><td>' + (a.mejorNota == null ? '–' : String(a.mejorNota).replace('.', ',')) + '</td>' +
-            '<td>' + pfFecha(a.ultima) + '</td><td><button class="icon-btn" data-act="pfEditar" data-clave="' + esc(a.clave) + '" aria-label="Editar ' + esc(a.nombre) + '">✏️</button></td></tr>';
+            '<td>' + pfFecha(a.ultima) + '</td><td>' + (WEB.on ? '' : '<button class="icon-btn" data-act="pfEditar" data-clave="' + esc(a.clave) + '" aria-label="Editar ' + esc(a.nombre) + '">✏️</button>') + '</td></tr>';
         }).join('') + '</tbody></table></div>';
     }
-    h += '<p class="hint">' + lista.length + ' de ' + PF.alumnos.length + ' alumnos · «v1» = aún no ha entrado en la versión actual de esta app · Las notas de cada simulacro están en la hoja, pestaña «Simulacros' + (ED_NOMBRE ? ' ' + esc(ED_NOMBRE) : '') + '».</p>';
+    h += '<p class="hint">' + lista.length + ' de ' + PF.alumnos.length + ' alumnos · «v1» = aún no ha entrado en la versión actual de esta app · Las notas de cada simulacro están en la hoja, pestaña «' + (WEB.on ? 'Simulacros verbos' : 'Simulacros' + (ED_NOMBRE ? ' ' + esc(ED_NOMBRE) : '')) + '».</p>';
   }
   h += '</div>';
 
+  if (WEB.on) h += '<div class="card pf-card"><h3>⚙️ Ajustes</h3><p style="margin-top:0">El alumnado entra con su alias y su PIN de la web. Los alias, los PIN y el ranking de cada curso se gestionan en la <b>Zona del profesor</b> de la web.</p></div>';
+  else {
   // ---- Ajustes ----
   h += '<div class="card pf-card"><h3>⚙️ Ajustes de la app</h3>' +
     '<p style="margin-top:0">Grupos de esta app' + (ED_NOMBRE ? ' (' + esc(ED_NOMBRE) + ')' : '') + ': <b>' + GRUPOS_ED.map(esc).join(', ') + '</b>.<br><span class="muted" style="font-size:.9rem">Se cambian en el bloque de configuración del archivo HTML (GRUPOS).</span></p>' +
@@ -2030,6 +2120,7 @@ function drawProfe() {
     '<div><label class="lb" for="pfC2">Repítelo</label><input id="pfC2" type="password" autocomplete="new-password" style="width:100%"></div></div>' +
     '<div id="pfCMsg"></div><button class="btn pri small" data-act="pfContrasena" style="margin-top:.7rem">Cambiar PIN especial</button></div>';
 
+  }
   $('#view-profe').innerHTML = h;
   var b = $('#pfBuscar');
   if (b) {
@@ -2107,7 +2198,7 @@ function renderProgreso() {
   var h = '';
   if (USER) {
     h += '<div class="card session"><div>👤 <b>' + esc(USER.nombre) + '</b> · ' + esc(USER.grupo) + '<br><span class="muted" style="font-size:.85rem">' + esc(verTxt()) + ' · ' + esc(examenActual()) + '</span></div>' +
-      '<button class="btn small" data-act="logout">🚪 Cerrar sesión</button></div>';
+      '<button class="btn small" data-act="logout">' + (WEB.on ? '🏫 Volver a mi aula' : '🚪 Cerrar sesión') + '</button></div>';
   }
   h += '<div class="card"><h2>📈 Mi progreso</h2><div class="stats">' +
     '<div class="stat"><b>⭐ ' + fmt(S.points) + '</b><span>Puntos</span></div>' +
@@ -2285,7 +2376,8 @@ try {
   setNube(HAS_SERVER ? 'ok' : 'local');
   showView('inicio');
   $('#login').hidden = false; drawLogin('cargando');
-  cargarConfig().then(function () { if (!USER && !PROFE) drawLogin('nombre'); if (current === 'inicio') renderInicio(); });
+  if (WEB.on) entrarWeb();
+  else cargarConfig().then(function () { if (!USER && !PROFE) drawLogin('nombre'); if (current === 'inicio') renderInicio(); });
 } catch (err) {
   $('#view-inicio').innerHTML = '<div class="cfg-error" role="alert"><b>⚠️ Algo ha fallado al arrancar la app.</b><br>Revisa el bloque de configuración. Detalle técnico: ' + esc(err && err.message ? err.message : err) + '</div>';
 }
