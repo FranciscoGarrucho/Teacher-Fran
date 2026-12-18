@@ -13,12 +13,14 @@
  *    Avisos         avisos y tareas de cada curso
  *    Actividades    mostrar / ocultar / programar actividades por curso
  *    Configuración  contraseña de la zona del profesor
+ *    Verbos         apps de verbos irregulares: una fila por alumno y app
+ *    Simulacros verbos  cada simulacro de las apps de verbos
  *
  *  Puedes editar todo desde la hoja o desde la Zona del profesor de la web.
  * ═══════════════════════════════════════════════════════════════
  */
 
-const VERSION = 3;
+const VERSION = 4;
 
 const COURSES = {
   "1eso":  "1º ESO",
@@ -36,7 +38,9 @@ const SHEETS = {
   answers:    { name: "Respuestas",    headers: ["Fecha", "Alias", "Curso", "Actividad", "Pregunta", "Respuesta", "Comentario del profesor", "Id"] },
   notices:    { name: "Avisos",        headers: ["Id", "Curso (o todos)", "Tipo (aviso/tarea)", "Título", "Texto", "Actividad vinculada", "Fecha límite", "Visible desde", "Activo (SÍ/NO)"] },
   activities: { name: "Actividades",   headers: ["Actividad (id)", "Curso (o todos)", "Visible (SÍ/NO)", "Visible desde"] },
-  config:     { name: "Configuración", headers: ["Ajuste", "Valor"] }
+  config:     { name: "Configuración", headers: ["Ajuste", "Valor"] },
+  verbs:      { name: "Verbos",        headers: ["Curso", "Alias", "App", "Versión", "Examen", "Puntos", "Dominio %", "Dominados", "Ejercicios", "Progreso %", "Simulacros", "Mejor nota", "Última nota", "Difíciles", "Última conexión", "Datos (no tocar)"] },
+  verbSims:   { name: "Simulacros verbos", headers: ["Fecha", "Alias", "Curso", "App", "Versión", "Examen", "Nota", "Aciertos", "Total", "Fallos"] }
 };
 
 const STUDENT_TOKEN_DAYS = 180;
@@ -58,11 +62,12 @@ function handle_(p) {
   try {
     setup_();
     const a = String(p.action || "");
-    const studentActions = { save: save_, me: me_, ranking: ranking_, answer: answer_ };
+    const studentActions = { save: save_, me: me_, ranking: ranking_, answer: answer_, verbos: verbos_ };
     const teacherActions = {
       report: tReport_, setCourse: tSetCourse_, addStudents: tAddStudents_, resetPin: tResetPin_,
       setStudent: tSetStudent_, saveNotice: tSaveNotice_, deleteNotice: tDeleteNotice_,
-      setActivity: tSetActivity_, comment: tComment_, archive: tArchive_, setPassword: tSetPassword_
+      setActivity: tSetActivity_, comment: tComment_, archive: tArchive_, setPassword: tSetPassword_,
+      verbosProfe: tVerbos_
     };
 
     if (a === "login") return json_(login_(p));
@@ -205,6 +210,112 @@ function ranking_(p, who) {
     return { alias: a, stars: Object.keys(g).reduce(function (s, k) { return s + g[k]; }, 0), games: Object.keys(g).length };
   }).sort(function (x, y) { return y.stars - x.stars || y.games - x.games; }).slice(0, 50);
   return { ok: true, list: list };
+}
+
+// ═════════════════ Apps de verbos irregulares ═════════════════
+// Las apps (creaciones/verbos-irregulares-<curso>) usan la sesión de la web:
+// el alumno no vuelve a entrar. Cada alumno tiene una fila por app en «Verbos».
+
+function verbApp_(p) {
+  const app = String(p.app || "");
+  return /^verbos-irregulares-[a-z0-9]{2,8}$/.test(app) ? app : "";
+}
+
+function verbRow_(t, course, alias, app) {
+  const lc = String(alias).toLowerCase();
+  return t.rows.find(function (r) { return r.data[0] === course && String(r.data[1]).toLowerCase() === lc && r.data[2] === app; });
+}
+
+function verbEntry_(r) {
+  const ultima = r.data[14] instanceof Date ? r.data[14].getTime() : 0;
+  const mejor = r.data[11] === "" ? null : Number(r.data[11]);
+  return {
+    clave: String(r.data[1]), nombre: String(r.data[1]), grupo: COURSES[r.data[0]] || String(r.data[0]),
+    version: Number(r.data[3]) || 0, puntos: Number(r.data[5]) || 0, dominio: Number(r.data[6]) || 0,
+    ejercicios: Number(r.data[8]) || 0, progreso: Number(r.data[9]) || 0, mejorNota: mejor, ultima: ultima, bloqueado: false
+  };
+}
+
+function verbRanking_(t, course, app, version, skipAlias) {
+  const skip = String(skipAlias || "").toLowerCase();
+  return t.rows.filter(function (r) {
+    return r.data[0] === course && r.data[2] === app && Number(r.data[3]) === version &&
+      String(r.data[1]).toLowerCase() !== skip && Number(r.data[8]) > 0;
+  }).map(function (r) {
+    const e = verbEntry_(r);
+    return { n: e.nombre, g: e.grupo, pts: e.puntos, dom: e.dominio, ej: e.ejercicios, pro: e.progreso };
+  });
+}
+
+function line_(v, max) { return cleanLong_(String(v == null ? "" : v).replace(/\s+/g, " "), max); }
+
+function num_(v, max) {
+  const n = Number(v);
+  return isFinite(n) ? Math.max(-max, Math.min(n, max)) : 0;
+}
+
+function verbos_(p, who) {
+  const app = verbApp_(p);
+  if (!app) return { ok: false, error: "invalid" };
+  const op = String(p.op || "");
+  const ranking = courseInfo_(who.course).ranking;
+
+  if (op === "config") return { ok: true, config: { ranking: ranking } };
+
+  if (op === "cargar") {
+    const r = verbRow_(table_("verbs"), who.course, who.alias, app);
+    return { ok: true, encontrado: !!r, pinOk: true, nombre: who.alias, version: r ? Number(r.data[3]) : 0, progreso: r ? String(r.data[15] || "") : "", ranking: ranking };
+  }
+
+  if (op === "guardar") {
+    let datos = "";
+    try { datos = JSON.stringify(JSON.parse(String(p.progreso || ""))); } catch (e) { return { ok: false, error: "invalid" }; }
+    if (datos.length > 49000) return { ok: false, error: "toolarge" };
+    const res = p.resumen || {};
+    const nota = function (v) { return v === null || v === undefined || v === "" ? "" : num_(v, 10); };
+    const row = [who.course, who.alias, app, toInt_(p.version), line_(p.examen, 120),
+      toInt_(res.puntos), num_(res.dominio, 100), toInt_(res.dominados), toInt_(res.ejercicios), num_(res.progreso, 100),
+      toInt_(res.simulacros), nota(res.mejorNota), nota(res.ultimaNota), clean_(res.dificiles, 200), new Date(), datos];
+    return withLock_(function () {
+      const t = table_("verbs");
+      const r = verbRow_(t, who.course, who.alias, app);
+      if (r) t.sheet.getRange(r.index, 1, 1, row.length).setValues([row]);
+      else t.sheet.appendRow(row);
+      return { ok: true };
+    });
+  }
+
+  if (op === "simulacro") {
+    const fallos = clean_(p.fallos, 1500);
+    return withLock_(function () {
+      sheet_("verbSims").appendRow([new Date(), who.alias, who.course, app, toInt_(p.version), line_(p.examen, 120),
+        num_(p.nota, 10), toInt_(p.aciertos), toInt_(p.total), fallos]);
+      return { ok: true };
+    });
+  }
+
+  if (op === "ranking") {
+    if (!ranking) return { ok: false, error: "disabled" };
+    return { ok: true, lista: verbRanking_(table_("verbs"), who.course, app, toInt_(p.version), who.alias) };
+  }
+
+  return { ok: false, error: "desconocida" };
+}
+
+// Profesor: lista y ranking de una app de verbos
+function tVerbos_(p) {
+  const app = verbApp_(p);
+  if (!app) return { ok: false, error: "invalid" };
+  const course = app.replace("verbos-irregulares-", "");
+  const op = String(p.op || "");
+  const t = table_("verbs");
+  if (op === "lista") {
+    const alumnos = t.rows.filter(function (r) { return r.data[0] === course && r.data[2] === app; }).map(verbEntry_);
+    return { ok: true, alumnos: alumnos, config: { ranking: courseInfo_(course).ranking } };
+  }
+  if (op === "ranking") return { ok: true, lista: verbRanking_(t, course, app, toInt_(p.version), "") };
+  if (op === "salir") return { ok: true };
+  return { ok: false, error: "desconocida" };
 }
 
 // ═════════════════ Profesor ═════════════════
@@ -353,14 +464,14 @@ function tArchive_(p) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const name = "Archivo Teacher Fran " + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd");
     const archive = SpreadsheetApp.create(name);
-    ["progress", "answers", "students"].forEach(function (k) {
+    ["progress", "answers", "students", "verbs", "verbSims"].forEach(function (k) {
       const src = sheet_(k);
       src.copyTo(archive).setName(SHEETS[k].name);
     });
     const first = archive.getSheets()[0];
     if (first.getName() === "Sheet1" || first.getName() === "Hoja 1") archive.deleteSheet(first);
 
-    const clear = ["progress", "answers"].concat(p.resetStudents ? ["students"] : []);
+    const clear = ["progress", "answers", "verbs", "verbSims"].concat(p.resetStudents ? ["students"] : []);
     clear.forEach(function (k) {
       const sh = sheet_(k);
       if (sh.getLastRow() > 1) sh.deleteRows(2, sh.getLastRow() - 1);
